@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高中體育段考總複習題庫（150 題）＆ 重點資料總覽</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d605a;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --crazy: #7c3aed;
+      --crazy-bg: #ede9fe;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Header & Page Navigation */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-height: 600px) {
+      .app-header { position: static; }
+      .nav-card { position: static !important; }
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .page-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+    .page-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .page-tab:hover { color: var(--text); background: rgba(255,255,255,0.7); }
+    .page-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      scroll-margin-top: 88px;
+    }
+    button, .btn, .study-section { scroll-margin-top: 88px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-xs { padding: 4px 9px; font-size: 0.78rem; border-radius: 7px; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover:not(:disabled) { background: #0369a1; border-color: #0369a1; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-danger-outline { color: var(--danger); border-color: #fca5a5; background: #fff5f5; }
+    .btn-danger-outline:hover:not(:disabled) { background: #fee2e2; }
+    .btn-crazy { background: var(--crazy); color: #fff; border-color: var(--crazy); }
+    .btn-crazy:hover:not(:disabled) { background: #6d28d9; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-alt); color: var(--text); }
+
+    /* Unit Filters */
+    .panel-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scope-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .unit-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .unit-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .unit-btn:hover { border-color: var(--primary); background: #f0fdfa; }
+    .unit-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+    .unit-btn.wrong-btn {
+      border-color: #fecaca;
+      background: #fff5f5;
+      color: #b91c1c;
+    }
+    .unit-btn.wrong-btn.active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .count-pill {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      font-weight: 700;
+    }
+    .unit-btn.active .count-pill {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Mode & Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mode-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .mode-btn:hover { border-color: var(--accent); background: #f0f9ff; }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .mode-btn.crazy-mode-btn {
+      border-color: #c4b5fd;
+      color: var(--crazy);
+      background: #f5f3ff;
+    }
+    .mode-btn.crazy-mode-btn.active {
+      background: var(--crazy);
+      color: #fff;
+      border-color: var(--crazy);
+      box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+    }
+
+    .options-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+    }
+    .toggle-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Stats & Progress */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+    }
+    .stat-pill.ok { color: var(--success); background: var(--success-bg); border-color: #bbf7d0; }
+    .stat-pill.bad { color: var(--danger); background: var(--danger-bg); border-color: #fecaca; }
+    .stat-pill.rate { color: var(--accent); background: var(--accent-soft); border-color: #bae6fd; }
+    .stat-pill.reinforce { color: var(--crazy); background: var(--crazy-bg); border-color: #ddd6fe; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      transition: width 0.25s ease;
+    }
+    .progress-fill.crazy {
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+    }
+
+    /* Main Question Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-num-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .q-unit-badge {
+      background: var(--accent-soft);
+      color: #0369a1;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .reinforce-badge {
+      background: var(--crazy-bg);
+      color: var(--crazy);
+      border: 1px solid #c4b5fd;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      animation: pulseSoft 1.5s infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .q-stem {
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin: 10px 0 18px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feedback-banner.ok { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback-banner.bad { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback-banner.info { background: var(--accent-soft); color: #075985; border: 1px solid #bae6fd; }
+    .countdown-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 900;
+      margin: 0 4px;
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    kbd {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    /* Navigator Grid */
+    .nav-card { position: sticky; top: 80px; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-cell {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+    }
+    .nav-cell:hover { border-color: var(--accent); }
+    .nav-cell.current {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: #0369a1;
+    }
+    .nav-cell.done-ok { background: var(--success-bg); border-color: #86efac; color: #166534; }
+    .nav-cell.done-bad { background: var(--danger-bg); border-color: #fca5a5; color: #991b1b; }
+    .nav-cell.is-reinforce::before {
+      content: "🔁";
+      position: absolute;
+      left: 2px;
+      top: 1px;
+      font-size: 9px;
+      line-height: 1;
+    }
+    .wrong-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .dot-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    /* Overview Mode */
+    .overview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 9px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); }
+    .overview-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .overview-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ov-opt {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      font-size: 0.9rem;
+    }
+    .ov-opt.ans {
+      background: var(--success-bg);
+      border-color: #4ade80;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    /* Round Completion Card */
+    .complete-banner {
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border: 2px solid #99f6e4;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Study Notes Page */
+    .study-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .study-hero h2 { margin: 6px 0 6px; font-size: 1.38rem; }
+    .muted { color: var(--muted); margin: 0; font-size: 0.92rem; }
+    .muted-sm { color: var(--muted); margin: 2px 0 0; font-size: 0.82rem; }
+    .pill-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .study-search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 280px;
+      flex: 0 1 380px;
+    }
+    .study-search-box input {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .study-search-box input:focus { outline: none; border-color: var(--primary); }
+
+    .study-anchor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .chip {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: var(--primary); background: #f0fdfa; }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .section-head h3 { margin: 4px 0 2px; font-size: 1.18rem; }
+    .unit-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+    .rules-table, .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+    .rules-table th, .mini-table th {
+      background: #0f3e4d;
+      color: #fff;
+      text-align: left;
+      padding: 10px 11px;
+      font-weight: 700;
+    }
+    .rules-table td, .mini-table td {
+      padding: 10px 11px;
+      border-top: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    .rules-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .sub { font-weight: 600; color: var(--primary); font-size: 0.82rem; }
+    .badge-yes {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      background: var(--success-bg); color: var(--success); font-weight: 700; font-size: 0.78rem;
+    }
+    .badge-no {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      background: #e2e8f0; color: #334155; font-weight: 700; font-size: 0.78rem;
+    }
+    .hl-red { color: #dc2626; font-weight: 800; }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .note-card {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .note-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .note-card-head h4 { margin: 0; font-size: 1rem; color: #0f3e4d; }
+
+    .bullet-list, .num-list {
+      margin: 0;
+      padding-left: 19px;
+      font-size: 0.91rem;
+    }
+    .bullet-list li, .num-list li { margin-bottom: 6px; }
+    code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #0f172a;
+    }
+    .five-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) {
+      .five-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    .step-pill {
+      background: #fff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.76rem;
+    }
+    .step-pill b { display: block; color: #0284c7; font-size: 0.9rem; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .study-section h4 { margin: 12px 0 8px; color: #0f3e4d; font-size: 1rem; }
+    .callout {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border-left: 4px solid #0284c7;
+      font-size: 0.89rem;
+    }
+    .callout-warn {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-left: 5px solid #ca8a04;
+      font-size: 0.9rem;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      cursor: zoom-in;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .diagram-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .diagram-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      margin: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-soft);
+    }
+    .modal-box.wide {
+      max-width: 820px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.2rem; }
+    .modal-rules {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0 18px;
+      font-size: 0.93rem;
+    }
+    .modal-rules li { margin-bottom: 8px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    #lightboxBody svg {
+      width: 100%;
+      height: auto;
+      max-height: 75vh;
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">體</div>
+        <div>
+          <h1>高中體育段考總複習題庫</h1>
+          <span>150 題完整詳解・課本畫線重點・運動規則總整理</span>
+        </div>
+      </div>
+      <nav class="page-tabs" aria-label="頁面切換">
+        <button type="button" class="page-tab active" data-page="quiz">📝 互動刷題題庫 (150)</button>
+        <button type="button" class="page-tab" data-page="study">📚 重點資料總整理</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- QUIZ PAGE -->
+    <section id="quizPage" aria-label="互動刷題題庫">
+      <!-- Unit & Mode Selection Card -->
+      <div class="card">
+        <div class="panel-label">
+          <span>📚 分單元範圍切換</span>
+          <span id="activeScopeSummary" class="muted-sm"></span>
+        </div>
+        <div class="scope-row" id="majorScopeRow"></div>
+        <div class="unit-grid" id="subUnitGrid"></div>
+
+        <div class="controls-bar">
+          <div class="mode-group" role="group" aria-label="練習模式切換">
+            <button type="button" class="mode-btn active" data-mode="practice">📝 刷題模式</button>
+            <button type="button" class="mode-btn crazy-mode-btn" data-mode="crazy">⚡ 瘋狂刷題模式</button>
+            <button type="button" class="mode-btn" data-mode="memorize">💡 背題模式（單題）</button>
+            <button type="button" class="mode-btn" data-mode="overview">📖 背題總覽</button>
+          </div>
+          <div class="options-toggles">
+            <label class="toggle-label">
+              <input type="checkbox" id="shuffleQuestionsToggle" />
+              <span>打亂題目順序</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="shuffleOptionsToggle" />
+              <span>打亂答案順序</span>
+            </label>
+            <button type="button" class="btn btn-sm" id="restartRoundBtn">🔄 重新開始 / 重複刷題</button>
+            <button type="button" class="btn btn-sm btn-danger-outline" id="clearWrongBtn">🗑️ 清空錯題本</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress & Stats Bar -->
+      <div class="card" id="statsCard">
+        <div class="stats-bar">
+          <div class="stats-pills">
+            <span class="stat-pill" id="statProgress">進度：0 / 0</span>
+            <span class="stat-pill ok" id="statCorrect">答對：0</span>
+            <span class="stat-pill bad" id="statWrong">答錯：0</span>
+            <span class="stat-pill rate" id="statAccuracy">正確率：0%</span>
+            <span class="stat-pill reinforce hidden" id="statReinforce">🔥 待加強複習：0 次</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="gotoStudyFromQuizBtn">📚 查看重點資料 →</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Single-Question Workspace (Practice / Crazy / Memorize) -->
+      <div id="singleWorkspace" class="quiz-layout">
+        <div>
+          <div id="roundCompleteBanner" class="complete-banner hidden">
+            <h2 style="margin:0 0 8px;">🎉 本輪練習完成！</h2>
+            <p id="completeSummaryText" style="margin:0 0 14px; font-weight:600;"></p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="repeatRoundBtn">🔄 重複刷題（再練一輪）</button>
+              <button type="button" class="btn btn-danger-outline" id="practiceWrongAfterFinishBtn">📕 專攻錯題本</button>
+            </div>
+          </div>
+
+          <div id="emptyWrongBanner" class="card empty-state hidden">
+            <h3 style="margin-top:0;">✨ 目前錯題本是空的！</h3>
+            <p>作答錯誤的題目會自動收錄進錯題本，也可以在任一題手動點擊「+ 加入錯題本」。</p>
+            <button type="button" class="btn btn-primary" id="backToAllBtn">回到全部題庫 (150題)</button>
+          </div>
+
+          <div class="card" id="questionCard">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-num-badge" id="qNumberBadge">第 1 題</span>
+                <span class="q-unit-badge" id="qUnitBadge">單元名稱</span>
+                <span class="reinforce-badge hidden" id="qReinforceBadge">🔥 加強複習</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-xs" id="redoSingleBtn">↺ 單題重作</button>
+                <button type="button" class="btn btn-xs" id="toggleWrongBtn">+ 加入錯題本</button>
+              </div>
+            </div>
+
+            <div class="q-stem" id="qStem">題目載入中…</div>
+            <div class="options-list" id="optionsList"></div>
+            <div id="feedbackBanner" class="feedback-banner hidden"></div>
+
+            <div class="q-footer">
+              <button type="button" class="btn" id="prevQBtn">← 上一題</button>
+              <span id="slotPositionText" class="muted-sm" style="font-weight:700;">1 / 150</span>
+              <button type="button" class="btn btn-primary" id="nextQBtn">下一題 →</button>
+            </div>
+            <div class="kbd-hint">
+              快捷鍵：按 <kbd>1</kbd>–<kbd>4</kbd> 作答選項，按 <kbd>←</kbd> / <kbd>→</kbd> 切換題目。錯題本僅支援手動移出，答對不會自動移除。
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigator Sidebar -->
+        <aside class="card nav-card">
+          <div class="panel-label">
+            <span>🧭 題號快速跳轉</span>
+            <span id="navQueueInfo" class="muted-sm"></span>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="nav-legend">
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--success);"></span>答對</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--danger);"></span>答錯/錯題本</span>
+            <span class="legend-item">🔁 加強複習佇列</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Overview Workspace (背題總覽) -->
+      <div id="overviewWorkspace" class="hidden">
+        <div class="card">
+          <div class="overview-toolbar">
+            <input type="search" class="search-input" id="overviewSearchInput" placeholder="🔍 搜尋題幹或選項關鍵字（例如：115、廚房、Deuce、博爾特、楊俊瀚…）" />
+            <label class="toggle-label">
+              <input type="checkbox" id="overviewOnlyWrongToggle" />
+              <span>只顯示錯題本</span>
+            </label>
+            <span id="overviewCountText" class="muted-sm" style="font-weight:700;"></span>
+          </div>
+          <div id="overviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY NOTES PAGE -->
+    <section id="studyPage" class="study-page hidden" aria-label="段考重點資料總整理">
+  <div class="study-hero card">
+    <div class="study-hero-top">
+      <div>
+        <span class="pill-badge accent">📚 高中體育段考必考精華</span>
+        <h2>高中體育重點資料總整理</h2>
+        <p class="muted">完整收錄「體育課本畫線重點（第 1–50 題）」、「各項運動規則橫向對照總表」與「體育考試資料七大單元詳解（第 51–150 題）」，並附規則圖解，支援關鍵字即時篩選與一鍵跳轉刷題。</p>
+      </div>
+      <div class="study-search-box">
+        <input type="search" id="studySearchInput" placeholder="🔍 搜尋重點關鍵字（如：115、廚房、雙彈跳、叫叫伸拋划、不死三振…）" />
+        <button type="button" id="clearStudySearchBtn" class="btn btn-ghost btn-sm hidden">清除</button>
+      </div>
+    </div>
+
+    <div class="study-anchor-bar" id="studyAnchorBar">
+      <button type="button" class="chip active" data-target="all">全部顯示</button>
+      <button type="button" class="chip" data-target="sec-overview">📊 橫向對照總表</button>
+      <button type="button" class="chip" data-target="sec-textbook">📖 課本畫線重點 (1–50題)</button>
+      <button type="button" class="chip" data-target="sec-u1">🏀 01 籃球規則</button>
+      <button type="button" class="chip" data-target="sec-u2">🏐 02 排球六人制</button>
+      <button type="button" class="chip" data-target="sec-u3">🏸 03 羽球新舊制</button>
+      <button type="button" class="chip" data-target="sec-u4">🏓 04 桌球規則</button>
+      <button type="button" class="chip" data-target="sec-u5">🥎 05 壘球規則</button>
+      <button type="button" class="chip" data-target="sec-u6">🏃 06 田徑短跑接力</button>
+      <button type="button" class="chip" data-target="sec-u7">🥒 07 匹克球必考專章</button>
+    </div>
+  </div>
+
+  <div id="studyEmptyState" class="card empty-state hidden">
+    <p>找不到符合關鍵字的重點內容，請嘗試其他字詞。</p>
+  </div>
+
+  <!-- 1. 橫向對照總表 -->
+  <article class="card study-section" id="sec-overview" data-section="sec-overview">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">總覽對照</span>
+        <h3>📊 高中體育各項運動規則橫向對照總表</h3>
+        <p class="muted-sm">對應範圍：體育課本規則、課堂黑板筆記與錄音重點</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="p2">📝 刷規則專章 (100題) →</button>
+    </div>
+    <div class="table-wrap">
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th style="min-width:92px;">運動項目</th>
+            <th style="min-width:155px;">分數／賽制</th>
+            <th style="min-width:190px;">時間限制</th>
+            <th style="min-width:140px;">Deuce／延長</th>
+            <th style="min-width:340px;">特殊規則與課本核心重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>籃球<br><span class="sub">5×5</span></strong></td>
+            <td>四節總分高者勝（非搶分制）</td>
+            <td><strong>10分×4節</strong>（NBA 12分）；3秒禁區、5秒發球／<strong>持球5秒</strong>、8秒過半場、24秒投籃（碰框搶板回14秒）</td>
+            <td><span class="badge-no">✕ 無</span><br>平手延長（每次 1 暫停）</td>
+            <td>
+              <strong>犯規違例：</strong>技術犯規（「T」）、違體、奪權；走步、二次運球。<br>
+              <strong>球權暫停：</strong>僅第 1 節開賽跳球，其餘輪替發球；暫停上 2 下 3 次（第 4 節最後 2 分限 2 次），不跨半場。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>籃球<br><span class="sub">3×3</span></strong></td>
+            <td>先 <strong>21分</strong> 或時間到勝；弧內 1、弧外 2、罰 1</td>
+            <td>單場 <strong>10分</strong>；投籃時鐘 <strong>12秒</strong></td>
+            <td>平手休 1 分加時，<strong>先得 2 分勝</strong></td>
+            <td>
+              <strong>場地人員：</strong>15×11m（或半場）、罰球線 5.8m、2 分弧 6.75m、無撞人半圓；報 4 人（上 3 補 1）。<br>
+              <strong>攻守犯規：</strong>擲幣決球權，得分後運傳至弧外；進攻犯規不罰換權；團犯 7–9 次 2 罰、10 次 +2 罰＋球權；犯規弧內 1 罰、弧外 2 罰。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>排球<br><span class="sub">六人制</span></strong></td>
+            <td>前四局 <strong>25分</strong>；第五局 <strong>15分</strong></td>
+            <td>鳴笛後 <strong>8秒</strong> 內發球（鳴笛前無效重發）</td>
+            <td><span class="badge-yes">○ 有</span><br>24／14 平後連得 2 分勝</td>
+            <td>
+              <strong>自由球員／場網：</strong>Libero 後排替換；18×9m（攻 3/後 6m）、網 9.5–10×1m、柱 2.55m、中央網高男 <strong>2.43</strong>／女 <strong>2.24m</strong>；標誌竿 1.8m（Ø10mm、凸 80cm）；水平帶上 7 下 5cm、標誌帶 5×100cm。<br>
+              <strong>發球違例：</strong>限拋 1 次（運球／雙手移傳可）、不踩線、禁遮蔽（舉手過頭）、可觸網、禁攔發球；接發隊依輪轉站位；連擊／持球失分換權。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>羽球<br><span class="sub">新舊制</span></strong></td>
+            <td>三局二勝；課本 <strong>21分</strong>、BWF 新制 <strong class="hl-red">15分（2027）</strong></td>
+            <td>BWF 2026 測試 <strong>25秒</strong> 回合間隔計時</td>
+            <td><span class="badge-yes">○ 有</span><br>21 制：20 平/29 搶 30<br>15 制：14 平/20 搶 21</td>
+            <td>
+              <strong>發球規範：</strong>擊球瞬間整個羽球距地 <strong>≤1.15m（115cm）</strong>（替代：腰部／最低肋骨下緣）；拍柄朝下且拍頭低於拍柄；雙腳觸地不踩線。<br>
+              <strong>站位過網：</strong>對角站位，0 或偶站右、奇站左，站錯即更正留分；勝局先發。<strong>過網擊球（錄音）：</strong>球在對方區伸拍擊球犯規；擊球點在網頂或己方，擊後隨勢過網不犯規。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>桌球<br><span class="sub">筆記</span></strong></td>
+            <td>每局 <strong>11分</strong>（每球得分）</td>
+            <td>無發球倒數；滿 <strong>10分</strong> 合計 <strong>&lt;18分</strong> 啟輪換法</td>
+            <td><span class="badge-yes">○ 有</span><br>10 平後連得 2 分勝</td>
+            <td>
+              <strong>發球規範（錄音）：</strong>球置張開平放手掌、高於桌面且在端線後；近乎垂直上拋至少 <strong>16cm</strong>（直上直下）；發球過程不得以身體或手臂遮擋對手視線。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>壘球<br><span class="sub">課本</span></strong></td>
+            <td>正規 <strong>7局</strong>，總得分高者勝</td>
+            <td>接球 20 秒內投；靜止 2–5 秒；練投首局/換投 1 分 5 球、2 局起 1 分 3 球</td>
+            <td><span class="badge-no">✕ 無</span><br>七局平手進延長</td>
+            <td>
+              <strong>投捕：</strong>掌低臀繞環 1 圈、軸心腳觸板不中斷、禁牽制；故意四壞告知主審；7 局守方暫停限 3 次（超次換投）；圈內持球死球；禁異物、禁白/黃手套；2 出局捕手上壘可設臨時跑壘員。<br>
+              <strong>跑壘器材服裝：</strong>出球瞬間離壘；一壘雙色壘包（滾地跑橘/返壘白）；不死三振（一壘無人 0/1 出局漏接第 3 好球可跑，有人直出局）。棒 &lt;86.4cm、粗 &lt;5.7cm（棒 &lt;7）、重 &lt;1077g；球 177–200g、周 30.2–30.8cm（棒 23.5）；同隊同色、2 人+汗衫同色、袖套雙臂同長袖色、襪須覆腿。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>田徑<br><span class="sub">短跑接力</span></strong></td>
+            <td>計時決名次；以 <strong>軀幹</strong> 抵終點線內緣垂直面判</td>
+            <td>無倒數；除全能外，第 1 次起跑犯規失格</td>
+            <td><span class="badge-no">✕ 無</span></td>
+            <td>
+              <strong>短跑：</strong>100/200/400m；蹲踞式起跑＋起跑架（口令：各就位、預備、鳴槍）；全程分道跑。<br>
+              <strong>接力：</strong>4×100m（接力區 30m、全程分道）、4×400m（接力區 20m、1 棒及 2 棒前 100m 分道後搶道）；1 棒蹲踞起跑架；以棒位判出區（超區失格）；未完成掉棒由傳棒者撿起於區內完成。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 2. 壹、課本畫線重點與圖片精華 -->
+  <article class="card study-section" id="sec-textbook" data-section="sec-textbook">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">壹、課本畫線重點（第 1–50 題）</span>
+        <h3>📖 身體組成、水域安全、田徑前言與球類動作要領</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="p1">📝 刷課本重點 (50題) →</button>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-card-head">
+          <h4>一、身體組成、伸展與柔軟度（1–12 題）</h4>
+          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u1">練習 1–12 題</button>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>身體組成定義：</strong>指<strong>脂肪</strong>在身體中所占比例；將人體分為「脂肪（如皮下油脂）」與「非脂肪（肌肉、骨骼、水分、內臟器官）」。</li>
+          <li><strong>脂肪功能與風險：</strong>保護內臟、保持體溫恆定；脂肪過高易罹患<strong>心血管疾病、高血壓、糖尿病與代謝失調</strong>。</li>
+          <li><strong>改善方式：</strong>從事<strong>有氧運動</strong>，若配合<strong>重量訓練</strong>效果更佳。</li>
+          <li><strong>熱量計算公式：</strong><code>消耗總熱量（卡路里）＝ 基礎代謝率 × 活動強度 ＋ 運動消耗熱量</code></li>
+          <li><strong>柔軟度與伸展原則：</strong>包含全身關節、盡量每天實施；影響因素為「關節、軟骨、肌肉、肌腱、韌帶與運動」。</li>
+          <li><strong>伸展分類：</strong><strong>靜態伸展</strong>（專家視為安全且較有效，每個動作維持 <strong>15～30 秒</strong>至肌群緊繃感）；<strong>動態伸展</strong>（每個動作 <strong>2×8 至 4×8 拍</strong>，如有氧舞蹈）。</li>
+          <li><strong>坐姿體前彎檢測：</strong>脫鞋後腳跟底部與布尺 <strong>25 公分</strong> 記號平齊，兩腳分開與肩同寬、膝蓋伸直、腳尖朝上。</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-head">
+          <h4>二、水域安全與救溺五步（13–27 題）</h4>
+          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u2">練習 13–27 題</button>
+        </div>
+        <div class="five-steps">
+          <div class="step-pill"><b>1. 叫</b><span>大聲呼救</span></div>
+          <div class="step-pill"><b>2. 叫</b><span>呼叫 119、118、110、112</span></div>
+          <div class="step-pill"><b>3. 伸</b><span>延伸物（竹竿、樹枝）</span></div>
+          <div class="step-pill"><b>4. 拋</b><span>漂浮物（球、繩、瓶）</span></div>
+          <div class="step-pill"><b>5. 划</b><span>大型浮具（船、浮木、救生圈、救生浮標、保麗龍）</span></div>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>核心觀念：</strong>「叫叫伸拋划，<strong>救溺先自保</strong>」。</li>
+          <li><strong>救生 3 原則：</strong>岸上救生優於下水救生、器材救生優於徒手救生、<strong>團隊救生優於個人救生</strong>。</li>
+          <li><strong>仰漂要領：</strong>深吸一口氣、頭往後仰、雙手向兩旁呈大字型、掌心向上，加重背部重力。</li>
+          <li><strong>小腿抽筋自解：</strong>先吸大口氣埋頭，一手握住腳趾、另一手頂住膝關節，用力拉腳趾並輕輕按摩抽筋處。</li>
+          <li><strong>標示分類：</strong><strong>禁止標示（紅圈斜線）</strong>＝禁止游泳、禁止跳水；<strong>警告標示（黃色菱形）</strong>＝小心暗流、小心水母、水深危險。</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-head">
+          <h4>三、田徑前言與 4×100 公尺接力（28–38 題）</h4>
+          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u3">練習 28–38 題</button>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>起源與分類：</strong>遠古人類「<strong>跑、跳、擲</strong>」能力演變；<strong>田賽</strong>以距離測量（跳高、投擲），<strong>徑賽</strong>以時間測量（跨欄跑、馬拉松、競走）。</li>
+          <li><strong>歷史與路跑：</strong>短距離跑自<strong>西元前 776 年</strong>第一屆古希臘奧運發展至今（訓練速度最有效）；2023 全臺路跑四百多場，平均每週約 <strong>8 場</strong>。</li>
+          <li><strong>重要紀錄：</strong>世界男子 100m 紀錄保持人 <strong>尤賽恩・博爾特（Usain Bolt）9 秒 58</strong>（2009 柏林）；我國全國紀錄保持人 <strong>楊俊瀚</strong>（100m <strong>10 秒 11</strong>、200m <strong>20 秒 33</strong>）。</li>
+          <li><strong>4×100m 課本要點：</strong>第一棒持棒蹲踞式起跑（要領同 200m），後三棒站立式；接力區 <strong>30 公尺</strong>（以接力棒位置判定）；主要採「<strong>下壓式</strong>」傳接且不換手（<strong>第 1、3 棒右手持棒沿內側跑；第 2、4 棒左手持棒沿外側跑</strong>）。</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-head">
+          <h4>四、籃球起源、排球修正傳球與壘球離壘（39–50 題）</h4>
+          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u4">練習 39–50 題</button>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>籃球起源：</strong>西元 <strong>1891 年</strong>由美國麻薩諸塞州春田市基督教青年會（YMCA）體育指導老師 <strong>奈・史密斯（Naismith）博士</strong>發明；現階段一般愛好者以<strong>半場三對三</strong>為主要活動。</li>
+          <li><strong>排球「修正高手傳球」：</strong>面對高度、速度、角度變化大的<strong>飄浮發球</strong>亦為必備技術。下肢力量集中於<strong>腳掌前段</strong>；支撐腳在<strong>左腳並屈膝</strong>，雙手拇指與食指呈<strong>小三角形</strong>；雙肘屈肘微開呈大三角形且<strong>不得低於肩膀</strong>，手心圓球狀置於額頭前上方、由指間看著球。</li>
+          <li><strong>力量傳遞順序：</strong>後腳推蹬伸膝 → 腰 → 重心由後腳往前腳帶動 → 肩膀 → 直肘延伸 → 手腕加速 → 拇指與食指控制球體。</li>
+          <li><strong>壘球離壘要領：</strong>棒球投手可牽制且跑者可提前離壘；<strong>壘球不能牽制，跑者須在投手投出球瞬間才能離壘</strong>。左腳腳跟踩壘、右腳在後，隨節奏重心前移後，當投手手臂繞至臀部時上身前傾準備；步幅小而快速起跑 <strong>2～3 步</strong>，身體朝向打者、重心降低判斷返壘或推進。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. 單元 01 籃球 -->
+  <article class="card study-section" id="sec-u1" data-section="sec-u1">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 01 ／ 課本 p.84–85、黑板筆記與錄音重點</span>
+        <h3>🏀 籃球（FIBA 國際規則 5×5 ＆ 三對三半場規則）</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u5">📝 練習單元一 (18題) →</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <h4>一、FIBA 國際籃球規則（5對5）核心要點</h4>
+        <ul class="bullet-list">
+          <li><strong>比賽時間與勝負：</strong>每節 <strong>10 分鐘 × 4 節</strong>（NBA 為 12 分鐘）；四節合計總分高者勝（非搶分制），無 Deuce，平手進入延長賽（每次延長賽僅 1 次暫停）。</li>
+          <li><strong>跳球與球權輪替：</strong>僅第一節開賽跳球，其餘跳球改採輪替發界外球（以首節未得球權方優先），於最接近界外處發球。</li>
+          <li><strong>暫停規定：</strong>上半場每隊 <strong>2 次</strong>、下半場 <strong>3 次</strong>（第 4 節最後 2 分鐘最多 2 次）；未使用不得挪用至下半場或延長賽。</li>
+          <li><strong>24 秒進攻時鐘：</strong>活球控制後須於 24 秒內投籃；<strong>碰籃圈無違例</strong>，僅碰籃板或未碰籃圈違例。未中籃但原進攻隊重獲球權，時間回歸 <strong>14 秒</strong>。</li>
+          <li><strong>秒數違例（錄音重點）：</strong><strong>3 秒</strong>（進攻禁區）、<strong>5 秒</strong>（發界外球 5 秒；受近身一臂距離壓迫時持球 5 秒內須運／傳／投）、<strong>8 秒</strong>（推進過半場）。</li>
+          <li><strong>違例與特殊犯規：</strong>違例含走步、二次運球；特殊犯規含技術犯規（比出「<strong>T</strong>」字手勢）、違反運動道德犯規、奪權犯規。</li>
+        </ul>
+
+        <h4>二、FIBA 三對三（3×3）半場規則與場地規格</h4>
+        <ul class="bullet-list">
+          <li><strong>時間與勝負：</strong>單場 <strong>10 分鐘</strong>，先得 <strong>21 分</strong> 或時間終了分數高者勝；平手休息 1 分鐘進加時賽，<strong>先得 2 分者勝</strong>；擲硬幣決定開賽球權。</li>
+          <li><strong>場地與人員：</strong>標準場寬 <strong>15m × 長 11m</strong>（或傳統半場），罰球線 <strong>5.8m</strong>、2 分弧距籃架 <strong>6.75m</strong>，籃下設「無撞人半圓」，投籃時鐘（<strong>12 秒</strong>）裝於防撞墊內。報名 <strong>4 人</strong>（場上 3 人、替補 1 人）。</li>
+          <li><strong>攻守轉換與計分：</strong>每次得分後，對隊須運球或傳球至圓弧外續賽；圓弧內 <strong>1 分</strong>、圓弧外 <strong>2 分</strong>、罰球 <strong>1 分</strong>。</li>
+          <li><strong>犯規與罰球：</strong>進攻犯規不罰球僅累計犯規並換權。團犯達 6 次進加罰：<strong>第 7、8、9 次判 2 罰</strong>，<strong>第 10 次以上判 2 罰＋球權</strong>；防守侵犯弧內投籃 1 罰、弧外 2 罰。</li>
+        </ul>
+      </div>
+      <div class="diagram-box" data-zoom="svg-3x3">
+        <div class="diagram-title">FIBA 3×3 半場規格與計分示意圖（點擊放大）</div>
+        <svg id="svg-3x3" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FIBA 3x3 場地規格示意圖">
+          <rect width="420" height="310" rx="12" fill="#fffaf3"/>
+          <rect x="35" y="25" width="350" height="255" fill="#fde8c8" stroke="#b45309" stroke-width="2.5"/>
+          <!-- Backboard & Hoop -->
+          <line x1="185" y1="38" x2="235" y2="38" stroke="#334155" stroke-width="4"/>
+          <circle cx="210" cy="52" r="8" fill="none" stroke="#ea580c" stroke-width="3"/>
+          <!-- No-charge semi-circle -->
+          <path d="M 185 52 A 25 25 0 0 0 235 52" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="210" y="72" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="700">無撞人半圓</text>
+          <!-- Paint / Free throw -->
+          <rect x="145" y="25" width="130" height="125" fill="rgba(245,158,11,0.18)" stroke="#92400e" stroke-width="2"/>
+          <line x1="145" y1="150" x2="275" y2="150" stroke="#92400e" stroke-width="2.5"/>
+          <text x="210" y="143" text-anchor="middle" font-size="11" fill="#78350f" font-weight="700">罰球線 5.8m</text>
+          <!-- 2-point arc -->
+          <path d="M 68 25 L 68 95 A 145 145 0 0 0 352 95 L 352 25" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="210" y="195" text-anchor="middle" font-size="12" fill="#1e40af" font-weight="700">弧內 1 分（2 分弧距籃架 6.75m）</text>
+          <text x="210" y="256" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700">弧外 2 分（得分後需運/傳回弧外）</text>
+          <!-- Dimension labels -->
+          <text x="210" y="298" text-anchor="middle" font-size="12" fill="#334155" font-weight="700">標準寬 15m × 長 11m ｜ 投籃時鐘 12 秒（裝於防撞墊內）</text>
+          <text x="210" y="17" text-anchor="middle" font-size="11" fill="#475569">報名 4 人（場上 3 人、替補 1 人）</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. 單元 02 排球 -->
+  <article class="card study-section" id="sec-u2" data-section="sec-u2">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 02 ／ 課本 p.102–103（圖 6-29）、黑板筆記與錄音重點</span>
+        <h3>🏐 排球（六人制場地、發球、連擊與自由球員規則）</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u6">📝 練習單元二 (16題) →</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>設備項目</th><th>標準尺寸與課本規定說明</th></tr></thead>
+            <tbody>
+              <tr><td><strong>比賽場地</strong></td><td>全長 <strong>18m × 寬 9m</strong>（前場攻擊線距中線 <strong>3m</strong>、後場 <strong>6m</strong>），底線後為發球區。</td></tr>
+              <tr><td><strong>網高與球柱</strong></td><td>以中央高度為準：<strong>男子組 2.43m</strong>、<strong>女子組 2.24m</strong>；兩側球柱高 <strong>2.55m</strong>。</td></tr>
+              <tr><td><strong>球網與水平帶</strong></td><td>網寬 <strong>1m</strong>、長 <strong>9.5–10m</strong>（標誌帶外各 25–50cm）；雙面白色帆布水平帶<strong>上寬 7cm、下寬 5cm</strong>。</td></tr>
+              <tr><td><strong>標誌帶</strong></td><td>兩條白色垂直掛於邊線正上方，<strong>寬 5cm、長 1m（100cm）</strong>，視為球網一部分。</td></tr>
+              <tr><td><strong>標誌竿</strong></td><td>長 <strong>1.8m</strong>、直徑 <strong>10mm</strong>（玻璃纖維韌性材質），懸於標誌帶外緣、<strong>凸出網頂 80cm</strong>，每 <strong>10cm 紅白相間</strong>，界定有效穿越空間。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>二、發球六大要點 ＆ 違例與自由球員</h4>
+        <ol class="num-list">
+          <li><strong>拋球次數：</strong>僅允許拋起或離手 <strong>1 次</strong>（向地上運球或雙手移傳允許）。</li>
+          <li><strong>發球時限：</strong>第一裁判鳴笛後須於 <strong>8 秒內</strong> 擊出；鳴笛前發球無效須重發。</li>
+          <li><strong>攔網與觸網：</strong>對方發球時<strong>不准攔網</strong>；發球飛躍球網時<strong>可以觸網</strong>。</li>
+          <li><strong>站位規定：</strong>發球瞬間<strong>接發球隊須依輪轉順序站位</strong>；發球隊除發球員外可自由站位。</li>
+          <li><strong>發球踩線：</strong>於發球有效區內擊球，擊球時<strong>不可踩踏底線</strong>。</li>
+          <li><strong>禁止遮蔽：</strong>發球隊任何球員發球時<strong>禁止將手高舉過頭</strong>，直到球通過球網。</li>
+        </ol>
+        <p class="callout"><strong>連擊／持球：</strong>判對方得 1 分並取得發球權。<strong>自由球員（Libero）：</strong>穿著對比色球衣、專責後排防守與接發球替換，受專屬替換與攻擊限制。</p>
+      </div>
+      <div class="diagram-box" data-zoom="svg-volleyball">
+        <div class="diagram-title">排球場地與球網標誌竿尺寸示意圖（點擊放大）</div>
+        <svg id="svg-volleyball" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="排球場地與標誌竿尺寸示意圖">
+          <rect width="420" height="310" rx="12" fill="#f0f9ff"/>
+          <!-- Net elevation top half -->
+          <text x="210" y="20" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="700">球網與標誌竿立面規格（中央網高：男 2.43m ／ 女 2.24m）</text>
+          <!-- Poles -->
+          <line x1="48" y1="35" x2="48" y2="145" stroke="#334155" stroke-width="5"/>
+          <line x1="372" y1="35" x2="372" y2="145" stroke="#334155" stroke-width="5"/>
+          <text x="34" y="95" font-size="10" fill="#334155" transform="rotate(-90 34 95)" text-anchor="middle" font-weight="700">球柱 2.55m</text>
+          <!-- Net mesh -->
+          <rect x="65" y="65" width="290" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          <line x1="65" y1="65" x2="355" y2="65" stroke="#0f172a" stroke-width="4"/>
+          <line x1="65" y1="111" x2="355" y2="111" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="210" y="83" text-anchor="middle" font-size="10" fill="#1e293b" font-weight="700">上水平帶 7cm ｜ 網寬 1m × 長 9.5–10m</text>
+          <text x="210" y="102" text-anchor="middle" font-size="10" fill="#475569">下水平帶 5cm（標誌帶外各延伸 25–50cm）</text>
+          <!-- Side bands & Antennae -->
+          <rect x="85" y="65" width="7" height="46" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <rect x="328" y="65" width="7" height="46" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <!-- Antennae protruding 80cm -->
+          <line x1="85" y1="30" x2="85" y2="111" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 6"/>
+          <line x1="335" y1="30" x2="335" y2="111" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="140" y="42" font-size="10" fill="#b91c1c" font-weight="700">標誌竿 1.8m（Ø10mm，凸出網頂 80cm）</text>
+          <text x="140" y="55" font-size="10" fill="#0369a1">標誌帶 5cm×1m（紅白每 10cm 相間）</text>
+          <!-- Floor court bottom half -->
+          <rect x="45" y="170" width="330" height="115" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <line x1="210" y1="170" x2="210" y2="285" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="155" y1="170" x2="155" y2="285" stroke="#9a3412" stroke-width="2" stroke-dasharray="5 3"/>
+          <line x1="265" y1="170" x2="265" y2="285" stroke="#9a3412" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="100" y="232" text-anchor="middle" font-size="11" fill="#7c2d12" font-weight="700">後場 6m</text>
+          <text x="182" y="232" text-anchor="middle" font-size="11" fill="#7c2d12" font-weight="700">前場 3m</text>
+          <text x="238" y="232" text-anchor="middle" font-size="11" fill="#7c2d12" font-weight="700">前場 3m</text>
+          <text x="320" y="232" text-anchor="middle" font-size="11" fill="#7c2d12" font-weight="700">後場 6m</text>
+          <text x="210" y="302" text-anchor="middle" font-size="11" fill="#334155" font-weight="700">全場 18m × 寬 9m ｜ 前四局 25 分、第五局 15 分（Deuce 連得 2 分）</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. 單元 03 羽球 -->
+  <article class="card study-section" id="sec-u3" data-section="sec-u3">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 03 ／ 課本 p.120–121（圖 7-14、7-15）、黑板與錄音重點</span>
+        <h3>🏸 羽球（計分新舊制、發球限制與過網擊球規則）</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u7">📝 練習單元三 (14題) →</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <h4>一、計分方式與新舊賽制對照</h4>
+        <ul class="bullet-list">
+          <li><strong>基本賽制：</strong>三局二勝制、每球得分；<strong>贏得該局者次局首先發球</strong>。</li>
+          <li><strong>課本現行 21 分制：</strong>先達 21 分勝；20 平須連得 2 分，<strong>29 平先達第 30 分勝</strong>。</li>
+          <li><strong class="hl-red">課堂筆記 15 分新制：</strong>BWF 2026 年通過、預計 2027 年生效；14 平須連得 2 分，<strong>20 平先達第 21 分勝</strong>。</li>
+          <li><strong>時間試行：</strong>BWF 於 2026 年試行 <strong>25 秒回合間隔計時</strong>。</li>
+        </ul>
+        <h4>二、發球規範（圖 7-14、7-15）與過網擊球</h4>
+        <ul class="bullet-list">
+          <li><strong>對角站位與腳部：</strong>站對角線發球區，雙方雙腳固定不得移動且部分觸地、不踩界線。</li>
+          <li><strong>單打發球區：</strong>得分 <strong>0 或偶數站右區</strong>；得分 <strong>奇數站左區</strong>。錯誤立即更正位置並<strong>保留原分數</strong>。</li>
+          <li><strong>115 公分高度限制（錄音重點）：</strong>擊球瞬間整個羽球須在地面量起 <strong>1.15m（115cm）以下</strong>（替代標準：腰部／最低肋骨最下緣以下）。因身材高矮不一故統一；發球越高球越平具攻擊性，越低弧線高易遭撲球。</li>
+          <li><strong>球拍角度：</strong>拍柄（底部）須朝向下方，且<strong>整個拍頭低於拍柄</strong>。</li>
+          <li><strong>過網擊球判定（錄音重點）：</strong>球在對方場區上方尚未過網即伸拍擊球＝<strong>過網擊球犯規</strong>；若擊球瞬間球已位於網頂或己方空間，擊球後隨勢動作過網（未觸網）＝<strong>不算犯規</strong>。</li>
+        </ul>
+      </div>
+      <div class="diagram-box" data-zoom="svg-badminton">
+        <div class="diagram-title">羽球 115cm 發球高度與過網擊球判定示意圖（點擊放大）</div>
+        <svg id="svg-badminton" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="羽球發球與過網擊球示意圖">
+          <rect width="420" height="290" rx="12" fill="#ecfdf5"/>
+          <!-- Left: 115cm serve -->
+          <text x="105" y="24" text-anchor="middle" font-size="12" fill="#065f46" font-weight="700">合法發球規範</text>
+          <line x1="25" y1="225" x2="195" y2="225" stroke="#334155" stroke-width="2.5"/>
+          <line x1="35" y1="125" x2="185" y2="125" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="110" y="117" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">≤ 115 cm（1.15m）</text>
+          <text x="110" y="142" text-anchor="middle" font-size="10" fill="#065f46">替代：最低肋骨下緣</text>
+          <!-- Racket angle -->
+          <line x1="85" y1="145" x2="115" y2="185" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="122" cy="195" rx="11" ry="15" transform="rotate(-35 122 195)" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="136" cy="150" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <text x="110" y="245" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">拍柄朝下，整個拍頭低於拍柄</text>
+          <text x="110" y="262" text-anchor="middle" font-size="10" fill="#334155">雙腳部分觸地不踩線｜0/偶右、奇左</text>
+          <!-- Divider -->
+          <line x1="210" y1="15" x2="210" y2="275" stroke="#a7f3d0" stroke-width="2"/>
+          <!-- Right: Net fault vs follow-through -->
+          <text x="315" y="24" text-anchor="middle" font-size="12" fill="#065f46" font-weight="700">過網擊球判定</text>
+          <line x1="225" y1="225" x2="405" y2="225" stroke="#334155" stroke-width="2.5"/>
+          <line x1="315" y1="90" x2="315" y2="225" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="268" y="65" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">己方空間</text>
+          <text x="362" y="65" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="700">對方空間</text>
+          <!-- Illegal -->
+          <circle cx="348" cy="105" r="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <path d="M 285 125 L 340 108" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3 2"/>
+          <text x="355" y="130" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="700">✕ 伸過網擊球犯規</text>
+          <!-- Legal follow-through -->
+          <circle cx="290" cy="155" r="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <path d="M 275 180 Q 305 155 335 168" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="315" y="202" text-anchor="middle" font-size="10" fill="#15803d" font-weight="700">○ 己方/網頂擊球後隨勢過網合法</text>
+          <text x="315" y="262" text-anchor="middle" font-size="10" fill="#b45309" font-weight="700">（過程皆不可觸網）</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6. 單元 04 桌球 -->
+  <article class="card study-section" id="sec-u4" data-section="sec-u4">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 04 ／ 黑板筆記、錄音口述重點與官方規則補充</span>
+        <h3>🏓 桌球（計分、Deuce、時間限制與發球規範）</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u8">📝 練習單元四 (12題) →</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <ul class="bullet-list">
+          <li><strong>計分與 Deuce：</strong>每球得分制、每局先達 <strong>11 分</strong> 勝；<strong>10 比 10</strong> 進入 Deuce，任一方須連續領先 2 分獲勝，<strong>無上限封頂</strong>。</li>
+          <li><strong>發球檢核 4 大規範（錄音重點）：</strong>
+            <br>① <strong>持球與位置：</strong>球靜止置於張開且平放之手掌心上，高於檯面水平面且在端線後方。
+            <br>② <strong>上拋高度：</strong>近乎垂直向上拋起至少 <strong>16 公分</strong>。
+            <br>③ <strong>拋球軌跡：</strong>直上直下不帶旋轉，待球自最高點開始下降後方可揮拍擊球。
+            <br>④ <strong>禁止遮擋：</strong>球離手至擊球瞬間，不得以身體、衣物或非持拍手臂遮擋視線。
+          </li>
+          <li><strong>時間限制（輪換發球法 Expedite System）：</strong>一般無單球發球倒數；若單局滿 <strong>10 分鐘</strong> 且雙方得分總和 <strong>未達 18 分</strong>（例如 9：9 已達 18 分則不啟動），即啟動輪換發球法：雙方輪流各發 1 球，接發方合法回擊達 <strong>13 次</strong> 即直接判接發方得分（防消極拖延）。</li>
+        </ul>
+      </div>
+      <div class="diagram-box" data-zoom="svg-tabletennis">
+        <div class="diagram-title">桌球發球垂直拋高 16cm 與輪換發球法示意圖（點擊放大）</div>
+        <svg id="svg-tabletennis" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="桌球發球規範示意圖">
+          <rect width="420" height="260" rx="12" fill="#eff6ff"/>
+          <!-- Table -->
+          <line x1="150" y1="170" x2="395" y2="170" stroke="#1d4ed8" stroke-width="5"/>
+          <line x1="272" y1="145" x2="272" y2="170" stroke="#0f172a" stroke-width="3"/>
+          <text x="150" y="188" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="700">端線（球須在端線後＆高於檯面）</text>
+          <!-- Toss -->
+          <circle cx="95" cy="145" r="9" fill="#ffffff" stroke="#ea580c" stroke-width="2.5"/>
+          <line x1="95" y1="134" x2="95" y2="58" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="95" cy="50" r="9" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="54" y="100" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="700">≥ 16 cm</text>
+          <text x="95" y="34" text-anchor="middle" font-size="11" fill="#92400e" font-weight="700">最高點下降後擊球（無旋轉直上直下）</text>
+          <path d="M 74 155 Q 95 162 118 155" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <text x="95" y="212" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="700">張開平放掌心靜止｜禁身體/衣物/手臂遮擋</text>
+          <rect x="25" y="224" width="370" height="26" rx="6" fill="#dbeafe"/>
+          <text x="210" y="241" text-anchor="middle" font-size="11" fill="#1e40af" font-weight="700">輪換發球法：滿 10 分鐘 ＆ 合計＜18 分啟動 ｜ 接發回擊達 13 次即得分</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7. 單元 05 壘球 -->
+  <article class="card study-section" id="sec-u5" data-section="sec-u5">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 05 ／ 課本 p.140–142（圖 8-31、8-32、8-33、表 8-1）</span>
+        <h3>🥎 壘球（投捕手、離壘、不死三振、器材與服裝規定）</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u9">📝 練習單元五 (16題) →</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <ul class="bullet-list">
+          <li><strong>基本賽制與投捕時限：</strong>正規 <strong>7 局</strong>無 Deuce（平手進延長）。接回傳球 <strong>20 秒內</strong> 投出；靜止停留 <strong>2–5 秒</strong>；手掌低於臀部繞環 1 圈、軸心腳持續觸板、不得中斷、<strong>禁牽制</strong>。</li>
+          <li><strong>練投與暫停：</strong>首局或換投練投限 <strong>1 分鐘 5 球</strong>；第 2 局起限 <strong>1 分鐘 3 球</strong>（時間將屆或超時限再投 1 球）。7 局守方暫停限 <strong>3 次</strong>，超次強迫換投。</li>
+          <li><strong>保送、死球與代跑：</strong>故意四壞告知主審免投；投手圈內持球為死球；2 出局捕手上壘可由<strong>最後出局且不在壘者</strong>任臨時跑壘員。</li>
+          <li><strong>裝備與防滑粉：</strong>禁塗異物於球／手套／衣物；球審掌控下用防滑粉擦掌，不用置於投手板後方圈內地面；因球為白／黃色，<strong>投手禁用白、黃色手套</strong>。</li>
+          <li><strong>不死三振：</strong><strong>一壘無人、0 或 1 出局</strong> 捕手漏接第 3 好球可跑向一壘；若一壘有人且 0/1 出局則直接判三振出局。</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>器材項目</th><th>壘球標準（表 8-1）</th><th>棒球對照</th><th>服裝規定（圖 8-33）</th></tr></thead>
+            <tbody>
+              <tr><td>球棒長／重</td><td>長 <strong>&lt; 86.4cm</strong>；重 <strong>&lt; 1077g</strong></td><td>—</td><td rowspan="3">• 同隊同色、裝飾、款式<br>• 汗衫 2 人以上須同色<br>• 袖套同長袖汗衫色且<strong>須雙臂配戴</strong><br>• 球褲長短皆可，均須有襪覆蓋腿部</td></tr>
+              <tr><td>球棒粗端</td><td><strong>&lt; 5.7 cm</strong></td><td>不超過 7 cm</td></tr>
+              <tr><td>球重／圓周</td><td><strong>177–200g</strong>；周 <strong>30.2–30.8cm</strong></td><td>周 23.5 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="diagram-box" data-zoom="svg-softball">
+        <div class="diagram-title">壘球一壘雙色壘包（圖 8-31）與離壘規則示意圖（點擊放大）</div>
+        <svg id="svg-softball" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="壘球一壘雙色壘包示意圖">
+          <rect width="420" height="260" rx="12" fill="#fff7ed"/>
+          <!-- Foul line -->
+          <line x1="210" y1="30" x2="210" y2="215" stroke="#475569" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="115" y="45" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">界內區（守方踩白）</text>
+          <text x="315" y="45" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">界外區（跑者踩橘）</text>
+          <!-- Double base -->
+          <rect x="135" y="90" width="75" height="75" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+          <rect x="210" y="90" width="75" height="75" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+          <text x="172" y="132" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">白色壘包</text>
+          <text x="248" y="132" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">橘色壘包</text>
+          <text x="172" y="185" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="700">返壘踩白</text>
+          <text x="248" y="185" text-anchor="middle" font-size="11" fill="#c2410c" font-weight="700">滾地跑一壘踩橘</text>
+          <text x="210" y="218" text-anchor="middle" font-size="11" fill="#334155">目的：防止與一壘手碰撞（返壘不得故意阻擋接球）</text>
+          <text x="210" y="242" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="700">離壘限制：投手不可牽制；跑者須於投手出球瞬間始可離壘</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8. 單元 06 田徑 -->
+  <article class="card study-section" id="sec-u6" data-section="sec-u6">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 06 ／ 高中體育課本「田徑 4」p.67</span>
+        <h3>🏃 田徑（短距離跑 ＆ 接力跑規則與對照）</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u10">📝 練習單元六 (12題) →</button>
+    </div>
+    <div class="table-wrap">
+      <table class="mini-table">
+        <thead>
+          <tr><th>比較項目</th><th>短距離跑</th><th>4×100 公尺接力</th><th>4×400 公尺接力</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>正式項目</strong></td><td><strong>100m、200m、400m</strong></td><td>4×100m 接力</td><td>4×400m 接力</td></tr>
+          <tr><td><strong>起跑與口令</strong></td><td>蹲踞式起跑＋起跑架<br>（各就位、預備、鳴槍）</td><td>第 1 棒蹲踞式起跑＋起跑架<br>（口令同左）</td><td>第 1 棒蹲踞式起跑＋起跑架<br>（口令同左）</td></tr>
+          <tr><td><strong>接力區長度</strong></td><td>無接力區</td><td><strong>30 公尺</strong></td><td><strong>20 公尺</strong></td></tr>
+          <tr><td><strong>分道跑規定</strong></td><td>全程分道跑</td><td>全程分道跑</td><td>僅 <strong>第 1 棒及第 2 棒前 100m</strong> 分道，後面可搶道</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="bullet-list" style="margin-top:12px;">
+      <li><strong>起跑犯規：</strong>除<strong>全能項目</strong>外，任何選手只要<strong>第一次起跑犯規</strong>即取消比賽資格。</li>
+      <li><strong>終點衝線判定：</strong>以選手「<strong>軀幹</strong>」之任何部分到達終點線內緣垂直面先後為準（以<strong>終點攝影</strong>輔助判定）。</li>
+      <li><strong>接力區與掉棒：</strong>傳接棒瞬間以「<strong>接力棒的位置</strong>」判定是否超出接力區（超出失格）；傳接未完成掉棒須由「<strong>傳棒者</strong>」撿起於區內完成傳接。</li>
+    </ul>
+  </article>
+
+  <!-- 9. 單元 07 匹克球 -->
+  <article class="card study-section" id="sec-u7" data-section="sec-u7">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">單元 07 ／ 課堂專題錄音《匹克球結集.m4a》★ 必考專章</span>
+        <h3>🥒 匹克球（Pickleball）非截擊區與雙彈跳規則結集</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u11">📝 練習單元七 (12題) →</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <ul class="bullet-list">
+          <li><strong>器材與打法核心（錄音）：</strong>球體輕巧不易控力；球拍外觀近似<strong>放大版桌球拍</strong>，極度重視<strong>控球落點</strong>而非純力量殺球。</li>
+          <li><strong>非截擊區（Non-Volley Zone，俗稱「廚房 Kitchen」）：</strong>球網兩側前方綠色區域；設立目的是<strong>避免球員貼網直接拍殺而失去對打樂趣</strong>。</li>
+          <li><strong>合法與違例：</strong>「截擊（Volley）」指來球尚未落地前於空中擊回。球員<strong>不可站於非截擊區內截擊</strong>，欲於區內擊球須先等球落地彈起一次；站於區後方（線外）可直接截擊。</li>
+          <li><strong>實戰戰術：</strong>刻意將球輕巧控落於對方非截擊區內彈起，使對手無法截擊、降低攻擊威脅；反之力量過大飛出區後易遭對方站線外凌空反擊。</li>
+        </ul>
+        <div class="callout-warn">
+          <strong>★ 雙彈跳規則（Two-Bounce Rule）錄音必考：</strong>
+          <br>每一分自發球起，球必須在雙方場地<strong>「各落地一次（共 2 次落地）」</strong>後才可自由截擊：
+          <br>• <strong>第 1 跳：</strong>A 發球過網，須先在 <strong>B 場地落地彈起一次</strong>，B 才能回擊（不可截擊發球）。
+          <br>• <strong>第 2 跳（第三拍）：</strong>B 回擊過網，須先在 <strong>A 場地落地彈起一次</strong>，A 才能回擊（第三拍不可直接截擊）。
+          <br>• <strong>第 4 拍起：</strong>完成兩次落地後，雙方可於非截擊區後方自由截擊或對打。
+          <br>• <strong>典型陷阱：</strong>若 A 在第三拍未等球於己方落地即站於線外搶拍凌空截擊 → <strong>違反雙彈跳規則，判 A 失誤失分</strong>！
+        </div>
+      </div>
+      <div class="diagram-box" data-zoom="svg-pickleball">
+        <div class="diagram-title">匹克球廚房區與雙彈跳規則（1→2→3→4拍）圖解（點擊放大）</div>
+        <svg id="svg-pickleball" viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="匹克球廚房區與雙彈跳規則示意圖">
+          <rect width="420" height="280" rx="12" fill="#f0fdf4"/>
+          <!-- Court -->
+          <rect x="30" y="35" width="360" height="165" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
+          <!-- Kitchen zones -->
+          <rect x="155" y="35" width="55" height="165" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+          <rect x="210" y="35" width="55" height="165" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+          <!-- Net -->
+          <line x1="210" y1="25" x2="210" y2="210" stroke="#0f172a" stroke-width="4"/>
+          <text x="210" y="18" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="700">球網</text>
+          <text x="182" y="54" text-anchor="middle" font-size="10.5" fill="#14532d" font-weight="700">非截擊區<tspan x="182" dy="13">(廚房)</tspan></text>
+          <text x="238" y="54" text-anchor="middle" font-size="10.5" fill="#14532d" font-weight="700">非截擊區<tspan x="238" dy="13">(廚房)</tspan></text>
+          <text x="85" y="55" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">A 發球方</text>
+          <text x="335" y="55" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">B 接發方</text>
+          <!-- Bounce arrows (kept in lower-mid lane below kitchen labels) -->
+          <path d="M 65 140 Q 195 78 325 140" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <circle cx="325" cy="140" r="7" fill="#ea580c"/>
+          <text x="325" y="166" text-anchor="middle" font-size="10" fill="#9a3412" font-weight="700">① 第1跳(發球必落)</text>
+          <path d="M 325 140 Q 200 105 95 162" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <circle cx="95" cy="162" r="7" fill="#dc2626"/>
+          <text x="95" y="185" text-anchor="middle" font-size="10" fill="#991b1b" font-weight="700">② 第2跳(第3拍禁截擊!)</text>
+          <rect x="30" y="216" width="360" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="210" y="236" text-anchor="middle" font-size="11" fill="#14532d" font-weight="700">第 4 拍起：完成雙彈跳，雙方可於「線外（廚房後方）」自由截擊</text>
+          <text x="210" y="254" text-anchor="middle" font-size="10.5" fill="#166534">站於廚房內永遠不可截擊（必須等球彈跳一次後才能擊球）</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+</section>
+  </main>
+
+  <!-- Crazy Mode Intro Modal -->
+  <div id="crazyIntroModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="crazyModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="crazyModalTitle">⚡ 進入「瘋狂刷題模式」規則說明</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCrazyModalX" aria-label="關閉">✕</button>
+      </div>
+      <p class="muted">高強度記憶訓練模式，答對光速推進、答錯立刻鎖定重作並追加三次延後複習！</p>
+      <ul class="modal-rules">
+        <li><strong>✅ 答對自動跳下一題：</strong>作答正確立即顯示綠框回饋，自動推進至下一題。</li>
+        <li><strong>⏱️ 答錯顯示正解並倒數 3 秒重作：</strong>答錯立即標記正解、同步加入錯題本，並鎖定選項倒數 <code>3 → 2 → 1</code> 秒後清空作答狀態，要求<strong>立即重新作答本題</strong>直到答對才能前進。</li>
+        <li><strong>🔁 3 題後再出且累計 +3 次：</strong>每答錯一次即為該題累加 <code>+3</code> 次加強複習（無論首次、重作或加強複習中再錯皆累加）。過關後會排在 <strong>3 題之後</strong> 再次出題，每次加強答對扣 1 次，直到剩餘次數全數消完為止！</li>
+        <li><strong>🎯 相容所有設定：</strong>支援全部題庫、分單元、錯題本、打亂題目／答案順序及隨時重新開始。</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelCrazyModalBtn">取消返回</button>
+        <button type="button" class="btn btn-crazy" id="startCrazyModalBtn">🚀 開始瘋狂刷題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagram Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="lightboxTitle">規則示意圖</h3>
+        <button type="button" class="btn btn-sm" id="closeLightboxBtn">✕ 關閉 (ESC)</button>
+      </div>
+      <div id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const UNITS = [{"id": "u1", "part": "p1", "partLabel": "壹、課本重點", "name": "身體組成、伸展方式與柔軟度", "short": "身體與伸展", "range": "1–12", "expected": 12}, {"id": "u2", "part": "p1", "partLabel": "壹、課本重點", "name": "水域安全與救溺五步「叫、叫、伸、拋、划」", "short": "水域安全", "range": "13–27", "expected": 15}, {"id": "u3", "part": "p1", "partLabel": "壹、課本重點", "name": "田徑前言與 4×100 公尺接力", "short": "田徑前言", "range": "28–38", "expected": 11}, {"id": "u4", "part": "p1", "partLabel": "壹、課本重點", "name": "籃球起源、排球修正高手傳球與壘球離壘", "short": "籃排壘課本", "range": "39–50", "expected": 12}, {"id": "u5", "part": "p2", "partLabel": "貳、規則專章", "name": "單元一：籃球規則（FIBA 5×5 與 3×3）", "short": "單元一 籃球", "range": "51–68", "expected": 18}, {"id": "u6", "part": "p2", "partLabel": "貳、規則專章", "name": "單元二：排球六人制規則", "short": "單元二 排球", "range": "69–84", "expected": 16}, {"id": "u7", "part": "p2", "partLabel": "貳、規則專章", "name": "單元三：羽球規則（新舊制、發球與過網擊球）", "short": "單元三 羽球", "range": "85–98", "expected": 14}, {"id": "u8", "part": "p2", "partLabel": "貳、規則專章", "name": "單元四：桌球規則", "short": "單元四 桌球", "range": "99–110", "expected": 12}, {"id": "u9", "part": "p2", "partLabel": "貳、規則專章", "name": "單元五：壘球規則（投捕、不死三振、器材與服裝）", "short": "單元五 壘球", "range": "111–126", "expected": 16}, {"id": "u10", "part": "p2", "partLabel": "貳、規則專章", "name": "單元六：田徑規則（短距離跑與接力跑）", "short": "單元六 田徑", "range": "127–138", "expected": 12}, {"id": "u11", "part": "p2", "partLabel": "貳、規則專章", "name": "單元七：匹克球（Pickleball）必考專章", "short": "單元七 匹克球", "range": "139–150", "expected": 12}];
+    const QUESTIONS = [{"id": 1, "unit": "u1", "answer": "B", "q": "體適能要素中的「身體組成」，主要是指下列何者在身體中所占的比例？", "opts": ["水分", "脂肪", "骨骼", "內臟器官"]}, {"id": 2, "unit": "u1", "answer": "C", "q": "身體組成將人體分為「脂肪」與「非脂肪」兩大部分，下列何者不屬於「非脂肪」的範疇？", "opts": ["肌肉與骨骼", "水分", "皮下油脂", "內臟器官"]}, {"id": 3, "unit": "u1", "answer": "A", "q": "脂肪在人體中具有哪些重要生理功能？", "opts": ["保護內臟、保持體溫恆定", "製造紅血球、強化關節軟骨", "加速神經傳導、擴大關節活動度", "增加肺活量、提升瞬間爆發力"]}, {"id": 4, "unit": "u1", "answer": "D", "q": "關於身體組成與健康的敘述，下列何者正確？", "opts": ["脂肪比例愈高代表身體組成愈佳", "脂肪含量高者較不易罹患高血壓", "只要節食不運動即可最健康地改善身體組成", "脂肪含量高者較容易罹患心血管疾病、高血壓、糖尿病與代謝失調等問題"]}, {"id": 5, "unit": "u1", "answer": "B", "q": "要有效且健康地改善身體組成，課本指出必須從事何種運動，若能配合「重量訓練」將更具效果？", "opts": ["高強度無氧短跑", "有氧運動", "單純靜態冥想", "爆發力投擲訓練"]}, {"id": 6, "unit": "u1", "answer": "C", "q": "依據課本公式，「消耗的總熱量（卡路里）」應如何計算？", "opts": ["基礎代謝率＋活動強度×運動消耗熱量", "基礎代謝率×運動消耗熱量＋活動強度", "基礎代謝率×活動強度＋運動消耗熱量", "（基礎代謝率＋運動消耗熱量）×活動強度"]}, {"id": 7, "unit": "u1", "answer": "A", "q": "柔軟度的訓練多是以伸展方式來進行，其訓練範圍與實施頻率原則為何？", "opts": ["範圍應包含全身關節，盡量每天實施", "僅針對下肢關節，每週實施一次", "僅針對核心肌群，每月實施一次", "僅於激烈比賽後實施即可"]}, {"id": 8, "unit": "u1", "answer": "D", "q": "關於「動態伸展」的操作方式與實例，下列敘述何者正確？", "opts": ["每個動作維持靜止 15～30 秒", "不可重複進行同一動作", "只適用於運動結束後的緩和階段", "每個動作操作 2×8 拍至 4×8 拍，如流行之有氧舞蹈涵蓋許多動態伸展元素"]}, {"id": 9, "unit": "u1", "answer": "B", "q": "下列哪一種伸展方式，是目前體適能專家視為「安全與較有效」的方式？", "opts": ["彈震式伸展", "靜態伸展", "負重衝擊伸展", "快速甩動伸展"]}, {"id": 10, "unit": "u1", "answer": "C", "q": "進行「靜態伸展」時，透過靜止姿勢或固定施壓的方式，每個動作應維持多久時間，使伸展部位肌群有緊繃感？", "opts": ["3～5 秒", "5～10 秒", "15～30 秒", "60～90 秒"]}, {"id": 11, "unit": "u1", "answer": "A", "q": "「柔軟度」是指身體關節與肌肉伸展可活動的最大範圍，課本指出影響柔軟度的因素包含下列哪一組？", "opts": ["關節、軟骨、肌肉、肌腱、韌帶與運動", "身高、體重、血型與視力", "肺活量、血紅素與心跳率", "飲食習慣、睡眠時數與氣溫"]}, {"id": 12, "unit": "u1", "answer": "D", "q": "關於柔軟度檢測方式「坐姿體前彎」的操作規定，下列敘述何者正確？", "opts": ["主要測量上肢爆發力與平衡感", "檢測時必須穿著運動鞋進行", "雙腿膝蓋須保持微彎不可伸直", "脫鞋後雙腿腳跟底部與布尺 25 公分記號平齊，兩腳分開與肩同寬、膝蓋伸直、腳尖朝上"]}, {"id": 13, "unit": "u2", "answer": "A", "q": "救溺五步「叫、叫、伸、拋、划」中，第一個「叫」代表什麼？", "opts": ["大聲呼救", "呼叫 119、118、110、112", "利用延伸物救援", "拋送漂浮物救援"]}, {"id": 14, "unit": "u2", "answer": "B", "q": "救溺五步「叫、叫、伸、拋、划」中，第二個「叫」代表什麼？", "opts": ["大聲呼救引起路人注意", "呼叫 119、118、110、112 等單位求援", "叫喚溺者自己仰漂", "利用延伸物伸給溺者"]}, {"id": 15, "unit": "u2", "answer": "C", "q": "救溺五步「叫、叫、伸、拋、划」中，「伸」代表什麼？", "opts": ["伸手直接跳水拉人", "伸展四肢準備下水", "利用延伸物協助溺者", "將漂浮物遠遠拋出"]}, {"id": 16, "unit": "u2", "answer": "D", "q": "救溺五步「叫、叫、伸、拋、划」中，「拋」代表什麼？", "opts": ["拋開雜物立刻下水徒手救援", "利用竹竿樹枝伸向溺者", "乘坐大型浮具划過去", "拋送漂浮物給溺者"]}, {"id": 17, "unit": "u2", "answer": "B", "q": "救溺五步「叫、叫、伸、拋、划」中，「划」代表什麼？", "opts": ["直接徒手划水游向溺者", "利用大型浮具划過去救援", "在岸上劃定警戒範圍", "拋出繩索拉回溺者"]}, {"id": 18, "unit": "u2", "answer": "C", "q": "依教育部水域安全宣導圖示，救溺五步中第二個「叫（呼叫）」所對應可撥打的求援電話號碼包含下列哪一組？", "opts": ["104、105、117、165", "113、1922、1955、1999", "119、118、110、112", "119、110、165、1995"]}, {"id": 19, "unit": "u2", "answer": "A", "q": "依教育部水域安全宣導圖示，救溺五步中「伸（利用延伸物）」對應舉例的器材有哪些？", "opts": ["竹竿、樹枝", "球、繩、瓶", "船、浮木、保麗龍", "救生圈、救生浮標"]}, {"id": 20, "unit": "u2", "answer": "B", "q": "依教育部水域安全宣導圖示，救溺五步中「拋（拋送漂浮物）」對應舉例的物品有哪些？", "opts": ["竹竿、樹枝", "球、繩、瓶", "船、浮木", "救生浮標、保麗龍"]}, {"id": 21, "unit": "u2", "answer": "D", "q": "依教育部水域安全宣導圖示，救溺五步中「划（利用大型浮具划過去）」對應舉例的浮具包含下列何者？", "opts": ["竹竿、樹枝、繩索", "寶特瓶、排球、衣褲", "毛巾、雨傘、書包", "船、浮木、救生圈、救生浮標、保麗龍"]}, {"id": 22, "unit": "u2", "answer": "A", "q": "教育部水域安全宣導口訣「叫叫伸拋划」，緊接在後強調的核心安全觀念為何？", "opts": ["救溺先自保", "見義必勇為", "下水搶先機", "徒手最迅速"]}, {"id": 23, "unit": "u2", "answer": "C", "q": "關於水域安全宣導中的「救生 3 原則」，下列哪一項敘述錯誤？", "opts": ["岸上救生優於下水救生", "器材救生優於徒手救生", "個人救生優於團隊救生", "團隊救生優於個人救生"]}, {"id": 24, "unit": "u2", "answer": "B", "q": "水上安全小知識介紹的「仰漂」技巧，下列動作要領何者正確？", "opts": ["將氣吐盡、頭往前低、雙手抱胸", "深吸一口氣，頭往後仰，雙手向兩旁呈大字型，掌心向上，加重背部重力", "雙手高舉伸直併攏、掌心向下用力拍水", "雙腿劇烈踢水以維持頭部浮出水面"]}, {"id": 25, "unit": "u2", "answer": "D", "q": "水中發生「小腿抽筋自解」時，依據宣導圖示的正確處理步驟為何？", "opts": ["立即奮力踢水加速游回岸邊", "將頭仰高不動等待自然恢復", "雙手同時用力拍打大腿肌肉", "先吸大口氣埋頭，一手握住腳趾、另一手頂住膝關節，用力拉腳趾並輕輕按摩抽筋處"]}, {"id": 26, "unit": "u2", "answer": "A", "q": "在水域安全宣導的圖示分類中，「禁止游泳」與「禁止跳水」屬於哪一類標示？", "opts": ["禁止標示（紅圈斜線）", "允許標示（藍色方形）", "警告標示（黃色菱形）", "指示標示（綠色圓形）"]}, {"id": 27, "unit": "u2", "answer": "C", "q": "在水域安全宣導的黃色菱形警告標示中，包含下列哪三個警示項目？", "opts": ["游泳、潛水、衝浪", "禁止游泳、禁止跳水、禁止垂釣", "小心暗流、小心水母、水深危險", "注意防曬、注意雷擊、注意抽筋"]}, {"id": 28, "unit": "u3", "answer": "B", "q": "田徑運動是由遠古時期人類哪三項基本生活能力演變而成，並分為田賽與徑賽兩大類？", "opts": ["游、爬、舉", "跑、跳、擲", "推、拉、踢", "走、蹲、攀"]}, {"id": 29, "unit": "u3", "answer": "A", "q": "關於田徑運動「田賽」與「徑賽」的測量單位區分，下列何者正確？", "opts": ["田賽以距離為測量單位，徑賽以時間為測量單位", "田賽以時間為測量單位，徑賽以距離為測量單位", "田賽與徑賽皆以時間為測量單位", "田賽以分數為測量單位，徑賽以重量為測量單位"]}, {"id": 30, "unit": "u3", "answer": "D", "q": "下列哪一項運動項目屬於「田賽」，而非「徑賽」？", "opts": ["跨欄跑", "馬拉松", "競走", "跳高與投擲"]}, {"id": 31, "unit": "u3", "answer": "C", "q": "短距離跑自西元前哪一年第一屆古希臘奧林匹克運動會發展至今，是最古老的運動項目之一，也是訓練「速度」最有效的運動？", "opts": ["西元前 1896 年", "西元前 500 年", "西元前 776 年", "西元前 336 年"]}, {"id": 32, "unit": "u3", "answer": "B", "q": "根據課本引用「跑者廣場」之資料，僅 2023 年全臺的路跑賽事就有四百多場，平均每週約有多少場比賽？", "opts": ["約 2 場", "約 8 場", "約 20 場", "約 40 場"]}, {"id": 33, "unit": "u3", "answer": "A", "q": "依據課本國內與世界田徑紀錄表，男子 100 公尺世界紀錄保持人尤賽恩・博爾特（Usain Bolt）於 2009 年德國柏林創下的成績為何？", "opts": ["9 秒 58", "10 秒 11", "11 秒 22", "20 秒 33"]}, {"id": 34, "unit": "u3", "answer": "D", "q": "依據課本國內紀錄表，下列哪一位選手保持我國男子 100 公尺（10 秒 11）與 200 公尺（20 秒 33）全國紀錄？", "opts": ["陳傑", "魏泰陞", "王偉旭", "楊俊瀚"]}, {"id": 35, "unit": "u3", "answer": "C", "q": "關於 4×100 公尺接力的起跑方式，下列敘述何者正確？", "opts": ["四棒皆採用站立式起跑", "四棒皆採用蹲踞式起跑", "第一棒須持棒採用蹲踞式起跑（要領同 200 公尺起跑），後三棒採用站立式起跑", "第一、三棒採蹲踞式起跑，第二、四棒採站立式起跑"]}, {"id": 36, "unit": "u3", "answer": "B", "q": "4×100 公尺接力之傳接棒必須在多長的接力區內完成，並以何者判定成功與否？", "opts": ["20 公尺；以傳棒者雙腳位置判定", "30 公尺；以接力棒位置判定", "30 公尺；以接棒者軀幹位置判定", "40 公尺；以接棒者雙腳位置判定"]}, {"id": 37, "unit": "u3", "answer": "A", "q": "4×100 公尺接力比賽勝負往往在不到 1 秒之間，目前主要採用何種傳接棒方式以節省距離上的損失，且通常不換手？", "opts": ["下壓式", "上挑式", "背後繞傳式", "雙手拋接式"]}, {"id": 38, "unit": "u3", "answer": "D", "q": "在 4×100 公尺接力採不換手傳接棒時，各棒次的持棒手與跑道位置配置為何？", "opts": ["第一、二棒右手持棒沿內側跑；第三、四棒左手持棒沿外側跑", "第一、三棒左手持棒沿外側跑；第二、四棒右手持棒沿內側跑", "四棒皆以右手持棒沿跑道正中央跑", "第一、三棒以右手持棒沿跑道內側跑；第二、四棒以左手持棒沿跑道外側跑"]}, {"id": 39, "unit": "u4", "answer": "B", "q": "籃球運動起源於西元哪一年？", "opts": ["西元 1881 年", "西元 1891 年", "西元 1901 年", "西元 1911 年"]}, {"id": 40, "unit": "u4", "answer": "C", "q": "籃球運動的發源地點位於下列何處？", "opts": ["英國倫敦大學體育館", "美國紐約市中央公園", "美國麻薩諸塞州（Massachusetts）春田市基督教青年會", "加拿大溫哥華社區體育中心"]}, {"id": 41, "unit": "u4", "answer": "A", "q": "籃球運動是由當時擔任體育指導老師的哪一位博士運用巧思所發明？", "opts": ["奈・史密斯（Naismith）博士", "摩根（Morgan）博士", "古柏坦（Coubertin）男爵", "布朗（Brown）博士"]}, {"id": 42, "unit": "u4", "answer": "D", "q": "課本指出，現階段一般籃球運動愛好者通常以何種形式作為主要活動？", "opts": ["全場五對五正式聯賽", "全場一對一折返賽", "罰球線定點投籃賽", "半場三對三比賽"]}, {"id": 43, "unit": "u4", "answer": "B", "q": "在排球實際比賽中，「修正高手傳球」除了傳球給攻擊手扣球外，面對哪一種發球時亦是必備的接發球技術？", "opts": ["低弧度滾地球", "高度、速度、角度變化大的飄浮發球", "界外失誤發球", "觸地反彈發球"]}, {"id": 44, "unit": "u4", "answer": "A", "q": "排球「修正高手傳球」準備接球動作要領中，下肢力量應集中在何處？", "opts": ["腳掌前段", "腳跟後緣", "膝關節外側", "腳踝內側"]}, {"id": 45, "unit": "u4", "answer": "C", "q": "依據課本畫線重點，進行排球「修正高手傳球」動作時，支撐腳位置與手指形狀應如何擺放？", "opts": ["支撐腳在右腳伸直，雙手握拳相靠", "雙腳併攏站直，十指完全併攏朝前", "支撐腳在左腳並屈膝，雙手拇指與食指擺出小三角形", "支撐腳在左腳墊腳尖，雙手掌心緊貼胸口"]}, {"id": 46, "unit": "u4", "answer": "D", "q": "進行排球「修正高手傳球」時，關於雙肘高度、手心位置與視線要領，下列敘述何者正確？", "opts": ["雙肘須緊貼肋骨低於肩膀，手心平放於下巴下方", "雙肘完全打直高舉，視線直視地面", "雙肘置於胸前交叉，視線盯住對手球衣", "雙肘屈肘微開呈大三角形且不得低於肩膀，手心呈現圓球狀置於額頭前上方，視線從手指間看著球準備迎球"]}, {"id": 47, "unit": "u4", "answer": "B", "q": "排球修正高手傳球的「力量來源」傳遞順序為何？", "opts": ["僅靠手腕與指尖瞬間彈力發力", "由後腳推蹬伸膝傳遞給腰，重心由後腳往前腳帶動，通過肩膀、直肘延伸至手腕加速，由拇指與食指控制球體", "由前腳向後蹬地，再以雙肘向外張開推球", "原地跳起滯空後，純粹以腰部旋轉甩出"]}, {"id": 48, "unit": "u4", "answer": "C", "q": "關於「棒球」與「壘球」離壘規則的根本差異，下列敘述何者正確？", "opts": ["兩者投手皆可牽制，跑者皆可提前離壘", "兩者投手皆不可牽制，跑者皆須等球落地才能離壘", "棒球投手可以牽制且跑者可提前離壘；壘球投手不能牽制，跑者必須在投手投出球瞬間才能離壘", "壘球投手可以牽制且跑者可提前離壘；棒球投手不能牽制"]}, {"id": 49, "unit": "u4", "answer": "A", "q": "壘球離壘動作要領中，預備姿勢與重心轉移應如何配合投手節奏？", "opts": ["左腳腳跟踩壘、右腳在後，隨投球節奏重心由前腳移至後腳，當投手手臂繞至臀部位置時上身前傾準備起跑", "右腳腳尖踩壘、左腳在前，重心全程固定於前腳不動", "雙腳同時踩在壘包正上方，待球進入捕手手套再起跑", "背對投手站立，重心由後腳移至前腳"]}, {"id": 50, "unit": "u4", "answer": "D", "q": "壘球離壘起跑時，步幅特色及起跑後的判斷動作應為下列何者？", "opts": ["跨出 1 大步後立即全力滑壘", "大步幅慢速起跑約 5 至 6 步，背對打者觀察外野", "原地碎步踏步不前進，直到球擊出界外", "步幅小而快速起跑約 2 至 3 步，身體朝向打者方向、重心降低，判斷擊出之球或捕手是否牽制以決定返壘或推進"]}, {"id": 51, "unit": "u5", "answer": "B", "q": "依 FIBA 國際籃球 5×5 規則，正規比賽時間與勝負判定方式為何？", "opts": ["每節 12 分鐘共 4 節，先得 100 分者勝", "每節 10 分鐘共 4 節，四節合計總分高者勝（非搶分制）", "分上下半場各 20 分鐘，先達 21 分者勝", "每節 10 分鐘共 4 節，平手時採 Deuce 連得 2 分勝"]}, {"id": 52, "unit": "u5", "answer": "A", "q": "FIBA 5×5 籃球賽中，關於跳球與球權輪替規定，下列何者正確？", "opts": ["僅第一節開賽跳球，其餘跳球改採輪替發界外球（以首節未得球權方優先）", "每一節開賽都必須於中圈重新跳球", "比賽中任何爭球皆由裁判於跳球圈跳球決定", "以擲硬幣取代第一節開賽跳球"]}, {"id": 53, "unit": "u5", "answer": "C", "q": "FIBA 5×5 籃球比賽的暫停次數規定為何？", "opts": ["上半場 3 次、下半場 2 次，未使用可累積至下半場", "上下半場各 3 次，延長賽無暫停", "上半場 2 次、下半場 3 次（第 4 節最後 2 分鐘最多 2 次），未使用不得挪用，每次延長賽 1 次", "全場共 7 次可自由於四節與延長賽任意分配"]}, {"id": 54, "unit": "u5", "answer": "D", "q": "關於 FIBA 5×5「24 秒進攻時鐘」規則，下列敘述何者正確？", "opts": ["只要球碰觸籃板即算合法重置 24 秒", "進攻隊投籃碰籃圈未進且自行搶回球權，時鐘歸零重計 24 秒", "未在 24 秒內進球即判技術犯規", "投籃須碰籃圈才無違例，僅碰籃板或未碰籃圈違例；未中籃但原進攻隊重獲球權時，時間回歸 14 秒"]}, {"id": 55, "unit": "u5", "answer": "B", "q": "FIBA 5×5 籃球規則中，有關「3 秒、5 秒、8 秒」違例的對應敘述，下列何者錯誤？", "opts": ["3 秒指進攻球員不得於對方禁區停留超過 3 秒", "5 秒僅指發界外球時限，持球時不受時間限制", "受近身一臂距離壓迫時，持球 5 秒內須運球、傳球或投籃", "8 秒指球隊在後場控制球後須於 8 秒內推進過半場"]}, {"id": 56, "unit": "u5", "answer": "A", "q": "在籃球規則中，裁判比出「T」字手勢代表下列哪一種特殊犯規？", "opts": ["技術犯規", "走步違例", "二次運球違例", "進攻三秒違例"]}, {"id": 57, "unit": "u5", "answer": "C", "q": "下列何者屬於籃球「違例」而非「特殊犯規」？", "opts": ["技術犯規", "違反運動道德犯規", "走步與二次運球", "奪權犯規"]}, {"id": 58, "unit": "u5", "answer": "D", "q": "NBA 與 FIBA 5×5 國際規則在單節比賽時間上的差異為何？", "opts": ["NBA 每節 8 分鐘，FIBA 每節 10 分鐘", "NBA 每節 10 分鐘，FIBA 每節 12 分鐘", "兩者皆為每節 10 分鐘", "NBA 每節 12 分鐘，FIBA 每節 10 分鐘"]}, {"id": 59, "unit": "u5", "answer": "B", "q": "FIBA 三對三（3×3）籃球比賽的勝負條件與單場時間為何？", "opts": ["單場 15 分鐘，先得 15 分者勝", "單場 10 分鐘，先得 21 分或時間終了分數高者勝", "分兩節各 10 分鐘，總分高者勝", "無時間限制，先得 11 分者勝"]}, {"id": 60, "unit": "u5", "answer": "A", "q": "FIBA 3×3 籃球賽設有投籃時鐘時，每次進攻的投籃時限為幾秒？", "opts": ["12 秒", "14 秒", "20 秒", "24 秒"]}, {"id": 61, "unit": "u5", "answer": "C", "q": "FIBA 3×3 籃球賽於正規時間結束雙方平手時，加時賽應如何進行並決定勝負？", "opts": ["立即續打 5 分鐘延長賽", "雙方派代表輪流罰球決勝", "休息 1 分鐘後進入加時賽，先得 2 分者獲勝", "休息 2 分鐘後進入加時賽，先得 5 分者獲勝"]}, {"id": 62, "unit": "u5", "answer": "D", "q": "FIBA 3×3 籃球賽如何決定開賽球權？", "opts": ["中圈跳球", "罰球線投籃比準", "猜拳決定", "擲硬幣決定"]}, {"id": 63, "unit": "u5", "answer": "B", "q": "FIBA 3×3 標準比賽場地尺寸及報名人數規定為何？", "opts": ["寬 18m×長 9m；報名 5 人（場上 3 人、替補 2 人）", "寬 15m×長 11m（或傳統球場半場）；報名 4 人（場上 3 人、替補 1 人）", "寬 28m×長 15m；報名 6 人（場上 3 人、替補 3 人）", "寬 12m×長 10m；僅限報名 3 人不得替補"]}, {"id": 64, "unit": "u5", "answer": "A", "q": "關於 FIBA 3×3 場地標線規格，下列何者正確？", "opts": ["罰球線 5.8m、2 分弧距籃架 6.75m，籃下設無撞人半圓", "罰球線 4.5m、2 分弧距籃架 7.24m，籃下無半圓", "罰球線 6.75m、2 分弧距籃架 5.8m", "投籃時鐘須懸掛於觀眾席上方不得裝於防撞墊內"]}, {"id": 65, "unit": "u5", "answer": "C", "q": "FIBA 3×3 籃球比賽的計分方式為何？", "opts": ["弧內 2 分、弧外 3 分、罰球 1 分", "弧內 1 分、弧外 3 分、罰球 1 分", "弧內 1 分、弧外 2 分、罰球 1 分", "所有進球皆計 1 分"]}, {"id": 66, "unit": "u5", "answer": "B", "q": "FIBA 3×3 每次得分後，攻守轉換應如何繼續比賽？", "opts": ["得分隊繼續發底線球進攻", "對方球隊須將球運球或傳球至圓弧外始可繼續進攻", "由裁判將球交給對隊於罰球線開球", "直接於籃下原地起跳補籃即可得分"]}, {"id": 67, "unit": "u5", "answer": "D", "q": "FIBA 3×3 中，若球隊發生「進攻犯規」，裁判應如何判罰？", "opts": ["直接判給對手 2 次罰球", "判給對手 1 次罰球並保留球權", "不計入團隊犯規次數僅口頭警告", "不罰球，僅累計犯規並轉換球權"]}, {"id": 68, "unit": "u5", "answer": "A", "q": "FIBA 3×3 團隊犯規進入加罰門檻後，第 7–9 次與第 10 次以上團犯的罰則分別為何？", "opts": ["第 7、8、9 次判 2 罰；達 10 次以上判 2 罰＋球權", "第 7、8、9 次判 1 罰；達 10 次以上判 2 罰", "第 5 次起即判 2 罰＋球權", "全場無論團犯次數，防守犯規一律僅判 1 罰"]}, {"id": 69, "unit": "u6", "answer": "C", "q": "六人制排球採每球得分制，前四局與第五局（決勝局）各先達幾分者獲勝？", "opts": ["前四局 21 分、第五局 11 分", "前四局 25 分、第五局 25 分", "前四局 25 分、第五局 15 分", "前四局 15 分、第五局 10 分"]}, {"id": 70, "unit": "u6", "answer": "B", "q": "排球比賽進入 Deuce（前四局 24 平、第五局 14 平）時，獲勝條件為何？", "opts": ["先得下一分者即獲勝", "須連續領先對手 2 分者獲勝", "上限 30 分先達者勝", "改採發球比準決定勝負"]}, {"id": 71, "unit": "u6", "answer": "A", "q": "六人制排球標準比賽場地長寬，以及前場（攻擊區）與後場的縱深分別為何？", "opts": ["全長 18m×寬 9m；前場攻擊線距中線 3m、後場 6m", "全長 16m×寬 8m；前場 2m、後場 6m", "全長 20m×寬 10m；前場 4m、後場 6m", "全長 18m×寬 9m；前場 4.5m、後場 4.5m"]}, {"id": 72, "unit": "u6", "answer": "D", "q": "排球網高以球網中央高度為準，男子組、女子組網高與兩側球柱高度分別為何？", "opts": ["男 2.24m、女 2.43m、柱 2.55m", "男 2.55m、女 2.43m、柱 2.60m", "男 2.40m、女 2.20m、柱 2.50m", "男 2.43m、女 2.24m、柱 2.55m"]}, {"id": 73, "unit": "u6", "answer": "B", "q": "排球球網的標準寬度與長度（含標誌帶外延伸）分別為何？", "opts": ["寬 1.5m、長 9m", "寬 1m、長 9.5–10m（標誌帶外各 25–50cm）", "寬 0.8m、長 11m", "寬 1.2m、長 8.5–9m"]}, {"id": 74, "unit": "u6", "answer": "C", "q": "排球球網上下緣之雙面白色帆布「水平帶」，其寬度規格為何？", "opts": ["上寬 5cm、下寬 7cm", "上下皆寬 5cm", "上寬 7cm、下寬 5cm", "上寬 10cm、下寬 10cm"]}, {"id": 75, "unit": "u6", "answer": "A", "q": "垂直懸掛於排球網兩側邊線正上方的白色「標誌帶」，其尺寸規格為何？", "opts": ["寬 5cm、長 1m（100cm），視為球網一部分", "寬 10cm、長 1.8m", "寬 7cm、長 80cm", "寬 3cm、長 1.2m"]}, {"id": 76, "unit": "u6", "answer": "D", "q": "關於排球「標誌竿」的材質、尺寸與功能，下列敘述何者正確？", "opts": ["木質材質、長 1.5m、凸出網頂 50cm", "鐵製材質、長 2.0m、純白色", "長 1.8m、直徑 20mm、每 20cm 黑白相間", "玻璃纖維韌性材質，長 1.8m、直徑 10mm，懸於標誌帶外緣、凸出網頂 80cm，每 10cm 紅白相間，界定有效穿越空間"]}, {"id": 77, "unit": "u6", "answer": "B", "q": "排球發球時，關於「拋球次數」的規定，下列何者正確？", "opts": ["可無限次重新拋球直到滿意", "僅允許拋起或離手 1 次，但向地上運球或雙手移傳是允許的", "禁止向地上運球且最多可拋球 2 次", "發球前不得將球在雙手間移動"]}, {"id": 78, "unit": "u6", "answer": "C", "q": "排球發球員於第一裁判鳴笛後，須在幾秒內將球擊出？若於鳴笛前即發球應如何判決？", "opts": ["5 秒內；直接判對方得分", "10 秒內；發球有效繼續比賽", "8 秒內；鳴笛前發球無效須重發", "12 秒內；判技術犯規"]}, {"id": 79, "unit": "u6", "answer": "A", "q": "關於排球發球的「攔網與觸網」規定，下列何者正確？", "opts": ["對方發球時不准攔網；發球飛躍球網時可以觸網", "對方發球時可以直接攔網；發球不可觸網", "發球觸網即判發球失誤換權", "對方發球只要球高於網頂即可起跳攔網"]}, {"id": 80, "unit": "u6", "answer": "D", "q": "排球發球瞬間，雙方球隊的站位規定為何？", "opts": ["雙方皆可完全自由站位不受輪轉限制", "發球隊須依輪轉站位，接發球隊可自由站位", "僅自由球員須依輪轉站位", "接發球隊須依輪轉順序站位；發球隊除發球員外可自由站位"]}, {"id": 81, "unit": "u6", "answer": "B", "q": "排球規則中為防止「遮蔽發球」，發球隊球員於發球時禁止做出何種動作，直到球通過球網？", "opts": ["禁止彎腰低頭", "禁止將手高舉過頭", "禁止站在後場區域", "禁止與隊友並排對話"]}, {"id": 82, "unit": "u6", "answer": "A", "q": "排球發球瞬間，關於發球員「踩線」之規定為何？", "opts": ["應於發球有效區內擊球，且擊球時不可踩踏底線", "雙腳可以踩在底線上但不可跨入場內", "起跳發球時單腳可踩線", "僅在決勝局嚴格抓踩線"]}, {"id": 83, "unit": "u6", "answer": "C", "q": "排球比賽中，球於擊球瞬間短暫停留於擊球部位稱為「持球」，而連續觸球兩次或球連續觸及身體不同部位稱為「連擊」。發生這兩種違例時應如何判決？", "opts": ["重打該球不計分", "僅口頭警告一次", "判對方得 1 分並取得發球權", "扣除己方已得 1 分"]}, {"id": 84, "unit": "u6", "answer": "D", "q": "關於排球「自由球員（Libero）」的敘述，下列何者正確？", "opts": ["須穿著與隊友完全相同顏色之球衣", "專責前排網前攔網與快攻扣球", "可不受限制於前排高於網頂位置完成攻擊", "穿著對比色球衣、專責後排防守與接發球替換，受專屬替換與攻擊限制規範"]}, {"id": 85, "unit": "u7", "answer": "B", "q": "羽球正規比賽的基本局數與次局先發權規定為何？", "opts": ["五局三勝制，由輸掉前局者次局先發球", "三局二勝制、每球得分，贏得該局者在次局比賽時首先發球", "一局定勝負，每 5 分互換發球權", "三局二勝制，每局開賽前皆重新擲幣決發球權"]}, {"id": 86, "unit": "u7", "answer": "A", "q": "羽球課本現行「21 分制」的 Deuce 與封頂得分規則為何？", "opts": ["20 平須連得 2 分勝；29 平時先達第 30 分者獲勝", "20 平先得第 21 分者直接勝", "20 平連得 2 分勝，無上限封頂", "19 平須連得 2 分，24 平搶 25 分"]}, {"id": 87, "unit": "u7", "answer": "C", "q": "課堂黑板筆記強調的羽球「15 分新制」（BWF 2026 年通過、預計 2027 年生效），其 Deuce 與封頂得分規則為何？", "opts": ["14 平先達 15 分直接勝", "14 平須連得 2 分，19 平搶 20 分", "14 平須連得 2 分，20 平先達第 21 分者勝", "14 平須連得 2 分，無上限封頂"]}, {"id": 88, "unit": "u7", "answer": "D", "q": "依課堂資料查證，世界羽聯（BWF）於 2026 年試行何種比賽時間限制措施？", "opts": ["12 秒發球倒數", "15 秒換邊倒數", "20 秒回擊計時", "25 秒回合間隔計時"]}, {"id": 89, "unit": "u7", "answer": "B", "q": "羽球發球時，發球者與接發球者的站位方向與腳部規定為何？", "opts": ["站於同側發球區，發球瞬間可助跑起跳", "站於對角線發球區，雙方雙腳須固定不得移動且部分觸地，亦不得踩觸界線直到完成發球", "接發球者可踩在界線上等待", "發球者單腳離地不踩線即屬合法"]}, {"id": 90, "unit": "u7", "answer": "A", "q": "羽球單打比賽中，當發球者目前得分為「0 分或偶數」時，應站於哪一側發球區發球？", "opts": ["右發球區", "左發球區", "中線正上方", "由發球者自行選擇左右區"]}, {"id": 91, "unit": "u7", "answer": "C", "q": "羽球單打比賽中，若發球者得分為「7 分（奇數）」，應站於何處發球？", "opts": ["右發球區", "後場底線外", "左發球區", "前發球線前方"]}, {"id": 92, "unit": "u7", "answer": "D", "q": "羽球比賽進行中，若發現發球位置站錯或換邊錯誤，應依據何種原則處理？", "opts": ["取消該局所有分數重新開始", "扣除站錯方 2 分再繼續比賽", "待該局結束再行更正", "立即更正為正確位置，並保留原已獲得的分數"]}, {"id": 93, "unit": "u7", "answer": "B", "q": "依羽球最新發球高度限制，擊球瞬間整個羽球必須在地面量起多少高度以下？", "opts": ["1.05 公尺（105 公分）", "1.15 公尺（115 公分）", "1.25 公尺（125 公分）", "1.55 公尺（155 公分）"]}, {"id": 94, "unit": "u7", "answer": "A", "q": "若場地未設 115 公分發球高度測量裝置，羽球發球高度的替代判定標準為何？", "opts": ["腰部（最低肋骨最下緣）以下", "肩膀高度以下", "胸口正中央以下", "膝蓋高度以下"]}, {"id": 95, "unit": "u7", "answer": "C", "q": "羽球規則改以「115 公分」作為發球統一高度標準的原因，以及發球高低對球路的影響為何？", "opts": ["因球網高度調降；發球愈低愈具攻擊性", "為增加比賽失誤率；發球愈高弧線愈高", "因選手身材高矮不一故訂統一標準；發球愈高球路愈平愈具攻擊性，愈低則弧線高易遭撲球", "僅為了配合電視轉播鏡頭角度"]}, {"id": 96, "unit": "u7", "answer": "D", "q": "羽球發球擊球瞬間，關於「球拍角度」的合法限制為何？", "opts": ["拍頭必須高於拍柄呈上揚角度", "拍桿須與地面完全平行", "拍柄須朝向上方反手下壓", "球拍底部（拍柄）必須朝向下方，且整個拍頭要低於拍柄"]}, {"id": 97, "unit": "u7", "answer": "A", "q": "羽球比賽中，下列何種情況會被判定為「過網擊球犯規」？", "opts": ["對方來球仍在對方場區上方、尚未越過球網至己方空間時，將球拍伸過球網擊球", "球已飛過球網進入己方空間後起跳殺球", "球位於球網正上方時擊球，擊中後拍頭隨勢過網且未觸網", "在後場擊出高遠球"]}, {"id": 98, "unit": "u7", "answer": "B", "q": "羽球球員於球位於「球網正上方或己方空間」時合法擊中球，隨後因揮拍「隨勢動作」導致球拍越過球網上空（但未觸網），裁判應如何判定？", "opts": ["判定過網擊球犯規失分", "不算犯規，比賽繼續", "判該球無效重打", "給予黃牌警告"]}, {"id": 99, "unit": "u8", "answer": "C", "q": "現行桌球比賽採每球得分制，每局先達到幾分者贏得該局？", "opts": ["15 分", "21 分", "11 分", "25 分"]}, {"id": 100, "unit": "u8", "answer": "A", "q": "桌球比賽比數達到 10 比 10 平分進入 Deuce 時，勝負規則為何？", "opts": ["任一方須連續領先 2 分始獲勝，且無上限封頂", "先達第 11 分者直接獲勝", "打到 14 平時先達 15 分者勝", "改採每人發 5 球決勝"]}, {"id": 101, "unit": "u8", "answer": "D", "q": "依桌球發球核心規範，發球前「持球方式」應符合下列哪一項要求？", "opts": ["以手指緊夾球體防止滾動", "半握拳將球包覆於掌中", "將球放置於球拍拍面上直接拋起", "球須靜止置於張開且平放的持球手掌心上"]}, {"id": 102, "unit": "u8", "answer": "B", "q": "桌球發球開始至拋球前，持球手與球的位置必須在何處？", "opts": ["低於桌面水平面且於端線前方", "高於比賽檯面水平面且在端線後方", "貼齊桌面且於球桌側面", "只要在身體前方任何高度皆可"]}, {"id": 103, "unit": "u8", "answer": "C", "q": "桌球發球時，持球手必須將球近乎垂直向上拋起至少多少公分？", "opts": ["10 公分", "12 公分", "16 公分", "25 公分"]}, {"id": 104, "unit": "u8", "answer": "A", "q": "關於桌球發球的「拋球軌跡」與「擊球時機」，下列何者正確？", "opts": ["須維持直上直下且不帶旋轉，並待球自最高點開始下降後方可揮拍擊球", "可斜向拋往胸前並帶強烈下旋，於上升過程提早擊球", "可不拋球直接由掌心推擊過網", "球拋起後須在球桌己方彈跳一次再揮拍"]}, {"id": 105, "unit": "u8", "answer": "D", "q": "桌球發球規則嚴格「禁止遮擋視線」，其規範內容為何？", "opts": ["僅禁止於決賽時使用身體遮擋", "允許用非持拍手臂短暫擋住球體增加隱蔽性", "僅禁止使用寬鬆衣物遮擋，身體側轉則不受限", "自球離手至擊球瞬間，不得以身體、衣物或非持拍手臂遮擋球體，確保接發球員能清楚看見球與拍面接觸"]}, {"id": 106, "unit": "u8", "answer": "B", "q": "相較於排球（8 秒發球）或籃球（24 秒進攻），桌球在一般比賽中的「單球發球倒數」規定為何？", "opts": ["每球限時 5 秒內發球", "一般比賽未設單球發球倒數計時器，但比賽須維持連續進行", "每球限時 8 秒內發球", "每球限時 20 秒內發球"]}, {"id": 107, "unit": "u8", "answer": "C", "q": "依國際桌總（ITTF）規則，單局進行滿幾分鐘且雙方得分總和未達幾分時，將啟動「輪換發球法（Expedite System）」？", "opts": ["滿 5 分鐘且合計未達 10 分", "滿 8 分鐘且合計未達 15 分", "滿 10 分鐘且合計未達 18 分", "滿 15 分鐘且合計未達 20 分"]}, {"id": 108, "unit": "u8", "answer": "A", "q": "若桌球單局進行滿 10 分鐘時，雙方比數為「9 比 9」，是否會啟動輪換發球法？", "opts": ["不會，因雙方得分總和已達 18 分", "會，只要滿 10 分鐘一律強制啟動", "會，因為雙方平手", "改由裁判擲幣直接結束該局"]}, {"id": 109, "unit": "u8", "answer": "D", "q": "桌球啟動「輪換發球法」後，雙方輪流各發 1 球，若接發球方合法回擊達幾次，即直接判由接發球方得分？", "opts": ["8 次", "10 次", "12 次", "13 次"]}, {"id": 110, "unit": "u8", "answer": "B", "q": "國際桌總訂定「輪換發球法（Expedite System）」的主要目的為何？", "opts": ["增加發球方的旋轉優勢", "防止雙方消極拖延比賽時間", "強制球員改以直拍握法", "取消 Deuce 制度"]}, {"id": 111, "unit": "u9", "answer": "C", "q": "正規壘球比賽的局數與平手處理方式為何？", "opts": ["正規 9 局制，平手直接和局", "正規 5 局制，有 Deuce 制度", "正規 7 局制、無 Deuce，七局總分平手時進入延長賽", "正規 7 局制，先得 10 分即結束"]}, {"id": 112, "unit": "u9", "answer": "A", "q": "壘球投手接獲捕手回傳球後，須於幾秒內將球投出？投球前持球靜止停留時間應為幾秒？", "opts": ["20 秒內投出；靜止停留 2–5 秒", "12 秒內投出；靜止停留 1 秒", "30 秒內投出；靜止停留 5–10 秒", "無時間限制；不須靜止"]}, {"id": 113, "unit": "u9", "answer": "D", "q": "關於壘球投手的合法投球動作規範，下列敘述何者錯誤？", "opts": ["手掌須低於臀部繞環 1 圈", "軸心腳須持續接觸投手板", "開始投球動作後不得中途停頓", "投手可隨時做假動作牽制一壘跑壘員"]}, {"id": 114, "unit": "u9", "answer": "B", "q": "壘球比賽投手練投的時限與球數規定為何？", "opts": ["每局皆限 2 分鐘 8 球", "首局或換投限 1 分鐘 5 球；第 2 局起限 1 分鐘 3 球（時間將屆或超時限再投 1 球）", "首局限 1 分鐘 3 球；第 2 局起限 1 分鐘 5 球", "僅首局可練投，第 2 局起禁止練投"]}, {"id": 115, "unit": "u9", "answer": "C", "q": "正規七局壘球比賽中，防守方暫停（教練上投手丘等）最多限幾次？超過次數時應如何處理？", "opts": ["限 2 次；超次判對方得 1 分", "限 5 次；超次口頭警告", "限 3 次；超過次數須強迫更換投手", "無次數限制"]}, {"id": 116, "unit": "u9", "answer": "A", "q": "壘球規則中關於「故意四壞球」與「投手圈內持球」的規定，下列何者正確？", "opts": ["故意四壞告知主審即可免投；投手持球於投手圈內為死球，跑壘員不得冒險進壘", "故意四壞仍須確實投滿 4 顆壞球", "投手持球於投手圈內時跑壘員可自由盜壘", "壘球比賽禁止使用故意四壞戰術"]}, {"id": 117, "unit": "u9", "answer": "D", "q": "壘球比賽中「2 出局且捕手上壘」時，可啟用「臨時跑壘員」，其人選規定為何？", "opts": ["由教練任意指派替補名單中速度最快者", "由上一位得分的隊友擔任", "由投手直接代跑", "由最後出局且目前不在壘上之球員擔任"]}, {"id": 118, "unit": "u9", "answer": "B", "q": "壘球比賽為何規定投手禁用「白色或黃色」手套？", "opts": ["因白黃色容易髒污影響美觀", "因壘球本身為白色或黃色，避免混淆打者視線", "因白黃色手套材質較硬易造成傷害", "僅為區分投手與外野手之守備位置"]}, {"id": 119, "unit": "u9", "answer": "C", "q": "關於壘球投手使用「防滑粉」與異物之規定，下列何者正確？", "opts": ["可將唾液、防滑粉或泥土塗抹於球與手套上增加摩擦力", "防滑粉不用時須放進投手褲袋隨身攜帶", "禁塗異物於球、手套或衣物；於球審掌控下可用防滑粉擦掌，不用時置於投手板後方圈內地面", "比賽全面禁止使用任何防滑粉"]}, {"id": 120, "unit": "u9", "answer": "A", "q": "壘球「不死三振」成立的壘包與出局數條件為何？", "opts": ["一壘無人、0 或 1 出局時捕手漏接第 3 好球，打者可跑向一壘（守方須傳一壘或觸殺），安全上壘即稱不死三振", "一壘有人、0 出局時捕手漏接第 3 好球，打者亦可跑一壘", "只要捕手漏接任何一顆好球皆稱不死三振", "僅限滿壘時才適用不死三振"]}, {"id": 121, "unit": "u9", "answer": "B", "q": "壘球比賽中，若「一壘有人、1 出局」時，捕手漏接第 3 好球，裁判應如何判決？", "opts": ["打者可立即跑向一壘爭取不死三振", "仍直接判定打者三振出局", "判捕手妨礙打擊，所有跑者進一壘", "判死球重投一球"]}, {"id": 122, "unit": "u9", "answer": "D", "q": "壘球一壘設有「雙色壘包（橘色與白色）」，打者擊出滾地球衝往一壘及返壘時，分別應踏觸何種顏色壘包？", "opts": ["皆踏觸白色壘包", "皆踏觸橘色壘包", "跑往一壘踏白色、返壘踏橘色", "擊出滾地球跑往一壘須踏觸橘色壘包（防碰撞），返壘須踏觸白色壘包且不得故意阻擋接球"]}, {"id": 123, "unit": "u9", "answer": "A", "q": "依課本表 8-1 壘球球棒標準規格，其長度、重量與粗端直徑限制分別為何？", "opts": ["長小於 86.4cm、重小於 1077g、粗端小於 5.7cm", "長小於 106cm、重小於 1200g、粗端不超過 7cm", "長小於 75cm、重小於 900g、粗端小於 4.5cm", "長小於 90cm、重小於 1000g、粗端小於 6.5cm"]}, {"id": 124, "unit": "u9", "answer": "C", "q": "壘球與棒球在「球棒粗端」與「球體圓周」的規格對照上，下列何者正確？", "opts": ["壘球棒較粗（7cm）、壘球較小（23.5cm）", "兩者球棒粗端與球體圓周皆完全相同", "壘球棒粗端小於 5.7cm（棒球不超過 7cm）；壘球圓周 30.2–30.8cm（棒球 23.5cm）", "壘球重量為 140–150g、圓周 23.5cm"]}, {"id": 125, "unit": "u9", "answer": "B", "q": "依表 8-1 規定，標準壘球的重量範圍為多少公克？", "opts": ["142–149g", "177–200g", "210–250g", "100–130g"]}, {"id": 126, "unit": "u9", "answer": "D", "q": "關於棒壘球服裝規定（圖 8-33），下列哪一項敘述錯誤？", "opts": ["同隊應穿同一顏色、裝飾及款式之球衣", "汗衫可穿可不穿，但 2 人以上穿著時須同色", "球褲同款同色長短皆可，均須有襪子覆蓋腿部", "袖套顏色可依個人喜好挑選，且允許僅配戴單臂"]}, {"id": 127, "unit": "u10", "answer": "A", "q": "田徑短距離跑的正式比賽項目包含哪三項？", "opts": ["100 公尺、200 公尺、400 公尺", "60 公尺、100 公尺、200 公尺", "100 公尺、400 公尺、800 公尺", "200 公尺、400 公尺、1500 公尺"]}, {"id": 128, "unit": "u10", "answer": "C", "q": "田徑短距離跑的起跑姿勢、器材及發令口令順序分別為何？", "opts": ["站立式起跑免起跑架；「預備、各就位、鳴槍」", "蹲踞式起跑可選用起跑架；「各就位、起跑、鳴槍」", "皆須採蹲踞式起跑並使用起跑架；「各就位、預備、鳴槍」", "半蹲式起跑免起跑架；「就位、預備、開始」"]}, {"id": 129, "unit": "u10", "answer": "B", "q": "依田徑短距離跑起跑犯規規定，除哪一種項目外，任何選手只要「第一次起跑犯規」即被取消比賽資格？", "opts": ["100 公尺決賽", "全能項目", "400 公尺預賽", "男子公開組"]}, {"id": 130, "unit": "u10", "answer": "D", "q": "田徑短距離跑（100m、200m、400m）的跑道規範為何？", "opts": ["僅 100m 分道跑，200m 與 400m 可搶道", "起跑後過 100m 即可自由切入內道", "最後直道可任意換道超越", "所有短距離比賽均全程採分道跑，不得跨入他道"]}, {"id": 131, "unit": "u10", "answer": "A", "q": "田徑徑賽判定終點衝線名次先後，係以選手身體哪一部位到達「終點線內緣垂直面」為準？", "opts": ["軀幹之任何部分", "頭部最前端", "雙手伸直之指尖", "前腳腳尖"]}, {"id": 132, "unit": "u10", "answer": "C", "q": "正式田徑比賽中，為精確判定選手軀幹抵達終點線內緣垂直面的先後順序，通常以何種設備輔助判定？", "opts": ["紅外線體溫感測器", "人工碼錶計時", "終點攝影", "聲波測距儀"]}, {"id": 133, "unit": "u10", "answer": "B", "q": "正式田徑接力比賽項目為哪兩項？", "opts": ["4×50 公尺與 4×100 公尺", "4×100 公尺接力與 4×400 公尺接力", "4×200 公尺接力與 4×800 公尺接力", "大隊接力與 4×400 公尺接力"]}, {"id": 134, "unit": "u10", "answer": "D", "q": "4×100 公尺接力與 4×400 公尺接力的「接力區長度」分別為多少公尺？", "opts": ["兩者皆為 20 公尺", "兩者皆為 30 公尺", "4×100m 為 20 公尺；4×400m 為 30 公尺", "4×100m 為 30 公尺；4×400m 為 20 公尺"]}, {"id": 135, "unit": "u10", "answer": "A", "q": "接力賽中，裁判係依據傳接棒瞬間的何種位置來判定是否超出接力區？超出接力區之罰則為何？", "opts": ["以「接力棒的位置」判定；超出接力區即取消比賽資格", "以接棒者前腳位置判定；超出接力區加罰 2 秒", "以傳棒者身體位置判定；超出接力區口頭警告", "以兩名選手之中點位置判定；超出接力區退回重傳"]}, {"id": 136, "unit": "u10", "answer": "C", "q": "接力賽傳接棒尚未完成前若不慎掉棒，依規則應由誰撿起接力棒？", "opts": ["由接棒者撿起並立即往前衝刺", "離棒較近者皆可撿起", "須由「傳棒者」撿起接力棒，並於接力區內完成傳接", "直接由場邊裁判撿起遞交給接棒者"]}, {"id": 137, "unit": "u10", "answer": "B", "q": "關於 4×400 公尺接力的「分道跑與搶道」規定，下列何者正確？", "opts": ["四棒全程分道跑不可搶道", "僅第一棒及第二棒前 100 公尺分道跑，之後可開始搶跑道", "自第一棒起跑 100 公尺後即可搶道", "前兩棒全程分道跑，第三棒起才可搶道"]}, {"id": 138, "unit": "u10", "answer": "A", "q": "關於 4×100 公尺接力與 4×400 公尺接力的第一棒起跑規範，下列何者正確？", "opts": ["兩項目之第一棒皆須採蹲踞式起跑並使用起跑架，口令為「各就位、預備、鳴槍」", "僅 4×100m 第一棒須用起跑架，4×400m 第一棒採站立式起跑", "兩項目第一棒皆採站立式起跑", "4×400m 第一棒發令口令僅有「各就位、鳴槍」"]}, {"id": 139, "unit": "u11", "answer": "D", "q": "依課堂錄音重點，關於匹克球（Pickleball）的器材特性與打法核心，下列敘述何者正確？", "opts": ["球體沉重彈性極強，球拍如網球拍有拍線", "純粹比拚暴力扣殺力量，無須在意落點", "球拍近似羽球拍細長中桿", "球體輕巧不易控力，球拍外觀近似放大版桌球拍，極度重視控球落點而非純力量殺球"]}, {"id": 140, "unit": "u11", "answer": "B", "q": "匹克球規則中所稱的「截擊（Volley）」，其正確定義為何？", "opts": ["等球落地彈跳兩次後再擊球", "來球尚未落地彈跳前，直接於空中將球擊回對方場地", "將球輕推至球網下方滾過", "發球時將球高拋扣擊"]}, {"id": 141, "unit": "u11", "answer": "A", "q": "匹克球場球網兩側前方的綠色區域稱為「非截擊區（Non-Volley Zone）」，其常見俗稱為何？", "opts": ["廚房（Kitchen）", "禁區（Paint）", "走廊（Alley）", "安全島（Island）"]}, {"id": 142, "unit": "u11", "answer": "C", "q": "匹克球特別於球網兩側前方劃定「非截擊區」的主要設立目的為何？", "opts": ["擴大發球者的有效發球範圍", "提供雙打隊友輪流休息站立", "避免球員貼網直接拍殺而失去對打樂趣", "方便裁判於區內走動計分"]}, {"id": 143, "unit": "u11", "answer": "B", "q": "關於匹克球「非截擊區」的合法與違例判定，下列敘述何者正確？", "opts": ["比賽全程任何情況皆絕對禁止踏入非截擊區", "球員不可站於非截擊區內截擊；欲於區內擊球須先等球落地彈起一次，而站於區後方（線外）則可直接凌空截擊", "只要雙腳在區內起跳，即可進行凌空截擊", "球在非截擊區落地即自動判發球方失分"]}, {"id": 144, "unit": "u11", "answer": "D", "q": "在匹克球實戰中，刻意將球輕巧控落於對方「非截擊區內彈起」的戰術用意為何？", "opts": ["直接造成對手出界失分", "強迫對手違反雙彈跳規則", "讓對手更容易在空中強力殺球", "使對手無法凌空截擊、大幅降低攻擊威脅，並為己方爭取下一拍準備時間"]}, {"id": 145, "unit": "u11", "answer": "A", "q": "匹克球實戰中，若回球力量過大飛出對方非截擊區後方，最容易面臨何種不利局面？", "opts": ["對手可站於非截擊區後方（線外）直接凌空截擊反攻", "判己方立即出局換人", "對手必須強制退到底線外接球", "該球自動視為重發"]}, {"id": 146, "unit": "u11", "answer": "C", "q": "匹克球課堂必考的「雙彈跳規則（Two-Bounce Rule）」，其核心原則為何？", "opts": ["每一球都必須在同一個場地連續彈跳兩次才能擊球", "僅發球必須落地，之後每一拍皆可立即截擊", "每一分自發球起，球必須在雙方場地「各落地一次（共兩次落地）」後，雙方才可開始進行凌空截擊或自由對打", "只有決勝分才適用雙彈跳限制"]}, {"id": 147, "unit": "u11", "answer": "B", "q": "在匹克球「雙彈跳規則」中，關於「第 1 跳」的規定為何？", "opts": ["發球方（A）須先讓球在己方場地彈跳一次再擊球過網", "發球方（A）發球過網後，須先在接發球方（B）場地落地彈起一次，B 才能回擊（不可直接截擊發球）", "接發球方（B）可直接凌空截擊將發球打回", "球碰網後須再落地兩次"]}, {"id": 148, "unit": "u11", "answer": "D", "q": "在匹克球「雙彈跳規則」中，關於「第 2 跳（第三拍）」的規定為何？", "opts": ["發球方（A）於第三拍即可衝上網前直接凌空截擊", "接發球方（B）須將球打在己方場地彈跳一次再過網", "第三拍起即完全解除非截擊區限制", "接發球方（B）回擊過網後，須先在發球方（A）場地落地彈起一次，A 才能回擊（第三拍不可直接截擊）"]}, {"id": 149, "unit": "u11", "answer": "A", "q": "匹克球每一分自發球開始，從「第幾拍起」才完成雙彈跳條件，雙方可於非截擊區後方自由選擇截擊、抽球或控球？", "opts": ["第 4 拍起", "第 2 拍起", "第 3 拍起", "第 6 拍起"]}, {"id": 150, "unit": "u11", "answer": "C", "q": "情境判斷：A 發球過網並於 B 場地落地一次後，B 將球回擊過網；此時 A 過早衝上網前搶拍，未等回球先在己方場地落地即站於非截擊區後方凌空截擊。裁判應如何判定？", "opts": ["合法截擊，比賽繼續", "僅算觸網重發", "違反「雙彈跳規則」，判定 A 失誤失分", "因站於非截擊區後方，故不犯規"]}];
+    const QUESTION_MAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+    const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const WRONG_STORAGE_KEY = 'pe_qu_150_wrong_set_v1';
+
+    // App State
+    const state = {
+      activePage: 'quiz',       // 'quiz' | 'study'
+      activeScope: 'all',       // 'all' | 'p1' | 'p2' | 'wrong' | u1..u11
+      mode: 'practice',         // 'practice' | 'crazy' | 'memorize' | 'overview'
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      wrongSet: loadWrongSet(),
+      queue: [],                // array of { uid, qId, isReinforce, optPerm, selectedPos, status }
+      currentIdx: 0,
+      uidCounter: 1,
+      roundCorrect: 0,
+      roundWrong: 0,
+      reinforceLeft: {},        // qId -> remaining count in crazy mode
+      roundCompleted: false,
+      overviewSearch: '',
+      overviewOnlyWrong: false,
+      countdownTimer: null,
+      autoAdvanceTimer: null,
+      countdownSec: 0
+    };
+
+    function loadWrongSet() {
+      try {
+        const raw = localStorage.getItem(WRONG_STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return new Set();
+        return new Set(arr.filter(id => QUESTION_MAP[id]));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveWrongSet() {
+      try {
+        localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify([...state.wrongSet].sort((a, b) => a - b)));
+      } catch {}
+    }
+
+    function clearAllTimers() {
+      if (state.countdownTimer) {
+        clearInterval(state.countdownTimer);
+        state.countdownTimer = null;
+      }
+      if (state.autoAdvanceTimer) {
+        clearTimeout(state.autoAdvanceTimer);
+        state.autoAdvanceTimer = null;
+      }
+      state.countdownSec = 0;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function makeOptionPermutation() {
+      const base = [0, 1, 2, 3];
+      return state.shuffleOptions ? shuffleArray(base) : base;
+    }
+
+    function getScopeQuestions(scope = state.activeScope) {
+      if (scope === 'all') return QUESTIONS;
+      if (scope === 'p1') return QUESTIONS.filter(q => UNIT_MAP[q.unit].part === 'p1');
+      if (scope === 'p2') return QUESTIONS.filter(q => UNIT_MAP[q.unit].part === 'p2');
+      if (scope === 'wrong') return QUESTIONS.filter(q => state.wrongSet.has(q.id));
+      return QUESTIONS.filter(q => q.unit === scope);
+    }
+
+    function getScopeLabel(scope = state.activeScope) {
+      if (scope === 'all') return '全部題庫（150 題）';
+      if (scope === 'p1') return '壹、課本畫線重點（1–50 題）';
+      if (scope === 'p2') return '貳、運動規則專章（51–150 題）';
+      if (scope === 'wrong') return `錯題本練習（${state.wrongSet.size} 題）`;
+      const u = UNIT_MAP[scope];
+      return u ? `${u.name}（${u.range} 題）` : '';
+    }
+
+    function buildSlot(qId, isReinforce = false) {
+      return {
+        uid: state.uidCounter++,
+        qId,
+        isReinforce,
+        optPerm: makeOptionPermutation(),
+        selectedPos: null,
+        status: 'unanswered' // 'unanswered' | 'locked_countdown' | 'answered_ok' | 'answered_bad'
+      };
+    }
+
+    function initRound() {
+      clearAllTimers();
+      let list = getScopeQuestions();
+      if (state.shuffleQuestions) {
+        list = shuffleArray(list);
+      }
+      state.queue = list.map(q => buildSlot(q.id, false));
+      state.currentIdx = 0;
+      state.roundCorrect = 0;
+      state.roundWrong = 0;
+      state.reinforceLeft = {};
+      state.roundCompleted = false;
+      renderAll();
+    }
+
+    function totalReinforcePending() {
+      return Object.values(state.reinforceLeft).reduce((acc, v) => acc + v, 0);
+    }
+
+    function addToWrongBook(qId) {
+      if (!state.wrongSet.has(qId)) {
+        state.wrongSet.add(qId);
+        saveWrongSet();
+      }
+    }
+
+    function removeFromWrongBookManual(qId) {
+      if (state.wrongSet.has(qId)) {
+        state.wrongSet.delete(qId);
+        saveWrongSet();
+      }
+    }
+
+    function renderScopeButtons() {
+      const majorRow = document.getElementById('majorScopeRow');
+      const subGrid = document.getElementById('subUnitGrid');
+      const p1Count = getScopeQuestions('p1').length;
+      const p2Count = getScopeQuestions('p2').length;
+      const wrongCount = state.wrongSet.size;
+
+      const majorDefs = [
+        { id: 'all', label: '🌐 全部題庫', count: QUESTIONS.length },
+        { id: 'p1', label: '📖 壹、課本重點', count: p1Count },
+        { id: 'p2', label: '📋 貳、規則專章', count: p2Count },
+        { id: 'wrong', label: '📕 錯題本練習', count: wrongCount, isWrong: true }
+      ];
+
+      majorRow.innerHTML = majorDefs.map(d => `
+        <button type="button"
+          class="unit-btn ${d.isWrong ? 'wrong-btn' : ''} ${state.activeScope === d.id ? 'active' : ''}"
+          data-scope="${d.id}">
+          <span>${d.label}</span>
+          <span class="count-pill">${d.count}</span>
+        </button>
+      `).join('');
+
+      subGrid.innerHTML = UNITS.map(u => `
+        <button type="button"
+          class="unit-btn ${state.activeScope === u.id ? 'active' : ''}"
+          data-scope="${u.id}">
+          <span>${u.short}</span>
+          <span class="count-pill">${u.expected}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('activeScopeSummary').textContent = `目前範圍：${getScopeLabel()}`;
+    }
+
+    function renderModeButtons() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+    }
+
+    function renderStats() {
+      const statsCard = document.getElementById('statsCard');
+      if (state.mode === 'overview') {
+        statsCard.classList.add('hidden');
+        return;
+      }
+      statsCard.classList.remove('hidden');
+
+      const total = state.queue.length;
+      const completed = state.queue.filter(s => s.status === 'answered_ok' || s.status === 'answered_bad').length;
+      const attempts = state.roundCorrect + state.roundWrong;
+      const accuracy = attempts > 0 ? Math.round((state.roundCorrect / attempts) * 100) : 0;
+
+      document.getElementById('statProgress').textContent =
+        state.mode === 'memorize'
+          ? `檢視：${total > 0 ? state.currentIdx + 1 : 0} / ${total}`
+          : `完成：${completed} / ${total}`;
+      document.getElementById('statCorrect').textContent = `答對：${state.roundCorrect}`;
+      document.getElementById('statWrong').textContent = `答錯：${state.roundWrong}`;
+      document.getElementById('statAccuracy').textContent = `正確率：${accuracy}%`;
+
+      const reinPending = totalReinforcePending();
+      const reinEl = document.getElementById('statReinforce');
+      if (state.mode === 'crazy') {
+        reinEl.classList.remove('hidden');
+        reinEl.textContent = `🔥 待加強複習：${reinPending} 次`;
+      } else {
+        reinEl.classList.add('hidden');
+      }
+
+      const pct = total === 0
+        ? 0
+        : state.mode === 'memorize'
+          ? Math.round(((state.currentIdx + 1) / total) * 100)
+          : Math.round((completed / total) * 100);
+      const fill = document.getElementById('progressFill');
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle('crazy', state.mode === 'crazy');
+    }
+
+    function renderSingleWorkspace() {
+      const singleWs = document.getElementById('singleWorkspace');
+      const overviewWs = document.getElementById('overviewWorkspace');
+      if (state.mode === 'overview') {
+        singleWs.classList.add('hidden');
+        overviewWs.classList.remove('hidden');
+        renderOverview();
+        return;
+      }
+      singleWs.classList.remove('hidden');
+      overviewWs.classList.add('hidden');
+
+      const emptyBanner = document.getElementById('emptyWrongBanner');
+      const qCard = document.getElementById('questionCard');
+      const completeBanner = document.getElementById('roundCompleteBanner');
+
+      if (state.queue.length === 0) {
+        emptyBanner.classList.remove('hidden');
+        qCard.classList.add('hidden');
+        completeBanner.classList.add('hidden');
+        renderNavigator();
+        return;
+      }
+
+      emptyBanner.classList.add('hidden');
+      qCard.classList.remove('hidden');
+
+      if (state.roundCompleted && state.mode !== 'memorize') {
+        completeBanner.classList.remove('hidden');
+        const attempts = state.roundCorrect + state.roundWrong;
+        const acc = attempts > 0 ? Math.round((state.roundCorrect / attempts) * 100) : 0;
+        document.getElementById('completeSummaryText').textContent =
+          `共完成 ${state.queue.length} 題次作答｜答對 ${state.roundCorrect} 次・答錯 ${state.roundWrong} 次｜正確率 ${acc}%（錯題本目前共 ${state.wrongSet.size} 題）`;
+      } else {
+        completeBanner.classList.add('hidden');
+      }
+
+      const slot = state.queue[state.currentIdx];
+      const q = QUESTION_MAP[slot.qId];
+      const u = UNIT_MAP[q.unit];
+      const ansOrigIdx = LETTERS.indexOf(q.answer);
+      const inWrong = state.wrongSet.has(q.id);
+
+      document.getElementById('qNumberBadge').textContent = `第 ${q.id} 題`;
+      document.getElementById('qUnitBadge').textContent = u.name;
+
+      const reinBadge = document.getElementById('qReinforceBadge');
+      const pendingCount = state.reinforceLeft[q.id] || 0;
+      if (state.mode === 'crazy' && (slot.isReinforce || pendingCount > 0)) {
+        reinBadge.classList.remove('hidden');
+        reinBadge.textContent = slot.isReinforce
+          ? `🔥 加強複習題（本題剩餘 ${pendingCount} 次）`
+          : `⚠️ 已列入加強（待複習 ${pendingCount} 次）`;
+      } else {
+        reinBadge.classList.add('hidden');
+      }
+
+      const toggleWrongBtn = document.getElementById('toggleWrongBtn');
+      if (inWrong) {
+        toggleWrongBtn.textContent = '✓ 手動移出錯題本';
+        toggleWrongBtn.className = 'btn btn-xs btn-danger-outline';
+      } else {
+        toggleWrongBtn.textContent = '+ 加入錯題本';
+        toggleWrongBtn.className = 'btn btn-xs';
+      }
+
+      const redoSingleBtn = document.getElementById('redoSingleBtn');
+      redoSingleBtn.classList.toggle('hidden', state.mode !== 'practice');
+
+      document.getElementById('qStem').textContent = q.q;
+
+      const optsContainer = document.getElementById('optionsList');
+      const isMemorize = state.mode === 'memorize';
+      const isLocked = isMemorize || slot.status !== 'unanswered';
+
+      optsContainer.innerHTML = slot.optPerm.map((origIdx, displayPos) => {
+        let cls = 'opt-btn';
+        const isCorrectOpt = origIdx === ansOrigIdx;
+        if (isMemorize) {
+          if (isCorrectOpt) cls += ' correct';
+        } else if (slot.status === 'answered_ok') {
+          if (isCorrectOpt) cls += ' correct';
+        } else if (slot.status === 'answered_bad' || slot.status === 'locked_countdown') {
+          if (isCorrectOpt) cls += ' correct';
+          if (slot.selectedPos === displayPos && !isCorrectOpt) cls += ' wrong';
+        }
+        return `
+          <button type="button" class="${cls}" data-pos="${displayPos}" ${isLocked ? 'disabled' : ''}>
+            <span class="opt-key">${LETTERS[displayPos]}</span>
+            <span>${escapeHtml(q.opts[origIdx])}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('feedbackBanner');
+      const correctDisplayPos = slot.optPerm.indexOf(ansOrigIdx);
+      const correctDisplayLetter = LETTERS[correctDisplayPos];
+
+      if (isMemorize) {
+        fb.className = 'feedback-banner info';
+        fb.innerHTML = `<span>💡 背題模式：正確答案為 <strong>(${correctDisplayLetter}) ${escapeHtml(q.opts[ansOrigIdx])}</strong></span>`;
+      } else if (slot.status === 'answered_ok') {
+        fb.className = 'feedback-banner ok';
+        if (state.mode === 'crazy') {
+          const left = state.reinforceLeft[q.id] || 0;
+          fb.innerHTML = left > 0
+            ? `<span>✅ 答對過關！本題尚餘 <strong>${left}</strong> 次加強複習，已排入 3 題之後再測驗…</span>`
+            : `<span>✅ 回答正確！本題已完全掌握，準備進入下一題…</span>`;
+        } else {
+          fb.innerHTML = `<span>✅ 回答正確！（正解：${correctDisplayLetter}）</span>`;
+        }
+      } else if (slot.status === 'answered_bad') {
+        fb.className = 'feedback-banner bad';
+        fb.innerHTML = `<span>❌ 答錯了！正確答案為 <strong>(${correctDisplayLetter}) ${escapeHtml(q.opts[ansOrigIdx])}</strong>（已收錄錯題本）</span>`;
+      } else if (slot.status === 'locked_countdown') {
+        fb.className = 'feedback-banner bad';
+        fb.innerHTML = `
+          <span>❌ 答錯！正解：<strong>(${correctDisplayLetter}) ${escapeHtml(q.opts[ansOrigIdx])}</strong>（+3 次加強複習，目前待複習 ${state.reinforceLeft[q.id] || 0} 次）</span>
+          <span><span class="countdown-num">${state.countdownSec}</span> 秒後立即重作本題</span>
+        `;
+      } else {
+        fb.className = 'feedback-banner hidden';
+        fb.innerHTML = '';
+      }
+
+      document.getElementById('slotPositionText').textContent = `${state.currentIdx + 1} / ${state.queue.length}`;
+      const disableNav = slot.status === 'locked_countdown';
+      document.getElementById('prevQBtn').disabled = disableNav || state.currentIdx <= 0;
+      document.getElementById('nextQBtn').disabled = disableNav || state.currentIdx >= state.queue.length - 1;
+
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navGrid');
+      const info = document.getElementById('navQueueInfo');
+      if (state.queue.length === 0) {
+        grid.innerHTML = '';
+        info.textContent = '0 題';
+        return;
+      }
+      info.textContent = `共 ${state.queue.length} 格`;
+      grid.innerHTML = state.queue.map((slot, idx) => {
+        let cls = 'nav-cell';
+        if (idx === state.currentIdx) cls += ' current';
+        if (slot.status === 'answered_ok') cls += ' done-ok';
+        if (slot.status === 'answered_bad' || slot.status === 'locked_countdown') cls += ' done-bad';
+        if (slot.isReinforce) cls += ' is-reinforce';
+        const dot = state.wrongSet.has(slot.qId) ? '<span class="wrong-dot" title="位於錯題本"></span>' : '';
+        return `<button type="button" class="${cls}" data-nav-idx="${idx}" title="第 ${slot.qId} 題${slot.isReinforce ? '（加強複習）' : ''}">${slot.qId}${dot}</button>`;
+      }).join('');
+      const activeNav = grid.querySelector('.nav-cell.current');
+      if (activeNav) activeNav.scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderOverview() {
+      const listEl = document.getElementById('overviewList');
+      let items = getScopeQuestions();
+      if (state.overviewOnlyWrong) {
+        items = items.filter(q => state.wrongSet.has(q.id));
+      }
+      const kw = state.overviewSearch.trim().toLowerCase();
+      if (kw) {
+        items = items.filter(q =>
+          q.q.toLowerCase().includes(kw) ||
+          q.opts.some(o => o.toLowerCase().includes(kw)) ||
+          UNIT_MAP[q.unit].name.toLowerCase().includes(kw) ||
+          String(q.id) === kw
+        );
+      }
+      document.getElementById('overviewCountText').textContent = `顯示 ${items.length} 題`;
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">找不到符合條件的題目。</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(q => {
+        const u = UNIT_MAP[q.unit];
+        const ansIdx = LETTERS.indexOf(q.answer);
+        const inWrong = state.wrongSet.has(q.id);
+        return `
+          <div class="overview-item">
+            <div class="q-header" style="margin-bottom:8px; padding-bottom:8px;">
+              <div class="q-meta">
+                <span class="q-num-badge">第 ${q.id} 題</span>
+                <span class="q-unit-badge">${u.short}</span>
+              </div>
+              <button type="button" class="btn btn-xs ${inWrong ? 'btn-danger-outline' : ''}" data-ov-wrong="${q.id}">
+                ${inWrong ? '✓ 手動移出錯題本' : '+ 加入錯題本'}
+              </button>
+            </div>
+            <div style="font-weight:700; font-size:1rem;">${escapeHtml(q.q)}</div>
+            <div class="overview-opts">
+              ${q.opts.map((opt, idx) => `
+                <div class="ov-opt ${idx === ansIdx ? 'ans' : ''}">
+                  <strong>(${LETTERS[idx]})</strong> ${escapeHtml(opt)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleOptionSelect(displayPos) {
+      const slot = state.queue[state.currentIdx];
+      if (!slot || slot.status !== 'unanswered' || state.mode === 'memorize') return;
+
+      const q = QUESTION_MAP[slot.qId];
+      const ansOrigIdx = LETTERS.indexOf(q.answer);
+      const chosenOrigIdx = slot.optPerm[displayPos];
+      const isCorrect = chosenOrigIdx === ansOrigIdx;
+
+      if (state.mode === 'practice') {
+        slot.selectedPos = displayPos;
+        if (isCorrect) {
+          slot.status = 'answered_ok';
+          state.roundCorrect++;
+        } else {
+          slot.status = 'answered_bad';
+          state.roundWrong++;
+          addToWrongBook(q.id);
+        }
+        checkRoundCompleted();
+        renderAll();
+        return;
+      }
+
+      // CRAZY MODE CORE ENGINE
+      if (state.mode === 'crazy') {
+        if (isCorrect) {
+          slot.selectedPos = displayPos;
+          slot.status = 'answered_ok';
+          state.roundCorrect++;
+
+          // If this slot was a reinforcement slot, decrement 1 remaining count upon passing
+          if (slot.isReinforce) {
+            state.reinforceLeft[q.id] = Math.max(0, (state.reinforceLeft[q.id] || 0) - 1);
+          }
+
+          // If this question still has remaining reinforcement counts, queue it 3 questions later
+          if ((state.reinforceLeft[q.id] || 0) > 0) {
+            const insertPos = Math.min(state.queue.length, state.currentIdx + 4);
+            state.queue.splice(insertPos, 0, buildSlot(q.id, true));
+          }
+
+          renderAll();
+
+          state.autoAdvanceTimer = setTimeout(() => {
+            state.autoAdvanceTimer = null;
+            if (state.currentIdx < state.queue.length - 1) {
+              state.currentIdx++;
+              renderAll();
+            } else {
+              state.roundCompleted = true;
+              renderAll();
+            }
+          }, 680);
+        } else {
+          // Wrong in crazy mode -> add to wrong book, +3 reinforcement, 3s countdown -> immediate retry
+          addToWrongBook(q.id);
+          state.roundWrong++;
+          state.reinforceLeft[q.id] = (state.reinforceLeft[q.id] || 0) + 3;
+          slot.selectedPos = displayPos;
+          slot.status = 'locked_countdown';
+          state.countdownSec = 3;
+          renderAll();
+
+          state.countdownTimer = setInterval(() => {
+            state.countdownSec--;
+            if (state.countdownSec <= 0) {
+              clearInterval(state.countdownTimer);
+              state.countdownTimer = null;
+              slot.selectedPos = null;
+              slot.status = 'unanswered';
+              renderAll();
+            } else {
+              renderSingleWorkspace();
+            }
+          }, 1000);
+        }
+      }
+    }
+
+    function checkRoundCompleted() {
+      if (state.queue.length === 0) return;
+      const allDone = state.queue.every(s => s.status === 'answered_ok' || s.status === 'answered_bad');
+      state.roundCompleted = allDone;
+    }
+
+    function redoSingleQuestion() {
+      if (state.mode !== 'practice') return;
+      const slot = state.queue[state.currentIdx];
+      if (!slot || slot.status === 'unanswered') return;
+      if (slot.status === 'answered_ok' && state.roundCorrect > 0) state.roundCorrect--;
+      if (slot.status === 'answered_bad' && state.roundWrong > 0) state.roundWrong--;
+      slot.selectedPos = null;
+      slot.status = 'unanswered';
+      slot.optPerm = makeOptionPermutation();
+      state.roundCompleted = false;
+      renderAll();
+    }
+
+    function renderAll() {
+      renderScopeButtons();
+      renderModeButtons();
+      renderStats();
+      renderSingleWorkspace();
+    }
+
+    function switchPage(page) {
+      state.activePage = page;
+      document.querySelectorAll('.page-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.page === page);
+      });
+      document.getElementById('quizPage').classList.toggle('hidden', page !== 'quiz');
+      document.getElementById('studyPage').classList.toggle('hidden', page !== 'study');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCrazyModal() {
+      document.getElementById('crazyIntroModal').classList.remove('hidden');
+    }
+    function closeCrazyModal() {
+      document.getElementById('crazyIntroModal').classList.add('hidden');
+    }
+
+    function openLightbox(svgId, title) {
+      const srcSvg = document.getElementById(svgId);
+      if (!srcSvg) return;
+      document.getElementById('lightboxTitle').textContent = title || '規則示意圖';
+      const body = document.getElementById('lightboxBody');
+      body.innerHTML = '';
+      body.appendChild(srcSvg.cloneNode(true));
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function filterStudyPage() {
+      const kw = document.getElementById('studySearchInput').value.trim().toLowerCase();
+      document.getElementById('clearStudySearchBtn').classList.toggle('hidden', !kw);
+      const activeTarget = document.querySelector('#studyAnchorBar .chip.active')?.dataset.target || 'all';
+      let visibleCount = 0;
+
+      document.querySelectorAll('.study-section').forEach(sec => {
+        const matchesTab = activeTarget === 'all' || sec.dataset.section === activeTarget;
+        const matchesSearch = !kw || sec.textContent.toLowerCase().includes(kw);
+        const show = matchesTab && matchesSearch;
+        sec.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      document.getElementById('studyEmptyState').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Event Wiring
+    document.querySelectorAll('.page-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    });
+
+    document.getElementById('gotoStudyFromQuizBtn').addEventListener('click', () => switchPage('study'));
+
+    document.getElementById('majorScopeRow').addEventListener('click', e => {
+      const btn = e.target.closest('.unit-btn');
+      if (!btn) return;
+      state.activeScope = btn.dataset.scope;
+      initRound();
+    });
+
+    document.getElementById('subUnitGrid').addEventListener('click', e => {
+      const btn = e.target.closest('.unit-btn');
+      if (!btn) return;
+      state.activeScope = btn.dataset.scope;
+      initRound();
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetMode = btn.dataset.mode;
+        if (targetMode === state.mode) return;
+        if (targetMode === 'crazy') {
+          openCrazyModal();
+          return;
+        }
+        state.mode = targetMode;
+        initRound();
+      });
+    });
+
+    document.getElementById('startCrazyModalBtn').addEventListener('click', () => {
+      closeCrazyModal();
+      state.mode = 'crazy';
+      initRound();
+    });
+    document.getElementById('cancelCrazyModalBtn').addEventListener('click', closeCrazyModal);
+    document.getElementById('closeCrazyModalX').addEventListener('click', closeCrazyModal);
+    document.getElementById('crazyIntroModal').addEventListener('click', e => {
+      if (e.target.id === 'crazyIntroModal') closeCrazyModal();
+    });
+
+    document.getElementById('shuffleQuestionsToggle').addEventListener('change', e => {
+      state.shuffleQuestions = e.target.checked;
+      initRound();
+    });
+    document.getElementById('shuffleOptionsToggle').addEventListener('change', e => {
+      state.shuffleOptions = e.target.checked;
+      initRound();
+    });
+
+    document.getElementById('restartRoundBtn').addEventListener('click', initRound);
+    document.getElementById('repeatRoundBtn').addEventListener('click', initRound);
+    document.getElementById('practiceWrongAfterFinishBtn').addEventListener('click', () => {
+      state.activeScope = 'wrong';
+      initRound();
+    });
+    document.getElementById('backToAllBtn').addEventListener('click', () => {
+      state.activeScope = 'all';
+      initRound();
+    });
+
+    document.getElementById('clearWrongBtn').addEventListener('click', () => {
+      if (state.wrongSet.size === 0) {
+        alert('目前錯題本沒有任何題目。');
+        return;
+      }
+      if (confirm(`確定要手動清空錯題本中的所有 ${state.wrongSet.size} 題嗎？`)) {
+        state.wrongSet.clear();
+        saveWrongSet();
+        if (state.activeScope === 'wrong') {
+          initRound();
+        } else {
+          renderAll();
+        }
+      }
+    });
+
+    document.getElementById('optionsList').addEventListener('click', e => {
+      const btn = e.target.closest('.opt-btn');
+      if (!btn || btn.disabled) return;
+      handleOptionSelect(Number(btn.dataset.pos));
+    });
+
+    document.getElementById('redoSingleBtn').addEventListener('click', redoSingleQuestion);
+
+    document.getElementById('toggleWrongBtn').addEventListener('click', () => {
+      const slot = state.queue[state.currentIdx];
+      if (!slot) return;
+      if (state.wrongSet.has(slot.qId)) {
+        removeFromWrongBookManual(slot.qId);
+      } else {
+        addToWrongBook(slot.qId);
+      }
+      renderScopeButtons();
+      renderSingleWorkspace();
+    });
+
+    document.getElementById('prevQBtn').addEventListener('click', () => {
+      const slot = state.queue[state.currentIdx];
+      if (slot && slot.status === 'locked_countdown') return;
+      if (state.currentIdx > 0) {
+        clearAllTimers();
+        state.currentIdx--;
+        renderAll();
+      }
+    });
+
+    document.getElementById('nextQBtn').addEventListener('click', () => {
+      const slot = state.queue[state.currentIdx];
+      if (slot && slot.status === 'locked_countdown') return;
+      if (state.currentIdx < state.queue.length - 1) {
+        clearAllTimers();
+        state.currentIdx++;
+        renderAll();
+      }
+    });
+
+    document.getElementById('navGrid').addEventListener('click', e => {
+      const btn = e.target.closest('.nav-cell');
+      if (!btn) return;
+      const cur = state.queue[state.currentIdx];
+      if (cur && cur.status === 'locked_countdown') return;
+      clearAllTimers();
+      state.currentIdx = Number(btn.dataset.navIdx);
+      renderAll();
+    });
+
+    // Overview Events
+    document.getElementById('overviewSearchInput').addEventListener('input', e => {
+      state.overviewSearch = e.target.value;
+      renderOverview();
+    });
+    document.getElementById('overviewOnlyWrongToggle').addEventListener('change', e => {
+      state.overviewOnlyWrong = e.target.checked;
+      renderOverview();
+    });
+    document.getElementById('overviewList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-ov-wrong]');
+      if (!btn) return;
+      const qId = Number(btn.dataset.ovWrong);
+      if (state.wrongSet.has(qId)) {
+        removeFromWrongBookManual(qId);
+      } else {
+        addToWrongBook(qId);
+      }
+      renderScopeButtons();
+      renderOverview();
+    });
+
+    // Study Page Events
+    document.getElementById('studyAnchorBar').addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      document.querySelectorAll('#studyAnchorBar .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      filterStudyPage();
+    });
+    document.getElementById('studySearchInput').addEventListener('input', filterStudyPage);
+    document.getElementById('clearStudySearchBtn').addEventListener('click', () => {
+      document.getElementById('studySearchInput').value = '';
+      filterStudyPage();
+    });
+
+    document.querySelectorAll('.jump-quiz-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeScope = btn.dataset.unit;
+        if (state.mode === 'overview') state.mode = 'practice';
+        switchPage('quiz');
+        initRound();
+      });
+    });
+
+    document.querySelectorAll('.diagram-box').forEach(box => {
+      box.addEventListener('click', () => {
+        const title = box.querySelector('.diagram-title')?.textContent?.replace('（點擊放大）', '') || '規則示意圖';
+        openLightbox(box.dataset.zoom, title);
+      });
+    });
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxModal').addEventListener('click', e => {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCrazyModal();
+        closeLightbox();
+        return;
+      }
+      if (state.activePage !== 'quiz' || state.mode === 'overview') return;
+      if (!document.getElementById('crazyIntroModal').classList.contains('hidden')) return;
+      if (!document.getElementById('lightboxModal').classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const slot = state.queue[state.currentIdx];
+      if (!slot || slot.status === 'locked_countdown') return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const pos = Number(e.key) - 1;
+        if (slot.status === 'unanswered' && state.mode !== 'memorize') {
+          handleOptionSelect(pos);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIdx > 0) {
+          clearAllTimers();
+          state.currentIdx--;
+          renderAll();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (state.currentIdx < state.queue.length - 1) {
+          clearAllTimers();
+          state.currentIdx++;
+          renderAll();
+        }
+      }
+    });
+
+    // Boot
+    initRound();
+  </script>
+</body>
+</html>
