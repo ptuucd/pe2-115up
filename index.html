@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>高中體育段考總複習題庫（150 題）＆ 重點資料總覽</title>
+  <title>高中體育段考總複習題庫（259 題・五大類別）＆ 重點資料總覽</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -113,6 +113,7 @@
       color: var(--muted);
       cursor: pointer;
       transition: all 0.16s ease;
+      font-family: inherit;
     }
     .page-tab:hover { color: var(--text); background: rgba(255,255,255,0.7); }
     .page-tab.active {
@@ -163,7 +164,6 @@
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
     .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-accent:hover:not(:disabled) { background: #0369a1; border-color: #0369a1; }
-    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
     .btn-danger-outline { color: var(--danger); border-color: #fca5a5; background: #fff5f5; }
     .btn-danger-outline:hover:not(:disabled) { background: #fee2e2; }
     .btn-crazy { background: var(--crazy); color: #fff; border-color: var(--crazy); }
@@ -173,7 +173,7 @@
 
     /* Unit Filters */
     .panel-label {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 8px;
@@ -193,10 +193,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
     }
     .unit-btn {
       border: 1px solid var(--border-soft);
-      background: var(--surface-alt);
+      background: var(--surface);
       color: var(--text);
       padding: 6px 11px;
       border-radius: 999px;
@@ -215,6 +219,14 @@
       color: #fff;
       border-color: var(--primary);
       box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+    .unit-btn.sub-unit {
+      font-size: 0.81rem;
+      padding: 5px 10px;
+    }
+    .unit-btn.sub-unit.active {
+      background: var(--accent);
+      border-color: var(--accent);
     }
     .unit-btn.wrong-btn {
       border-color: #fecaca;
@@ -382,7 +394,15 @@
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+    }
+    .q-cat-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
     }
     .q-unit-badge {
       background: var(--accent-soft);
@@ -543,7 +563,7 @@
       border-radius: 8px;
       border: 1px solid var(--border-soft);
       background: var(--surface-alt);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
@@ -694,7 +714,7 @@
       color: var(--text);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -722,6 +742,14 @@
       padding: 2px 9px;
       border-radius: 6px;
     }
+    .hl-star {
+      color: #b45309;
+      background: #fef3c7;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 0.82em;
+      font-weight: 800;
+    }
 
     .table-wrap {
       overflow-x: auto;
@@ -746,7 +774,7 @@
       border-top: 1px solid var(--border-soft);
       vertical-align: top;
     }
-    .rules-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .rules-table tbody tr:nth-child(even), .mini-table tbody tr:nth-child(even) { background: #f8fafc; }
     .sub { font-weight: 600; color: var(--primary); font-size: 0.82rem; }
     .badge-yes {
       display: inline-block; padding: 1px 7px; border-radius: 999px;
@@ -792,24 +820,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       color: #0f172a;
     }
-    .five-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    @media (max-width: 640px) {
-      .five-steps { grid-template-columns: repeat(2, 1fr); }
-    }
-    .step-pill {
-      background: #fff;
-      border: 1px solid #bae6fd;
-      border-radius: 8px;
-      padding: 6px;
-      text-align: center;
-      font-size: 0.76rem;
-    }
-    .step-pill b { display: block; color: #0284c7; font-size: 0.9rem; }
 
     .two-col {
       display: grid;
@@ -821,7 +831,7 @@
       .two-col { grid-template-columns: 1fr; }
     }
 
-    .study-section h4 { margin: 12px 0 8px; color: #0f3e4d; font-size: 1rem; }
+    .study-section h4 { margin: 14px 0 8px; color: #0f3e4d; font-size: 1rem; }
     .callout {
       margin: 10px 0 0;
       padding: 10px 12px;
@@ -831,7 +841,7 @@
       font-size: 0.89rem;
     }
     .callout-warn {
-      margin-top: 12px;
+      margin: 10px 0;
       padding: 12px 14px;
       border-radius: 10px;
       background: #fefce8;
@@ -932,11 +942,11 @@
         <div class="brand-icon">體</div>
         <div>
           <h1>高中體育段考總複習題庫</h1>
-          <span>150 題完整詳解・課本畫線重點・運動規則總整理</span>
+          <span>五大刷題類別（259 題）・課本拍照重點（4頁）＆ 運動規則總整理</span>
         </div>
       </div>
       <nav class="page-tabs" aria-label="頁面切換">
-        <button type="button" class="page-tab active" data-page="quiz">📝 互動刷題題庫 (150)</button>
+        <button type="button" class="page-tab active" data-page="quiz">📝 互動刷題題庫 (259)</button>
         <button type="button" class="page-tab" data-page="study">📚 重點資料總整理</button>
       </nav>
     </div>
@@ -945,14 +955,14 @@
   <main class="container">
     <!-- QUIZ PAGE -->
     <section id="quizPage" aria-label="互動刷題題庫">
-      <!-- Unit & Mode Selection Card -->
+      <!-- Category & Unit Selection Card -->
       <div class="card">
         <div class="panel-label">
-          <span>📚 分單元範圍切換</span>
+          <span>📚 刷題類別 ＆ 細分單元切換</span>
           <span id="activeScopeSummary" class="muted-sm"></span>
         </div>
         <div class="scope-row" id="majorScopeRow"></div>
-        <div class="unit-grid" id="subUnitGrid"></div>
+        <div class="unit-grid hidden" id="subUnitGrid"></div>
 
         <div class="controls-bar">
           <div class="mode-group" role="group" aria-label="練習模式切換">
@@ -1008,13 +1018,14 @@
           <div id="emptyWrongBanner" class="card empty-state hidden">
             <h3 style="margin-top:0;">✨ 目前錯題本是空的！</h3>
             <p>作答錯誤的題目會自動收錄進錯題本，也可以在任一題手動點擊「+ 加入錯題本」。</p>
-            <button type="button" class="btn btn-primary" id="backToAllBtn">回到全部題庫 (150題)</button>
+            <button type="button" class="btn btn-primary" id="backToAllBtn">回到全部題庫 (259題)</button>
           </div>
 
           <div class="card" id="questionCard">
             <div class="q-header">
               <div class="q-meta">
-                <span class="q-num-badge" id="qNumberBadge">第 1 題</span>
+                <span class="q-num-badge" id="qNumberBadge">題號</span>
+                <span class="q-cat-badge" id="qCatBadge">類別</span>
                 <span class="q-unit-badge" id="qUnitBadge">單元名稱</span>
                 <span class="reinforce-badge hidden" id="qReinforceBadge">🔥 加強複習</span>
               </div>
@@ -1030,11 +1041,11 @@
 
             <div class="q-footer">
               <button type="button" class="btn" id="prevQBtn">← 上一題</button>
-              <span id="slotPositionText" class="muted-sm" style="font-weight:700;">1 / 150</span>
+              <span id="slotPositionText" class="muted-sm" style="font-weight:700;">1 / 259</span>
               <button type="button" class="btn btn-primary" id="nextQBtn">下一題 →</button>
             </div>
             <div class="kbd-hint">
-              快捷鍵：按 <kbd>1</kbd>–<kbd>4</kbd> 作答選項，按 <kbd>←</kbd> / <kbd>→</kbd> 切換題目。錯題本僅支援手動移出，答對不會自動移除。
+              快捷鍵：按 <kbd>1</kbd>–<kbd>4</kbd> 作答選項（是非題為 <kbd>1</kbd>/<kbd>2</kbd>），按 <kbd>←</kbd> / <kbd>→</kbd> 切換題目。錯題本僅支援手動移出，答對不會自動移除。
             </div>
           </div>
         </div>
@@ -1058,7 +1069,7 @@
       <div id="overviewWorkspace" class="hidden">
         <div class="card">
           <div class="overview-toolbar">
-            <input type="search" class="search-input" id="overviewSearchInput" placeholder="🔍 搜尋題幹或選項關鍵字（例如：115、廚房、Deuce、博爾特、楊俊瀚…）" />
+            <input type="search" class="search-input" id="overviewSearchInput" placeholder="🔍 搜尋題幹、選項或單元關鍵字（例如：冬奧、拔河、啦啦隊、115、廚房…）" />
             <label class="toggle-label">
               <input type="checkbox" id="overviewOnlyWrongToggle" />
               <span>只顯示錯題本</span>
@@ -1075,27 +1086,31 @@
   <div class="study-hero card">
     <div class="study-hero-top">
       <div>
-        <span class="pill-badge accent">📚 高中體育段考必考精華</span>
+        <span class="pill-badge accent">📚 課本拍照重點（4 頁完整版）＋ 時事／課後重點 ＋ 運動規則總表</span>
         <h2>高中體育重點資料總整理</h2>
-        <p class="muted">完整收錄「體育課本畫線重點（第 1–50 題）」、「各項運動規則橫向對照總表」與「體育考試資料七大單元詳解（第 51–150 題）」，並附規則圖解，支援關鍵字即時篩選與一鍵跳轉刷題。</p>
+        <p class="muted">完整納入新增之「高中體育課本拍照內容重點整理（第 1–4 頁）」全部表格、紀錄與螢光筆必考標記，並整合 2026 體育時事、課後練習高頻考點、運動規則橫向對照總表及七大單元圖解。</p>
       </div>
       <div class="study-search-box">
-        <input type="search" id="studySearchInput" placeholder="🔍 搜尋重點關鍵字（如：115、廚房、雙彈跳、叫叫伸拋划、不死三振…）" />
+        <input type="search" id="studySearchInput" placeholder="🔍 搜尋重點關鍵字（如：115、廚房、SH150、ホノホン、博爾特、拔河…）" />
         <button type="button" id="clearStudySearchBtn" class="btn btn-ghost btn-sm hidden">清除</button>
       </div>
     </div>
 
     <div class="study-anchor-bar" id="studyAnchorBar">
       <button type="button" class="chip active" data-target="all">全部顯示</button>
-      <button type="button" class="chip" data-target="sec-overview">📊 橫向對照總表</button>
-      <button type="button" class="chip" data-target="sec-textbook">📖 課本畫線重點 (1–50題)</button>
-      <button type="button" class="chip" data-target="sec-u1">🏀 01 籃球規則</button>
-      <button type="button" class="chip" data-target="sec-u2">🏐 02 排球六人制</button>
-      <button type="button" class="chip" data-target="sec-u3">🏸 03 羽球新舊制</button>
-      <button type="button" class="chip" data-target="sec-u4">🏓 04 桌球規則</button>
-      <button type="button" class="chip" data-target="sec-u5">🥎 05 壘球規則</button>
-      <button type="button" class="chip" data-target="sec-u6">🏃 06 田徑短跑接力</button>
-      <button type="button" class="chip" data-target="sec-u7">🥒 07 匹克球必考專章</button>
+      <button type="button" class="chip" data-target="sec-p1">📸 拍照重點 P.1 體適能伸展</button>
+      <button type="button" class="chip" data-target="sec-p2">📸 拍照重點 P.2 水域＆田徑</button>
+      <button type="button" class="chip" data-target="sec-p3">📸 拍照重點 P.3 紀錄＆籃球</button>
+      <button type="button" class="chip" data-target="sec-p4">📸 拍照重點 P.4 排球＆壘球</button>
+      <button type="button" class="chip" data-target="sec-news-after">📰 時事＆課後高頻補充</button>
+      <button type="button" class="chip" data-target="sec-overview">📊 規則橫向對照總表</button>
+      <button type="button" class="chip" data-target="sec-u1">🏀 01 籃球</button>
+      <button type="button" class="chip" data-target="sec-u2">🏐 02 排球</button>
+      <button type="button" class="chip" data-target="sec-u3">🏸 03 羽球</button>
+      <button type="button" class="chip" data-target="sec-u4">🏓 04 桌球</button>
+      <button type="button" class="chip" data-target="sec-u5">🥎 05 壘球</button>
+      <button type="button" class="chip" data-target="sec-u6">🏃 06 田徑</button>
+      <button type="button" class="chip" data-target="sec-u7">🥒 07 匹克球</button>
     </div>
   </div>
 
@@ -1103,15 +1118,283 @@
     <p>找不到符合關鍵字的重點內容，請嘗試其他字詞。</p>
   </div>
 
-  <!-- 1. 橫向對照總表 -->
+  <!-- ========== 新增重點第 1 頁（課本拍照內容重點整理 Page 1 of 4） ========== -->
+  <article class="card study-section" id="sec-p1" data-section="sec-p1">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">📸 課本拍照範圍專屬整理 ・ Page 1 of 4</span>
+        <h3>單元一、體適能：身體組成、伸展方式與柔軟度</h3>
+        <p class="muted-sm">文中以「★ 畫線重點／圈選必考」標示原圖螢光筆與手寫註記處</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c4_u1">📝 刷體適能與伸展 (12題) →</button>
+    </div>
+
+    <h4>一、（四）身體組成 <span class="hl-star">【★ 螢光筆畫線重點】</span></h4>
+    <ul class="bullet-list">
+      <li><strong>核心定義：</strong>主要是指<strong>「脂肪」</strong>在身體中所占的比例。</li>
+      <li><strong>人體組成劃分：</strong>分為「脂肪」與「非脂肪」（如<strong>肌肉、骨骼、水分、內臟器官</strong>等）兩大部分。</li>
+      <li><strong>脂肪的生理功能：</strong>在人體中具有<strong>保護內臟、保持體溫恆定</strong>等重要功能。</li>
+      <li><strong>健康意義與疾病風險：</strong>在適當範圍中，脂肪所占比例愈低，表示擁有較佳的身體組成；反之，脂肪含量高者較容易罹患<strong>心血管疾病、高血壓、糖尿病與代謝失調</strong>等問題。</li>
+      <li><strong>改善方法（圖 1-7）：</strong>要有效且健康地改善身體組成，必須從事<strong>有氧運動</strong>，若能配合<strong>重量訓練</strong>將更具效果，同時應注意飲食及營養攝取。</li>
+    </ul>
+
+    <div class="callout-warn">
+      <strong>必背熱量計算公式：</strong>
+      <br><code>消耗的總熱量（卡路里）＝ 基礎代謝率 × 活動強度 ＋ 運動消耗熱量</code>
+    </div>
+
+    <h4>二、伸展方式比較與柔軟度</h4>
+    <p class="muted-sm" style="margin-bottom:8px;">柔軟度訓練多以伸展方式進行，範圍應包含<strong>全身關節</strong>，並<strong>盡量每天實施</strong>。伸展一般分為動態伸展與靜態伸展兩種：</p>
+    <div class="table-wrap">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th style="min-width:130px;">伸展類型</th>
+            <th style="min-width:160px;">操作時間／節拍</th>
+            <th>動作方式、實例與專家評價</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 動態伸展</strong></td>
+            <td>每個動作操作 <strong>2×8 拍至 4×8 拍</strong></td>
+            <td>利用動態動作反覆操作，逐漸擴大各部位關節可活動範圍。實例：時下流行的<strong>有氧舞蹈</strong>，從暖身動作到主要動作皆涵蓋許多動態伸展元素。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 靜態伸展</strong><br><span class="hl-star">★ 畫線重點</span></td>
+            <td>每個動作維持 <strong>15～30 秒</strong></td>
+            <td>以靜態方式與緩慢動作逐一伸展各部位關節與肌群，透過靜止姿勢或固定施壓使肌群產生緊繃感。為目前體適能專家視為<strong>「安全與較有效」</strong>的方式。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="bullet-list" style="margin-top:10px;">
+      <li><strong>（二）柔軟度定義：</strong>指身體關節與肌肉伸展可活動的最大範圍，需經常活動各部位關節與附近肌肉組織，透過伸展操維持正常表現。</li>
+      <li><strong>影響柔軟度的六大因素：</strong><strong>關節、軟骨、肌肉、肌腱、韌帶與運動</strong>等。</li>
+      <li><strong>檢測方式——坐姿體前彎（圖 2-1）：</strong>測量下背部與腿部肌群延展能力（單位：公分）。操作時須<strong>脫鞋</strong>，坐於地面或墊子上，<strong>兩腳分開與肩同寬、膝蓋伸直、腳尖朝上，雙腿腳跟底部與布尺之 25 公分記號平齊</strong>。</li>
+    </ul>
+  </article>
+
+  <!-- ========== 新增重點第 2 頁（課本拍照內容重點整理 Page 2 of 4） ========== -->
+  <article class="card study-section" id="sec-p2" data-section="sec-p2">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">📸 課本拍照範圍專屬整理 ・ Page 2 of 4</span>
+        <h3>單元二、水域安全「叫叫伸拋划」 ＆ 單元三、田徑前言與分類</h3>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c4_u2">📝 刷水域安全 (15題)</button>
+        <button type="button" class="btn btn-accent btn-sm jump-quiz-btn" data-scope="c4_u3">📝 刷田徑前言 (11題)</button>
+      </div>
+    </div>
+
+    <h4>單元二・一、救溺五步：「叫叫伸拋划，救溺先自保」 <span class="hl-star">【★ 螢光筆大圈＋手寫「問對應有什麼」】</span></h4>
+    <div class="table-wrap">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th style="width:76px;">步驟</th>
+            <th style="width:60px;">口訣</th>
+            <th style="min-width:130px;">代表意義</th>
+            <th>圖示對應之號碼／器材實例（必背）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>第 1 步</td><td><strong>叫</strong></td><td><strong>大聲呼救</strong></td><td>大聲喊叫求救（如喊「Help」），引起周遭人員注意協助。</td></tr>
+          <tr><td>第 2 步</td><td><strong>叫</strong></td><td><strong>呼叫求援</strong></td><td>立即撥打緊急電話：<strong>119、118、110、112</strong>。</td></tr>
+          <tr><td>第 3 步</td><td><strong>伸</strong></td><td><strong>利用延伸物</strong></td><td>在岸上伸出延伸物供溺者抓握：<strong>竹竿、樹枝</strong>。</td></tr>
+          <tr><td>第 4 步</td><td><strong>拋</strong></td><td><strong>拋送漂浮物</strong></td><td>向溺者拋送可漂浮物品：<strong>球、繩、瓶</strong>。</td></tr>
+          <tr><td>第 5 步</td><td><strong>划</strong></td><td><strong>利用大型浮具划過去</strong></td><td>搭乘或推著大型浮具接近：<strong>船、浮木、救生圈、救生浮標、保麗龍</strong>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>單元二・二、救生 3 原則、水上自救技巧與水域標示</h4>
+    <ul class="bullet-list">
+      <li><strong>救生 3 原則：</strong>① <strong>岸上救生優於下水救生</strong>；② <strong>器材救生優於徒手救生</strong>；③ <strong>團隊救生優於個人救生</strong>。</li>
+      <li><strong>仰漂技巧（大字漂／水平漂／垂直漂）：</strong>深吸一口氣，頭往後仰，雙手向兩旁呈<strong>大字型，掌心向上</strong>，加重背部重力即可輕易浮起。</li>
+      <li><strong>抽筋自解（小腿）：</strong>先吸大口氣埋頭，<strong>一手握住腳趾、另一手頂住膝關節</strong>，用力拉腳趾，並輕輕按摩抽筋處。</li>
+      <li><strong>三類水域安全標示：</strong><strong>禁止標示（紅圈斜線）</strong>含禁止游泳、禁止跳水；<strong>允許標示（藍底方框）</strong>含游泳、潛水、衝浪；<strong>警告標示（黃色菱形）</strong>含小心暗流、小心水母、水深危險。</li>
+    </ul>
+
+    <h4>單元三、田徑（四）前言與分類 <span class="hl-star">【★ 螢光筆圈選標題】</span></h4>
+    <ul class="bullet-list">
+      <li><strong>起源：</strong>由遠古時期人類因應生活需要所具備的「<strong>跑、跳、擲</strong>」三項基本能力演變而成。</li>
+      <li><strong>田賽與徑賽區分：</strong><strong>田賽</strong>以「距離」為測量單位，包含投擲、跳高、跳遠等項目；<strong>徑賽</strong>以「時間」為測量單位，包含短距離跑、中距離跑、長距離跑、馬拉松、接力跑、跨欄跑、障礙跑、競走等。</li>
+      <li><strong>徑賽效益與路跑熱潮：</strong>裝備簡單、場地容易尋找，可提高速度與耐力、強化腿部肌群、增強呼吸循環系統。據「跑者廣場」資料，僅 <strong>2023 年全臺路跑賽事即有四百多場</strong>，平均每週約有 <strong>8 場</strong> 比賽。</li>
+      <li><strong>短距離跑：</strong>自西元前 <strong>776 年</strong> 第一屆古希臘奧林匹克運動會發展至今，是最古老的運動項目之一，也是訓練「速度」最有效的運動；正式比賽項目為 <strong>100 公尺、200 公尺、400 公尺</strong>。</li>
+      <li><strong>接力跑：</strong>有規定人數與距離，並以「接力棒」作為傳接工具的團體競賽項目。正式項目為 <strong>4×100 公尺接力</strong>及 <strong>4×400 公尺接力</strong>；學校運動會常見「大隊接力」，需良好短跑能力與合作默契。</li>
+    </ul>
+  </article>
+
+  <!-- ========== 新增重點第 3 頁（課本拍照內容重點整理 Page 3 of 4） ========== -->
+  <article class="card study-section" id="sec-p3" data-section="sec-p3">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">📸 課本拍照範圍專屬整理 ・ Page 3 of 4</span>
+        <h3>課本田徑紀錄表（p.51）、4×100m 接力 ＆ 單元四、籃球起源</h3>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c4_u3">📝 刷田徑接力</button>
+        <button type="button" class="btn btn-accent btn-sm jump-quiz-btn" data-scope="c4_u4">📝 刷籃排壘課本</button>
+      </div>
+    </div>
+
+    <h4>二、課本田徑國內與世界紀錄參考表（p.51 側欄）</h4>
+    <div class="table-wrap">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th style="min-width:130px;">項目</th>
+            <th>男子國內紀錄</th>
+            <th>女子國內紀錄</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>100 公尺</strong><br><span class="muted-sm">（世界男：博爾特 <strong>9 秒 58</strong>，2009 柏林）</span></td>
+            <td>楊俊瀚 <strong>10 秒 11</strong>（2018 日本大學田徑公開賽）</td>
+            <td>紀政 <strong>11 秒 22</strong>（1970 國際田徑邀請賽）</td>
+          </tr>
+          <tr>
+            <td><strong>200 公尺</strong></td>
+            <td>楊俊瀚 <strong>20 秒 33</strong>（2018 全國大專校院運動會）</td>
+            <td>王惠珍 <strong>22 秒 56</strong>（1992 臺灣區運動會）</td>
+          </tr>
+          <tr>
+            <td><strong>400 公尺</strong></td>
+            <td>陳傑 <strong>46 秒 35</strong>（2015 全國運動會）</td>
+            <td>紀政 <strong>52 秒 74</strong>（1970 國際田徑邀請賽）</td>
+          </tr>
+          <tr>
+            <td><strong>4×100 公尺接力</strong></td>
+            <td>魏泰陞、王偉旭、楊俊瀚、鄭博宇 <strong>38 秒 76</strong>（2019 臺灣國際田徑公開賽）</td>
+            <td>高玉娟、陳淑珍、徐佩菁、王惠珍 <strong>44 秒 58</strong>（1994 亞洲運動會）</td>
+          </tr>
+          <tr>
+            <td><strong>4×400 公尺接力</strong></td>
+            <td>王偉旭、楊隆翔、余晨逸、陳傑 <strong>3 分 06 秒 51</strong>（2017 亞洲田徑錦標賽）</td>
+            <td>沈淑鳳、徐愛齡、鄭妃汝、賴利嬌 <strong>3 分 39 秒 88</strong>（1985 亞洲田徑錦標賽）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>三、（一）4×100 公尺接力 <span class="hl-star">【★ 螢光筆畫線重點】</span></h4>
+    <ul class="bullet-list">
+      <li><strong>起跑方式：</strong>第一棒隊員須持棒採用「<strong>蹲踞式起跑</strong>」（動作要領與 200 公尺起跑相同）；後三棒（第二、三、四棒）採用「<strong>站立式起跑</strong>」。</li>
+      <li><strong>接力區與判定基準：</strong>傳接棒皆須於 <strong>30 公尺</strong> 之接力區內完成（圖 4-4），並以「<strong>接力棒的位置</strong>」判定是否成功。（另註：下方 4×400 公尺接力之接力區僅 20 公尺。）</li>
+      <li><strong>傳接棒技術（圖 4-5）：</strong>勝負往往在不到 1 秒之間，為節省距離上的損失，目前主要採「<strong>下壓式</strong>」傳接棒，且通常不換手。</li>
+    </ul>
+    <div class="table-wrap" style="margin-top:8px;">
+      <table class="mini-table">
+        <thead><tr><th>棒次</th><th>起跑方式</th><th>持棒手（不換手）</th><th>跑道行進位置</th></tr></thead>
+        <tbody>
+          <tr><td><strong>第一棒</strong></td><td>蹲踞式起跑（持棒）</td><td><strong>右手持棒</strong></td><td>沿跑道<strong>內側</strong>跑</td></tr>
+          <tr><td><strong>第二棒</strong></td><td>站立式起跑</td><td><strong>左手持棒</strong></td><td>沿跑道<strong>外側</strong>跑</td></tr>
+          <tr><td><strong>第三棒</strong></td><td>站立式起跑</td><td><strong>右手持棒</strong></td><td>沿跑道<strong>內側</strong>跑</td></tr>
+          <tr><td><strong>第四棒</strong></td><td>站立式起跑</td><td><strong>左手持棒</strong></td><td>沿跑道<strong>外側</strong>跑</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>單元四、籃球（五）：起源與活動型態 <span class="hl-star">【★ 螢光筆全段框選＋標註必考】</span></h4>
+    <ul class="bullet-list">
+      <li><strong>起源年份：</strong><strong>西元 1891 年</strong>（圖片特別以螢光筆畫線強調）。</li>
+      <li><strong>發源地點：</strong>美國麻薩諸塞州（Massachusetts）<strong>春田市基督教青年會</strong>。</li>
+      <li><strong>發明人與理念：</strong>由當時擔任體育指導老師的 <strong>奈・史密斯（Naismith）博士</strong>，運用巧思架構出一個「以球體投射為基礎」的遊戲規則。</li>
+      <li><strong>現階段與團隊精神：</strong>至今已有百餘年歷史，現階段籃球愛好者通常以「<strong>半場三對三</strong>」比賽作為主要活動。籃球屬於團體性運動，除個人攻守技術外，亦需透過不斷練習與隊友間的配合、幫助與溝通來增進球技。</li>
+    </ul>
+  </article>
+
+  <!-- ========== 新增重點第 4 頁（課本拍照內容重點整理 Page 4 of 4） ========== -->
+  <article class="card study-section" id="sec-p4" data-section="sec-p4">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">📸 課本拍照範圍專屬整理 ・ Page 4 of 4</span>
+        <h3>單元五、排球（p.90）修正高手傳球 ＆ 單元六、壘球（八）離壘規則與要領</h3>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c4_u4">📝 刷籃排壘課本 (12題) →</button>
+    </div>
+
+    <h4>單元五、排球（p.90）：修正高手傳球</h4>
+    <p class="callout"><strong>技術應用情境：</strong>不僅用於傳球給攻擊手進行扣球，面對高度、速度、角度變化大的「<strong>飄浮發球</strong>」時，運用高手傳球接發球亦是必備技術。不論低手或高手傳球，核心皆為「正確的傳球動作」及「快速移動至正確接球位置的能力」。</p>
+    <ol class="num-list" style="margin-top:10px;">
+      <li><strong>準備接球動作要領（圖 6-1）：</strong>雙腳左右開立、約略寬於肩寬，下肢力量集中在<strong>腳掌前段</strong>，屈膝呈前後站立，上身直挺重心前傾，雙手置於胸前曲肘放鬆，以利朝各方向快速移動。</li>
+      <li><strong>修正高手傳球姿勢（圖 6-2） <span class="hl-star">【★ 螢光筆圈選第 ② 點】</span>：</strong>支撐腳在<strong>左腳並屈膝</strong>；雙手拇指與食指擺出<strong>小三角形</strong>；雙肘屈肘微開呈<strong>大三角形且不得低於肩膀</strong>；手心呈現<strong>圓球狀置於額頭前上方</strong>；視線從手指間看著球準備迎球。</li>
+      <li><strong>傳球力量來源（圖 6-3）：</strong>由<strong>後腳推蹬伸膝傳遞給腰</strong>，使重心從後腳往前腳帶動，依序通過<strong>肩膀 → 直肘延伸 → 手腕加速</strong>，最後由<strong>手指（拇指、食指）控制球體</strong>。</li>
+    </ol>
+
+    <h4>單元六、壘球（八）：離壘規則與動作要領 <span class="hl-star">【★ 標題圈選重點】</span></h4>
+    <div class="table-wrap" style="margin-bottom:10px;">
+      <table class="mini-table">
+        <thead><tr><th>運動項目</th><th>投手牽制規定</th><th>跑壘員離壘時機</th></tr></thead>
+        <tbody>
+          <tr><td><strong>棒球</strong></td><td>投手<strong>可以</strong>牽制跑壘員</td><td>投手未投出球前，跑壘員<strong>可以提前離壘</strong></td></tr>
+          <tr><td><strong>壘球</strong></td><td>投手<strong>不能</strong>牽制跑壘員</td><td>跑者必須在「<strong>投手投出球瞬間</strong>」才能離壘</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="num-list">
+      <li><strong>步驟 1（踩壘預備）：</strong><strong>左腳腳跟踩壘、右腳在後</strong>，目視投手並屈膝。</li>
+      <li><strong>步驟 2（配合節奏移重心）：</strong>隨投手投球節奏，重心由<strong>前腳移至後腳</strong>；當投手手臂繞至<strong>臀部位置</strong>時，上身前傾準備起跑。</li>
+      <li><strong>步驟 3（小步快起跑）：</strong>藉由重心由後向前移的輔助，後腳推蹬抬起、前腳推蹬壘包，以<strong>步幅小而快速</strong>的方式起跑。</li>
+      <li><strong>步驟 4（降低重心判斷）：</strong>起跑約 <strong>2 至 3 步</strong>，身體朝向打者方向、重心降低，判斷打者擊出之球或捕手是否牽制，決定返壘或向下一壘前進。</li>
+    </ol>
+  </article>
+
+  <!-- ========== 體育時事 & 課後練習高頻考點補充 ========== -->
+  <article class="card study-section" id="sec-news-after" data-section="sec-news-after">
+    <div class="section-head">
+      <div>
+        <span class="unit-tag">📰 類別 1～3 考前補遺</span>
+        <h3>2026 體育時事重點速記 ＆ 課後習題高頻考點（含啦啦隊／拔河）</h3>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c1">📝 刷時事題 (9題)</button>
+        <button type="button" class="btn btn-accent btn-sm jump-quiz-btn" data-scope="c3">📝 刷課後選擇 (50題)</button>
+      </div>
+    </div>
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-card-head">
+          <h4>📰 2026 體育時事（共 9 題對應）</h4>
+          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-scope="c1_news">練時事 9 題</button>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>2026 冬奧：</strong><strong>義大利</strong>（米蘭 Milan 與科爾蒂納丹佩佐 Cortina d'Ampezzo 合辦）。</li>
+          <li><strong>2026 MLB 世界大賽冠軍：</strong><strong>密爾瓦基釀酒人隊</strong>（Milwaukee Brewers）。</li>
+          <li><strong>2026 第 20 屆亞運：</strong><strong>日本愛知縣・名古屋市</strong>（2026/9/19 – 10/4）；吉祥物 <strong>ホノホン（Honohon）</strong> 融合「金鯱」與「火焰」；「特別項目」為非傳統奧運核心之亞洲特色與新興競技。</li>
+          <li><strong>2026 亞運台灣首位游泳金牌：</strong>男子 200m 蝶式「台灣蝶王」<strong>王冠閎</strong>。</li>
+          <li><strong>2026 WBC 經典賽：</strong>台灣 C 組預賽於<strong>日本東京巨蛋</strong>、總冠軍<strong>委內瑞拉</strong>；四強賽與冠軍賽於美國佛州<strong>邁阿密</strong>。</li>
+          <li><strong>2026 中華職棒 CPBL 37 年冠軍：</strong><strong>味全龍隊</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-head">
+          <h4>📘 課後練習高頻考點（單元 1–10）</h4>
+          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-scope="c2">練課後是非 50 題</button>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>運動保健＆伸展：</strong><strong>SH150 方案</strong>運動強度 <strong>70%～85%</strong> 最大心跳率；飯後 1 小時內不宜運動；睡前 3–4 小時不宜激烈運動；16 歲高一柔軟度需再加強：<strong>女生 17 公分</strong>；坐姿轉體伸展腰部、背部；跨欄伸展易過度伸展膝部；低弓箭步延展大腿前側（非後側）。</li>
+          <li><strong>水上安全＆田徑／球類：</strong>基本自救姿勢＝<strong>水母漂</strong>；<strong>紅黃旗</strong>為救生員守望游泳範圍；救生竿伸向溺者不可正面傳送（應側向/避免撞擊）；100m 最長階段＝<strong>中間快跑階段</strong>；籃球<strong>強邊防守＝阻斷球線</strong>、<strong>弱邊防守＝協助補位</strong>；羽球額頭<strong>前上方</strong>擊高遠球、雙方各勝一局第三局由<strong>第二局勝者</strong>先發球；壘球手掌可用防滑粉、下肩投法。</li>
+          <li><strong>單元 9 競技啦啦隊：</strong>總時間 <strong>3 分鐘</strong>（口號 30 秒）；「2 段」由兩人直立姿勢構成；<strong>金字塔</strong>有「牌樓」之稱；口令 <code>Ready–One–Two–Down–Up</code>；跨坐姿屬 <strong>2 層 1.5 段</strong>；上層須膽大、心細與自信心。</li>
+          <li><strong>單元 10 拔河：</strong>高中組註冊 <strong>10 名</strong>（至少 7 人上場，體重限制以上場 8 人總重計）；室內拔河道總長 <strong>36 公尺</strong>、繩長不得短於 <strong>33.5 公尺</strong>；<strong>不可戴手套</strong>，雙手僅允許用<strong>樹酯黏膠</strong>止滑；膝蓋不可小於 90 度蹲姿；對方犯規滿 <strong>3 次</strong> 我方直接獲勝；後退步優點含空檔小、攻守兼顧、可掌握節奏（不含體力消耗較大）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ========== 原運動規則橫向對照總表 ========== -->
   <article class="card study-section" id="sec-overview" data-section="sec-overview">
     <div class="section-head">
       <div>
-        <span class="unit-tag">總覽對照</span>
+        <span class="unit-tag">運動規則總覽對照</span>
         <h3>📊 高中體育各項運動規則橫向對照總表</h3>
-        <p class="muted-sm">對應範圍：體育課本規則、課堂黑板筆記與錄音重點</p>
+        <p class="muted-sm">對應範圍：體育課本規則、課堂黑板筆記與錄音重點（第 51–150 題核心）</p>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="p2">📝 刷規則專章 (100題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5">📝 刷 Gemini 第二標題 (100題) →</button>
     </div>
     <div class="table-wrap">
       <table class="rules-table">
@@ -1199,90 +1482,14 @@
     </div>
   </article>
 
-  <!-- 2. 壹、課本畫線重點與圖片精華 -->
-  <article class="card study-section" id="sec-textbook" data-section="sec-textbook">
-    <div class="section-head">
-      <div>
-        <span class="unit-tag">壹、課本畫線重點（第 1–50 題）</span>
-        <h3>📖 身體組成、水域安全、田徑前言與球類動作要領</h3>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="p1">📝 刷課本重點 (50題) →</button>
-    </div>
-
-    <div class="notes-grid">
-      <div class="note-card">
-        <div class="note-card-head">
-          <h4>一、身體組成、伸展與柔軟度（1–12 題）</h4>
-          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u1">練習 1–12 題</button>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>身體組成定義：</strong>指<strong>脂肪</strong>在身體中所占比例；將人體分為「脂肪（如皮下油脂）」與「非脂肪（肌肉、骨骼、水分、內臟器官）」。</li>
-          <li><strong>脂肪功能與風險：</strong>保護內臟、保持體溫恆定；脂肪過高易罹患<strong>心血管疾病、高血壓、糖尿病與代謝失調</strong>。</li>
-          <li><strong>改善方式：</strong>從事<strong>有氧運動</strong>，若配合<strong>重量訓練</strong>效果更佳。</li>
-          <li><strong>熱量計算公式：</strong><code>消耗總熱量（卡路里）＝ 基礎代謝率 × 活動強度 ＋ 運動消耗熱量</code></li>
-          <li><strong>柔軟度與伸展原則：</strong>包含全身關節、盡量每天實施；影響因素為「關節、軟骨、肌肉、肌腱、韌帶與運動」。</li>
-          <li><strong>伸展分類：</strong><strong>靜態伸展</strong>（專家視為安全且較有效，每個動作維持 <strong>15～30 秒</strong>至肌群緊繃感）；<strong>動態伸展</strong>（每個動作 <strong>2×8 至 4×8 拍</strong>，如有氧舞蹈）。</li>
-          <li><strong>坐姿體前彎檢測：</strong>脫鞋後腳跟底部與布尺 <strong>25 公分</strong> 記號平齊，兩腳分開與肩同寬、膝蓋伸直、腳尖朝上。</li>
-        </ul>
-      </div>
-
-      <div class="note-card">
-        <div class="note-card-head">
-          <h4>二、水域安全與救溺五步（13–27 題）</h4>
-          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u2">練習 13–27 題</button>
-        </div>
-        <div class="five-steps">
-          <div class="step-pill"><b>1. 叫</b><span>大聲呼救</span></div>
-          <div class="step-pill"><b>2. 叫</b><span>呼叫 119、118、110、112</span></div>
-          <div class="step-pill"><b>3. 伸</b><span>延伸物（竹竿、樹枝）</span></div>
-          <div class="step-pill"><b>4. 拋</b><span>漂浮物（球、繩、瓶）</span></div>
-          <div class="step-pill"><b>5. 划</b><span>大型浮具（船、浮木、救生圈、救生浮標、保麗龍）</span></div>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>核心觀念：</strong>「叫叫伸拋划，<strong>救溺先自保</strong>」。</li>
-          <li><strong>救生 3 原則：</strong>岸上救生優於下水救生、器材救生優於徒手救生、<strong>團隊救生優於個人救生</strong>。</li>
-          <li><strong>仰漂要領：</strong>深吸一口氣、頭往後仰、雙手向兩旁呈大字型、掌心向上，加重背部重力。</li>
-          <li><strong>小腿抽筋自解：</strong>先吸大口氣埋頭，一手握住腳趾、另一手頂住膝關節，用力拉腳趾並輕輕按摩抽筋處。</li>
-          <li><strong>標示分類：</strong><strong>禁止標示（紅圈斜線）</strong>＝禁止游泳、禁止跳水；<strong>警告標示（黃色菱形）</strong>＝小心暗流、小心水母、水深危險。</li>
-        </ul>
-      </div>
-
-      <div class="note-card">
-        <div class="note-card-head">
-          <h4>三、田徑前言與 4×100 公尺接力（28–38 題）</h4>
-          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u3">練習 28–38 題</button>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>起源與分類：</strong>遠古人類「<strong>跑、跳、擲</strong>」能力演變；<strong>田賽</strong>以距離測量（跳高、投擲），<strong>徑賽</strong>以時間測量（跨欄跑、馬拉松、競走）。</li>
-          <li><strong>歷史與路跑：</strong>短距離跑自<strong>西元前 776 年</strong>第一屆古希臘奧運發展至今（訓練速度最有效）；2023 全臺路跑四百多場，平均每週約 <strong>8 場</strong>。</li>
-          <li><strong>重要紀錄：</strong>世界男子 100m 紀錄保持人 <strong>尤賽恩・博爾特（Usain Bolt）9 秒 58</strong>（2009 柏林）；我國全國紀錄保持人 <strong>楊俊瀚</strong>（100m <strong>10 秒 11</strong>、200m <strong>20 秒 33</strong>）。</li>
-          <li><strong>4×100m 課本要點：</strong>第一棒持棒蹲踞式起跑（要領同 200m），後三棒站立式；接力區 <strong>30 公尺</strong>（以接力棒位置判定）；主要採「<strong>下壓式</strong>」傳接且不換手（<strong>第 1、3 棒右手持棒沿內側跑；第 2、4 棒左手持棒沿外側跑</strong>）。</li>
-        </ul>
-      </div>
-
-      <div class="note-card">
-        <div class="note-card-head">
-          <h4>四、籃球起源、排球修正傳球與壘球離壘（39–50 題）</h4>
-          <button type="button" class="btn btn-ghost btn-xs jump-quiz-btn" data-unit="u4">練習 39–50 題</button>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>籃球起源：</strong>西元 <strong>1891 年</strong>由美國麻薩諸塞州春田市基督教青年會（YMCA）體育指導老師 <strong>奈・史密斯（Naismith）博士</strong>發明；現階段一般愛好者以<strong>半場三對三</strong>為主要活動。</li>
-          <li><strong>排球「修正高手傳球」：</strong>面對高度、速度、角度變化大的<strong>飄浮發球</strong>亦為必備技術。下肢力量集中於<strong>腳掌前段</strong>；支撐腳在<strong>左腳並屈膝</strong>，雙手拇指與食指呈<strong>小三角形</strong>；雙肘屈肘微開呈大三角形且<strong>不得低於肩膀</strong>，手心圓球狀置於額頭前上方、由指間看著球。</li>
-          <li><strong>力量傳遞順序：</strong>後腳推蹬伸膝 → 腰 → 重心由後腳往前腳帶動 → 肩膀 → 直肘延伸 → 手腕加速 → 拇指與食指控制球體。</li>
-          <li><strong>壘球離壘要領：</strong>棒球投手可牽制且跑者可提前離壘；<strong>壘球不能牽制，跑者須在投手投出球瞬間才能離壘</strong>。左腳腳跟踩壘、右腳在後，隨節奏重心前移後，當投手手臂繞至臀部時上身前傾準備；步幅小而快速起跑 <strong>2～3 步</strong>，身體朝向打者、重心降低判斷返壘或推進。</li>
-        </ul>
-      </div>
-    </div>
-  </article>
-
-  <!-- 3. 單元 01 籃球 -->
+  <!-- 單元 01 籃球 -->
   <article class="card study-section" id="sec-u1" data-section="sec-u1">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 01 ／ 課本 p.84–85、黑板筆記與錄音重點</span>
         <h3>🏀 籃球（FIBA 國際規則 5×5 ＆ 三對三半場規則）</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u5">📝 練習單元一 (18題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u1">📝 練習單元一 (18題) →</button>
     </div>
     <div class="two-col">
       <div>
@@ -1309,21 +1516,16 @@
         <svg id="svg-3x3" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FIBA 3x3 場地規格示意圖">
           <rect width="420" height="310" rx="12" fill="#fffaf3"/>
           <rect x="35" y="25" width="350" height="255" fill="#fde8c8" stroke="#b45309" stroke-width="2.5"/>
-          <!-- Backboard & Hoop -->
           <line x1="185" y1="38" x2="235" y2="38" stroke="#334155" stroke-width="4"/>
           <circle cx="210" cy="52" r="8" fill="none" stroke="#ea580c" stroke-width="3"/>
-          <!-- No-charge semi-circle -->
           <path d="M 185 52 A 25 25 0 0 0 235 52" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
           <text x="210" y="72" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="700">無撞人半圓</text>
-          <!-- Paint / Free throw -->
           <rect x="145" y="25" width="130" height="125" fill="rgba(245,158,11,0.18)" stroke="#92400e" stroke-width="2"/>
           <line x1="145" y1="150" x2="275" y2="150" stroke="#92400e" stroke-width="2.5"/>
           <text x="210" y="143" text-anchor="middle" font-size="11" fill="#78350f" font-weight="700">罰球線 5.8m</text>
-          <!-- 2-point arc -->
           <path d="M 68 25 L 68 95 A 145 145 0 0 0 352 95 L 352 25" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
           <text x="210" y="195" text-anchor="middle" font-size="12" fill="#1e40af" font-weight="700">弧內 1 分（2 分弧距籃架 6.75m）</text>
           <text x="210" y="256" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700">弧外 2 分（得分後需運/傳回弧外）</text>
-          <!-- Dimension labels -->
           <text x="210" y="298" text-anchor="middle" font-size="12" fill="#334155" font-weight="700">標準寬 15m × 長 11m ｜ 投籃時鐘 12 秒（裝於防撞墊內）</text>
           <text x="210" y="17" text-anchor="middle" font-size="11" fill="#475569">報名 4 人（場上 3 人、替補 1 人）</text>
         </svg>
@@ -1331,14 +1533,14 @@
     </div>
   </article>
 
-  <!-- 4. 單元 02 排球 -->
+  <!-- 單元 02 排球 -->
   <article class="card study-section" id="sec-u2" data-section="sec-u2">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 02 ／ 課本 p.102–103（圖 6-29）、黑板筆記與錄音重點</span>
         <h3>🏐 排球（六人制場地、發球、連擊與自由球員規則）</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u6">📝 練習單元二 (16題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u2">📝 練習單元二 (16題) →</button>
     </div>
     <div class="two-col">
       <div>
@@ -1369,27 +1571,21 @@
         <div class="diagram-title">排球場地與球網標誌竿尺寸示意圖（點擊放大）</div>
         <svg id="svg-volleyball" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="排球場地與標誌竿尺寸示意圖">
           <rect width="420" height="310" rx="12" fill="#f0f9ff"/>
-          <!-- Net elevation top half -->
           <text x="210" y="20" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="700">球網與標誌竿立面規格（中央網高：男 2.43m ／ 女 2.24m）</text>
-          <!-- Poles -->
           <line x1="48" y1="35" x2="48" y2="145" stroke="#334155" stroke-width="5"/>
           <line x1="372" y1="35" x2="372" y2="145" stroke="#334155" stroke-width="5"/>
           <text x="34" y="95" font-size="10" fill="#334155" transform="rotate(-90 34 95)" text-anchor="middle" font-weight="700">球柱 2.55m</text>
-          <!-- Net mesh -->
           <rect x="65" y="65" width="290" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
           <line x1="65" y1="65" x2="355" y2="65" stroke="#0f172a" stroke-width="4"/>
           <line x1="65" y1="111" x2="355" y2="111" stroke="#0f172a" stroke-width="2.5"/>
           <text x="210" y="83" text-anchor="middle" font-size="10" fill="#1e293b" font-weight="700">上水平帶 7cm ｜ 網寬 1m × 長 9.5–10m</text>
           <text x="210" y="102" text-anchor="middle" font-size="10" fill="#475569">下水平帶 5cm（標誌帶外各延伸 25–50cm）</text>
-          <!-- Side bands & Antennae -->
           <rect x="85" y="65" width="7" height="46" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
           <rect x="328" y="65" width="7" height="46" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-          <!-- Antennae protruding 80cm -->
           <line x1="85" y1="30" x2="85" y2="111" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 6"/>
           <line x1="335" y1="30" x2="335" y2="111" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 6"/>
           <text x="140" y="42" font-size="10" fill="#b91c1c" font-weight="700">標誌竿 1.8m（Ø10mm，凸出網頂 80cm）</text>
           <text x="140" y="55" font-size="10" fill="#0369a1">標誌帶 5cm×1m（紅白每 10cm 相間）</text>
-          <!-- Floor court bottom half -->
           <rect x="45" y="170" width="330" height="115" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
           <line x1="210" y1="170" x2="210" y2="285" stroke="#0f172a" stroke-width="2.5"/>
           <line x1="155" y1="170" x2="155" y2="285" stroke="#9a3412" stroke-width="2" stroke-dasharray="5 3"/>
@@ -1404,14 +1600,14 @@
     </div>
   </article>
 
-  <!-- 5. 單元 03 羽球 -->
+  <!-- 單元 03 羽球 -->
   <article class="card study-section" id="sec-u3" data-section="sec-u3">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 03 ／ 課本 p.120–121（圖 7-14、7-15）、黑板與錄音重點</span>
         <h3>🏸 羽球（計分新舊制、發球限制與過網擊球規則）</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u7">📝 練習單元三 (14題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u3">📝 練習單元三 (14題) →</button>
     </div>
     <div class="two-col">
       <div>
@@ -1435,31 +1631,25 @@
         <div class="diagram-title">羽球 115cm 發球高度與過網擊球判定示意圖（點擊放大）</div>
         <svg id="svg-badminton" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="羽球發球與過網擊球示意圖">
           <rect width="420" height="290" rx="12" fill="#ecfdf5"/>
-          <!-- Left: 115cm serve -->
           <text x="105" y="24" text-anchor="middle" font-size="12" fill="#065f46" font-weight="700">合法發球規範</text>
           <line x1="25" y1="225" x2="195" y2="225" stroke="#334155" stroke-width="2.5"/>
           <line x1="35" y1="125" x2="185" y2="125" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
           <text x="110" y="117" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">≤ 115 cm（1.15m）</text>
           <text x="110" y="142" text-anchor="middle" font-size="10" fill="#065f46">替代：最低肋骨下緣</text>
-          <!-- Racket angle -->
           <line x1="85" y1="145" x2="115" y2="185" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
           <ellipse cx="122" cy="195" rx="11" ry="15" transform="rotate(-35 122 195)" fill="none" stroke="#0284c7" stroke-width="2.5"/>
           <circle cx="136" cy="150" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
           <text x="110" y="245" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">拍柄朝下，整個拍頭低於拍柄</text>
           <text x="110" y="262" text-anchor="middle" font-size="10" fill="#334155">雙腳部分觸地不踩線｜0/偶右、奇左</text>
-          <!-- Divider -->
           <line x1="210" y1="15" x2="210" y2="275" stroke="#a7f3d0" stroke-width="2"/>
-          <!-- Right: Net fault vs follow-through -->
           <text x="315" y="24" text-anchor="middle" font-size="12" fill="#065f46" font-weight="700">過網擊球判定</text>
           <line x1="225" y1="225" x2="405" y2="225" stroke="#334155" stroke-width="2.5"/>
           <line x1="315" y1="90" x2="315" y2="225" stroke="#0f172a" stroke-width="3.5"/>
           <text x="268" y="65" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">己方空間</text>
           <text x="362" y="65" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="700">對方空間</text>
-          <!-- Illegal -->
           <circle cx="348" cy="105" r="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
           <path d="M 285 125 L 340 108" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3 2"/>
           <text x="355" y="130" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="700">✕ 伸過網擊球犯規</text>
-          <!-- Legal follow-through -->
           <circle cx="290" cy="155" r="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
           <path d="M 275 180 Q 305 155 335 168" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <text x="315" y="202" text-anchor="middle" font-size="10" fill="#15803d" font-weight="700">○ 己方/網頂擊球後隨勢過網合法</text>
@@ -1469,14 +1659,14 @@
     </div>
   </article>
 
-  <!-- 6. 單元 04 桌球 -->
+  <!-- 單元 04 桌球 -->
   <article class="card study-section" id="sec-u4" data-section="sec-u4">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 04 ／ 黑板筆記、錄音口述重點與官方規則補充</span>
         <h3>🏓 桌球（計分、Deuce、時間限制與發球規範）</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u8">📝 練習單元四 (12題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u4">📝 練習單元四 (12題) →</button>
     </div>
     <div class="two-col">
       <div>
@@ -1495,11 +1685,9 @@
         <div class="diagram-title">桌球發球垂直拋高 16cm 與輪換發球法示意圖（點擊放大）</div>
         <svg id="svg-tabletennis" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="桌球發球規範示意圖">
           <rect width="420" height="260" rx="12" fill="#eff6ff"/>
-          <!-- Table -->
           <line x1="150" y1="170" x2="395" y2="170" stroke="#1d4ed8" stroke-width="5"/>
           <line x1="272" y1="145" x2="272" y2="170" stroke="#0f172a" stroke-width="3"/>
           <text x="150" y="188" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="700">端線（球須在端線後＆高於檯面）</text>
-          <!-- Toss -->
           <circle cx="95" cy="145" r="9" fill="#ffffff" stroke="#ea580c" stroke-width="2.5"/>
           <line x1="95" y1="134" x2="95" y2="58" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
           <circle cx="95" cy="50" r="9" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
@@ -1514,14 +1702,14 @@
     </div>
   </article>
 
-  <!-- 7. 單元 05 壘球 -->
+  <!-- 單元 05 壘球 -->
   <article class="card study-section" id="sec-u5" data-section="sec-u5">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 05 ／ 課本 p.140–142（圖 8-31、8-32、8-33、表 8-1）</span>
         <h3>🥎 壘球（投捕手、離壘、不死三振、器材與服裝規定）</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u9">📝 練習單元五 (16題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u5">📝 練習單元五 (16題) →</button>
     </div>
     <div class="two-col">
       <div>
@@ -1547,11 +1735,9 @@
         <div class="diagram-title">壘球一壘雙色壘包（圖 8-31）與離壘規則示意圖（點擊放大）</div>
         <svg id="svg-softball" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="壘球一壘雙色壘包示意圖">
           <rect width="420" height="260" rx="12" fill="#fff7ed"/>
-          <!-- Foul line -->
           <line x1="210" y1="30" x2="210" y2="215" stroke="#475569" stroke-width="3" stroke-dasharray="6 4"/>
           <text x="115" y="45" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">界內區（守方踩白）</text>
           <text x="315" y="45" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">界外區（跑者踩橘）</text>
-          <!-- Double base -->
           <rect x="135" y="90" width="75" height="75" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
           <rect x="210" y="90" width="75" height="75" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
           <text x="172" y="132" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">白色壘包</text>
@@ -1565,14 +1751,14 @@
     </div>
   </article>
 
-  <!-- 8. 單元 06 田徑 -->
+  <!-- 單元 06 田徑 -->
   <article class="card study-section" id="sec-u6" data-section="sec-u6">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 06 ／ 高中體育課本「田徑 4」p.67</span>
         <h3>🏃 田徑（短距離跑 ＆ 接力跑規則與對照）</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u10">📝 練習單元六 (12題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u6">📝 練習單元六 (12題) →</button>
     </div>
     <div class="table-wrap">
       <table class="mini-table">
@@ -1594,14 +1780,14 @@
     </ul>
   </article>
 
-  <!-- 9. 單元 07 匹克球 -->
+  <!-- 單元 07 匹克球 -->
   <article class="card study-section" id="sec-u7" data-section="sec-u7">
     <div class="section-head">
       <div>
         <span class="unit-tag">單元 07 ／ 課堂專題錄音《匹克球結集.m4a》★ 必考專章</span>
         <h3>🥒 匹克球（Pickleball）非截擊區與雙彈跳規則結集</h3>
       </div>
-      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-unit="u11">📝 練習單元七 (12題) →</button>
+      <button type="button" class="btn btn-primary btn-sm jump-quiz-btn" data-scope="c5_u7">📝 練習單元七 (12題) →</button>
     </div>
     <div class="two-col">
       <div>
@@ -1624,19 +1810,15 @@
         <div class="diagram-title">匹克球廚房區與雙彈跳規則（1→2→3→4拍）圖解（點擊放大）</div>
         <svg id="svg-pickleball" viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="匹克球廚房區與雙彈跳規則示意圖">
           <rect width="420" height="280" rx="12" fill="#f0fdf4"/>
-          <!-- Court -->
           <rect x="30" y="35" width="360" height="165" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
-          <!-- Kitchen zones -->
           <rect x="155" y="35" width="55" height="165" fill="#86efac" stroke="#15803d" stroke-width="2"/>
           <rect x="210" y="35" width="55" height="165" fill="#86efac" stroke="#15803d" stroke-width="2"/>
-          <!-- Net -->
           <line x1="210" y1="25" x2="210" y2="210" stroke="#0f172a" stroke-width="4"/>
           <text x="210" y="18" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="700">球網</text>
           <text x="182" y="54" text-anchor="middle" font-size="10.5" fill="#14532d" font-weight="700">非截擊區<tspan x="182" dy="13">(廚房)</tspan></text>
           <text x="238" y="54" text-anchor="middle" font-size="10.5" fill="#14532d" font-weight="700">非截擊區<tspan x="238" dy="13">(廚房)</tspan></text>
           <text x="85" y="55" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">A 發球方</text>
           <text x="335" y="55" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">B 接發方</text>
-          <!-- Bounce arrows (kept in lower-mid lane below kitchen labels) -->
           <path d="M 65 140 Q 195 78 325 140" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
           <circle cx="325" cy="140" r="7" fill="#ea580c"/>
           <text x="325" y="166" text-anchor="middle" font-size="10" fill="#9a3412" font-weight="700">① 第1跳(發球必落)</text>
@@ -1665,7 +1847,7 @@
         <li><strong>✅ 答對自動跳下一題：</strong>作答正確立即顯示綠框回饋，自動推進至下一題。</li>
         <li><strong>⏱️ 答錯顯示正解並倒數 3 秒重作：</strong>答錯立即標記正解、同步加入錯題本，並鎖定選項倒數 <code>3 → 2 → 1</code> 秒後清空作答狀態，要求<strong>立即重新作答本題</strong>直到答對才能前進。</li>
         <li><strong>🔁 3 題後再出且累計 +3 次：</strong>每答錯一次即為該題累加 <code>+3</code> 次加強複習（無論首次、重作或加強複習中再錯皆累加）。過關後會排在 <strong>3 題之後</strong> 再次出題，每次加強答對扣 1 次，直到剩餘次數全數消完為止！</li>
-        <li><strong>🎯 相容所有設定：</strong>支援全部題庫、分單元、錯題本、打亂題目／答案順序及隨時重新開始。</li>
+        <li><strong>🎯 相容所有設定：</strong>支援全部題庫、五大類別、各細分單元、錯題本、打亂題目／答案順序及隨時重新開始。</li>
       </ul>
       <div class="modal-actions">
         <button type="button" class="btn" id="cancelCrazyModalBtn">取消返回</button>
@@ -1686,17 +1868,19 @@
   </div>
 
   <script>
-    const UNITS = [{"id": "u1", "part": "p1", "partLabel": "壹、課本重點", "name": "身體組成、伸展方式與柔軟度", "short": "身體與伸展", "range": "1–12", "expected": 12}, {"id": "u2", "part": "p1", "partLabel": "壹、課本重點", "name": "水域安全與救溺五步「叫、叫、伸、拋、划」", "short": "水域安全", "range": "13–27", "expected": 15}, {"id": "u3", "part": "p1", "partLabel": "壹、課本重點", "name": "田徑前言與 4×100 公尺接力", "short": "田徑前言", "range": "28–38", "expected": 11}, {"id": "u4", "part": "p1", "partLabel": "壹、課本重點", "name": "籃球起源、排球修正高手傳球與壘球離壘", "short": "籃排壘課本", "range": "39–50", "expected": 12}, {"id": "u5", "part": "p2", "partLabel": "貳、規則專章", "name": "單元一：籃球規則（FIBA 5×5 與 3×3）", "short": "單元一 籃球", "range": "51–68", "expected": 18}, {"id": "u6", "part": "p2", "partLabel": "貳、規則專章", "name": "單元二：排球六人制規則", "short": "單元二 排球", "range": "69–84", "expected": 16}, {"id": "u7", "part": "p2", "partLabel": "貳、規則專章", "name": "單元三：羽球規則（新舊制、發球與過網擊球）", "short": "單元三 羽球", "range": "85–98", "expected": 14}, {"id": "u8", "part": "p2", "partLabel": "貳、規則專章", "name": "單元四：桌球規則", "short": "單元四 桌球", "range": "99–110", "expected": 12}, {"id": "u9", "part": "p2", "partLabel": "貳、規則專章", "name": "單元五：壘球規則（投捕、不死三振、器材與服裝）", "short": "單元五 壘球", "range": "111–126", "expected": 16}, {"id": "u10", "part": "p2", "partLabel": "貳、規則專章", "name": "單元六：田徑規則（短距離跑與接力跑）", "short": "單元六 田徑", "range": "127–138", "expected": 12}, {"id": "u11", "part": "p2", "partLabel": "貳、規則專章", "name": "單元七：匹克球（Pickleball）必考專章", "short": "單元七 匹克球", "range": "139–150", "expected": 12}];
-    const QUESTIONS = [{"id": 1, "unit": "u1", "answer": "B", "q": "體適能要素中的「身體組成」，主要是指下列何者在身體中所占的比例？", "opts": ["水分", "脂肪", "骨骼", "內臟器官"]}, {"id": 2, "unit": "u1", "answer": "C", "q": "身體組成將人體分為「脂肪」與「非脂肪」兩大部分，下列何者不屬於「非脂肪」的範疇？", "opts": ["肌肉與骨骼", "水分", "皮下油脂", "內臟器官"]}, {"id": 3, "unit": "u1", "answer": "A", "q": "脂肪在人體中具有哪些重要生理功能？", "opts": ["保護內臟、保持體溫恆定", "製造紅血球、強化關節軟骨", "加速神經傳導、擴大關節活動度", "增加肺活量、提升瞬間爆發力"]}, {"id": 4, "unit": "u1", "answer": "D", "q": "關於身體組成與健康的敘述，下列何者正確？", "opts": ["脂肪比例愈高代表身體組成愈佳", "脂肪含量高者較不易罹患高血壓", "只要節食不運動即可最健康地改善身體組成", "脂肪含量高者較容易罹患心血管疾病、高血壓、糖尿病與代謝失調等問題"]}, {"id": 5, "unit": "u1", "answer": "B", "q": "要有效且健康地改善身體組成，課本指出必須從事何種運動，若能配合「重量訓練」將更具效果？", "opts": ["高強度無氧短跑", "有氧運動", "單純靜態冥想", "爆發力投擲訓練"]}, {"id": 6, "unit": "u1", "answer": "C", "q": "依據課本公式，「消耗的總熱量（卡路里）」應如何計算？", "opts": ["基礎代謝率＋活動強度×運動消耗熱量", "基礎代謝率×運動消耗熱量＋活動強度", "基礎代謝率×活動強度＋運動消耗熱量", "（基礎代謝率＋運動消耗熱量）×活動強度"]}, {"id": 7, "unit": "u1", "answer": "A", "q": "柔軟度的訓練多是以伸展方式來進行，其訓練範圍與實施頻率原則為何？", "opts": ["範圍應包含全身關節，盡量每天實施", "僅針對下肢關節，每週實施一次", "僅針對核心肌群，每月實施一次", "僅於激烈比賽後實施即可"]}, {"id": 8, "unit": "u1", "answer": "D", "q": "關於「動態伸展」的操作方式與實例，下列敘述何者正確？", "opts": ["每個動作維持靜止 15～30 秒", "不可重複進行同一動作", "只適用於運動結束後的緩和階段", "每個動作操作 2×8 拍至 4×8 拍，如流行之有氧舞蹈涵蓋許多動態伸展元素"]}, {"id": 9, "unit": "u1", "answer": "B", "q": "下列哪一種伸展方式，是目前體適能專家視為「安全與較有效」的方式？", "opts": ["彈震式伸展", "靜態伸展", "負重衝擊伸展", "快速甩動伸展"]}, {"id": 10, "unit": "u1", "answer": "C", "q": "進行「靜態伸展」時，透過靜止姿勢或固定施壓的方式，每個動作應維持多久時間，使伸展部位肌群有緊繃感？", "opts": ["3～5 秒", "5～10 秒", "15～30 秒", "60～90 秒"]}, {"id": 11, "unit": "u1", "answer": "A", "q": "「柔軟度」是指身體關節與肌肉伸展可活動的最大範圍，課本指出影響柔軟度的因素包含下列哪一組？", "opts": ["關節、軟骨、肌肉、肌腱、韌帶與運動", "身高、體重、血型與視力", "肺活量、血紅素與心跳率", "飲食習慣、睡眠時數與氣溫"]}, {"id": 12, "unit": "u1", "answer": "D", "q": "關於柔軟度檢測方式「坐姿體前彎」的操作規定，下列敘述何者正確？", "opts": ["主要測量上肢爆發力與平衡感", "檢測時必須穿著運動鞋進行", "雙腿膝蓋須保持微彎不可伸直", "脫鞋後雙腿腳跟底部與布尺 25 公分記號平齊，兩腳分開與肩同寬、膝蓋伸直、腳尖朝上"]}, {"id": 13, "unit": "u2", "answer": "A", "q": "救溺五步「叫、叫、伸、拋、划」中，第一個「叫」代表什麼？", "opts": ["大聲呼救", "呼叫 119、118、110、112", "利用延伸物救援", "拋送漂浮物救援"]}, {"id": 14, "unit": "u2", "answer": "B", "q": "救溺五步「叫、叫、伸、拋、划」中，第二個「叫」代表什麼？", "opts": ["大聲呼救引起路人注意", "呼叫 119、118、110、112 等單位求援", "叫喚溺者自己仰漂", "利用延伸物伸給溺者"]}, {"id": 15, "unit": "u2", "answer": "C", "q": "救溺五步「叫、叫、伸、拋、划」中，「伸」代表什麼？", "opts": ["伸手直接跳水拉人", "伸展四肢準備下水", "利用延伸物協助溺者", "將漂浮物遠遠拋出"]}, {"id": 16, "unit": "u2", "answer": "D", "q": "救溺五步「叫、叫、伸、拋、划」中，「拋」代表什麼？", "opts": ["拋開雜物立刻下水徒手救援", "利用竹竿樹枝伸向溺者", "乘坐大型浮具划過去", "拋送漂浮物給溺者"]}, {"id": 17, "unit": "u2", "answer": "B", "q": "救溺五步「叫、叫、伸、拋、划」中，「划」代表什麼？", "opts": ["直接徒手划水游向溺者", "利用大型浮具划過去救援", "在岸上劃定警戒範圍", "拋出繩索拉回溺者"]}, {"id": 18, "unit": "u2", "answer": "C", "q": "依教育部水域安全宣導圖示，救溺五步中第二個「叫（呼叫）」所對應可撥打的求援電話號碼包含下列哪一組？", "opts": ["104、105、117、165", "113、1922、1955、1999", "119、118、110、112", "119、110、165、1995"]}, {"id": 19, "unit": "u2", "answer": "A", "q": "依教育部水域安全宣導圖示，救溺五步中「伸（利用延伸物）」對應舉例的器材有哪些？", "opts": ["竹竿、樹枝", "球、繩、瓶", "船、浮木、保麗龍", "救生圈、救生浮標"]}, {"id": 20, "unit": "u2", "answer": "B", "q": "依教育部水域安全宣導圖示，救溺五步中「拋（拋送漂浮物）」對應舉例的物品有哪些？", "opts": ["竹竿、樹枝", "球、繩、瓶", "船、浮木", "救生浮標、保麗龍"]}, {"id": 21, "unit": "u2", "answer": "D", "q": "依教育部水域安全宣導圖示，救溺五步中「划（利用大型浮具划過去）」對應舉例的浮具包含下列何者？", "opts": ["竹竿、樹枝、繩索", "寶特瓶、排球、衣褲", "毛巾、雨傘、書包", "船、浮木、救生圈、救生浮標、保麗龍"]}, {"id": 22, "unit": "u2", "answer": "A", "q": "教育部水域安全宣導口訣「叫叫伸拋划」，緊接在後強調的核心安全觀念為何？", "opts": ["救溺先自保", "見義必勇為", "下水搶先機", "徒手最迅速"]}, {"id": 23, "unit": "u2", "answer": "C", "q": "關於水域安全宣導中的「救生 3 原則」，下列哪一項敘述錯誤？", "opts": ["岸上救生優於下水救生", "器材救生優於徒手救生", "個人救生優於團隊救生", "團隊救生優於個人救生"]}, {"id": 24, "unit": "u2", "answer": "B", "q": "水上安全小知識介紹的「仰漂」技巧，下列動作要領何者正確？", "opts": ["將氣吐盡、頭往前低、雙手抱胸", "深吸一口氣，頭往後仰，雙手向兩旁呈大字型，掌心向上，加重背部重力", "雙手高舉伸直併攏、掌心向下用力拍水", "雙腿劇烈踢水以維持頭部浮出水面"]}, {"id": 25, "unit": "u2", "answer": "D", "q": "水中發生「小腿抽筋自解」時，依據宣導圖示的正確處理步驟為何？", "opts": ["立即奮力踢水加速游回岸邊", "將頭仰高不動等待自然恢復", "雙手同時用力拍打大腿肌肉", "先吸大口氣埋頭，一手握住腳趾、另一手頂住膝關節，用力拉腳趾並輕輕按摩抽筋處"]}, {"id": 26, "unit": "u2", "answer": "A", "q": "在水域安全宣導的圖示分類中，「禁止游泳」與「禁止跳水」屬於哪一類標示？", "opts": ["禁止標示（紅圈斜線）", "允許標示（藍色方形）", "警告標示（黃色菱形）", "指示標示（綠色圓形）"]}, {"id": 27, "unit": "u2", "answer": "C", "q": "在水域安全宣導的黃色菱形警告標示中，包含下列哪三個警示項目？", "opts": ["游泳、潛水、衝浪", "禁止游泳、禁止跳水、禁止垂釣", "小心暗流、小心水母、水深危險", "注意防曬、注意雷擊、注意抽筋"]}, {"id": 28, "unit": "u3", "answer": "B", "q": "田徑運動是由遠古時期人類哪三項基本生活能力演變而成，並分為田賽與徑賽兩大類？", "opts": ["游、爬、舉", "跑、跳、擲", "推、拉、踢", "走、蹲、攀"]}, {"id": 29, "unit": "u3", "answer": "A", "q": "關於田徑運動「田賽」與「徑賽」的測量單位區分，下列何者正確？", "opts": ["田賽以距離為測量單位，徑賽以時間為測量單位", "田賽以時間為測量單位，徑賽以距離為測量單位", "田賽與徑賽皆以時間為測量單位", "田賽以分數為測量單位，徑賽以重量為測量單位"]}, {"id": 30, "unit": "u3", "answer": "D", "q": "下列哪一項運動項目屬於「田賽」，而非「徑賽」？", "opts": ["跨欄跑", "馬拉松", "競走", "跳高與投擲"]}, {"id": 31, "unit": "u3", "answer": "C", "q": "短距離跑自西元前哪一年第一屆古希臘奧林匹克運動會發展至今，是最古老的運動項目之一，也是訓練「速度」最有效的運動？", "opts": ["西元前 1896 年", "西元前 500 年", "西元前 776 年", "西元前 336 年"]}, {"id": 32, "unit": "u3", "answer": "B", "q": "根據課本引用「跑者廣場」之資料，僅 2023 年全臺的路跑賽事就有四百多場，平均每週約有多少場比賽？", "opts": ["約 2 場", "約 8 場", "約 20 場", "約 40 場"]}, {"id": 33, "unit": "u3", "answer": "A", "q": "依據課本國內與世界田徑紀錄表，男子 100 公尺世界紀錄保持人尤賽恩・博爾特（Usain Bolt）於 2009 年德國柏林創下的成績為何？", "opts": ["9 秒 58", "10 秒 11", "11 秒 22", "20 秒 33"]}, {"id": 34, "unit": "u3", "answer": "D", "q": "依據課本國內紀錄表，下列哪一位選手保持我國男子 100 公尺（10 秒 11）與 200 公尺（20 秒 33）全國紀錄？", "opts": ["陳傑", "魏泰陞", "王偉旭", "楊俊瀚"]}, {"id": 35, "unit": "u3", "answer": "C", "q": "關於 4×100 公尺接力的起跑方式，下列敘述何者正確？", "opts": ["四棒皆採用站立式起跑", "四棒皆採用蹲踞式起跑", "第一棒須持棒採用蹲踞式起跑（要領同 200 公尺起跑），後三棒採用站立式起跑", "第一、三棒採蹲踞式起跑，第二、四棒採站立式起跑"]}, {"id": 36, "unit": "u3", "answer": "B", "q": "4×100 公尺接力之傳接棒必須在多長的接力區內完成，並以何者判定成功與否？", "opts": ["20 公尺；以傳棒者雙腳位置判定", "30 公尺；以接力棒位置判定", "30 公尺；以接棒者軀幹位置判定", "40 公尺；以接棒者雙腳位置判定"]}, {"id": 37, "unit": "u3", "answer": "A", "q": "4×100 公尺接力比賽勝負往往在不到 1 秒之間，目前主要採用何種傳接棒方式以節省距離上的損失，且通常不換手？", "opts": ["下壓式", "上挑式", "背後繞傳式", "雙手拋接式"]}, {"id": 38, "unit": "u3", "answer": "D", "q": "在 4×100 公尺接力採不換手傳接棒時，各棒次的持棒手與跑道位置配置為何？", "opts": ["第一、二棒右手持棒沿內側跑；第三、四棒左手持棒沿外側跑", "第一、三棒左手持棒沿外側跑；第二、四棒右手持棒沿內側跑", "四棒皆以右手持棒沿跑道正中央跑", "第一、三棒以右手持棒沿跑道內側跑；第二、四棒以左手持棒沿跑道外側跑"]}, {"id": 39, "unit": "u4", "answer": "B", "q": "籃球運動起源於西元哪一年？", "opts": ["西元 1881 年", "西元 1891 年", "西元 1901 年", "西元 1911 年"]}, {"id": 40, "unit": "u4", "answer": "C", "q": "籃球運動的發源地點位於下列何處？", "opts": ["英國倫敦大學體育館", "美國紐約市中央公園", "美國麻薩諸塞州（Massachusetts）春田市基督教青年會", "加拿大溫哥華社區體育中心"]}, {"id": 41, "unit": "u4", "answer": "A", "q": "籃球運動是由當時擔任體育指導老師的哪一位博士運用巧思所發明？", "opts": ["奈・史密斯（Naismith）博士", "摩根（Morgan）博士", "古柏坦（Coubertin）男爵", "布朗（Brown）博士"]}, {"id": 42, "unit": "u4", "answer": "D", "q": "課本指出，現階段一般籃球運動愛好者通常以何種形式作為主要活動？", "opts": ["全場五對五正式聯賽", "全場一對一折返賽", "罰球線定點投籃賽", "半場三對三比賽"]}, {"id": 43, "unit": "u4", "answer": "B", "q": "在排球實際比賽中，「修正高手傳球」除了傳球給攻擊手扣球外，面對哪一種發球時亦是必備的接發球技術？", "opts": ["低弧度滾地球", "高度、速度、角度變化大的飄浮發球", "界外失誤發球", "觸地反彈發球"]}, {"id": 44, "unit": "u4", "answer": "A", "q": "排球「修正高手傳球」準備接球動作要領中，下肢力量應集中在何處？", "opts": ["腳掌前段", "腳跟後緣", "膝關節外側", "腳踝內側"]}, {"id": 45, "unit": "u4", "answer": "C", "q": "依據課本畫線重點，進行排球「修正高手傳球」動作時，支撐腳位置與手指形狀應如何擺放？", "opts": ["支撐腳在右腳伸直，雙手握拳相靠", "雙腳併攏站直，十指完全併攏朝前", "支撐腳在左腳並屈膝，雙手拇指與食指擺出小三角形", "支撐腳在左腳墊腳尖，雙手掌心緊貼胸口"]}, {"id": 46, "unit": "u4", "answer": "D", "q": "進行排球「修正高手傳球」時，關於雙肘高度、手心位置與視線要領，下列敘述何者正確？", "opts": ["雙肘須緊貼肋骨低於肩膀，手心平放於下巴下方", "雙肘完全打直高舉，視線直視地面", "雙肘置於胸前交叉，視線盯住對手球衣", "雙肘屈肘微開呈大三角形且不得低於肩膀，手心呈現圓球狀置於額頭前上方，視線從手指間看著球準備迎球"]}, {"id": 47, "unit": "u4", "answer": "B", "q": "排球修正高手傳球的「力量來源」傳遞順序為何？", "opts": ["僅靠手腕與指尖瞬間彈力發力", "由後腳推蹬伸膝傳遞給腰，重心由後腳往前腳帶動，通過肩膀、直肘延伸至手腕加速，由拇指與食指控制球體", "由前腳向後蹬地，再以雙肘向外張開推球", "原地跳起滯空後，純粹以腰部旋轉甩出"]}, {"id": 48, "unit": "u4", "answer": "C", "q": "關於「棒球」與「壘球」離壘規則的根本差異，下列敘述何者正確？", "opts": ["兩者投手皆可牽制，跑者皆可提前離壘", "兩者投手皆不可牽制，跑者皆須等球落地才能離壘", "棒球投手可以牽制且跑者可提前離壘；壘球投手不能牽制，跑者必須在投手投出球瞬間才能離壘", "壘球投手可以牽制且跑者可提前離壘；棒球投手不能牽制"]}, {"id": 49, "unit": "u4", "answer": "A", "q": "壘球離壘動作要領中，預備姿勢與重心轉移應如何配合投手節奏？", "opts": ["左腳腳跟踩壘、右腳在後，隨投球節奏重心由前腳移至後腳，當投手手臂繞至臀部位置時上身前傾準備起跑", "右腳腳尖踩壘、左腳在前，重心全程固定於前腳不動", "雙腳同時踩在壘包正上方，待球進入捕手手套再起跑", "背對投手站立，重心由後腳移至前腳"]}, {"id": 50, "unit": "u4", "answer": "D", "q": "壘球離壘起跑時，步幅特色及起跑後的判斷動作應為下列何者？", "opts": ["跨出 1 大步後立即全力滑壘", "大步幅慢速起跑約 5 至 6 步，背對打者觀察外野", "原地碎步踏步不前進，直到球擊出界外", "步幅小而快速起跑約 2 至 3 步，身體朝向打者方向、重心降低，判斷擊出之球或捕手是否牽制以決定返壘或推進"]}, {"id": 51, "unit": "u5", "answer": "B", "q": "依 FIBA 國際籃球 5×5 規則，正規比賽時間與勝負判定方式為何？", "opts": ["每節 12 分鐘共 4 節，先得 100 分者勝", "每節 10 分鐘共 4 節，四節合計總分高者勝（非搶分制）", "分上下半場各 20 分鐘，先達 21 分者勝", "每節 10 分鐘共 4 節，平手時採 Deuce 連得 2 分勝"]}, {"id": 52, "unit": "u5", "answer": "A", "q": "FIBA 5×5 籃球賽中，關於跳球與球權輪替規定，下列何者正確？", "opts": ["僅第一節開賽跳球，其餘跳球改採輪替發界外球（以首節未得球權方優先）", "每一節開賽都必須於中圈重新跳球", "比賽中任何爭球皆由裁判於跳球圈跳球決定", "以擲硬幣取代第一節開賽跳球"]}, {"id": 53, "unit": "u5", "answer": "C", "q": "FIBA 5×5 籃球比賽的暫停次數規定為何？", "opts": ["上半場 3 次、下半場 2 次，未使用可累積至下半場", "上下半場各 3 次，延長賽無暫停", "上半場 2 次、下半場 3 次（第 4 節最後 2 分鐘最多 2 次），未使用不得挪用，每次延長賽 1 次", "全場共 7 次可自由於四節與延長賽任意分配"]}, {"id": 54, "unit": "u5", "answer": "D", "q": "關於 FIBA 5×5「24 秒進攻時鐘」規則，下列敘述何者正確？", "opts": ["只要球碰觸籃板即算合法重置 24 秒", "進攻隊投籃碰籃圈未進且自行搶回球權，時鐘歸零重計 24 秒", "未在 24 秒內進球即判技術犯規", "投籃須碰籃圈才無違例，僅碰籃板或未碰籃圈違例；未中籃但原進攻隊重獲球權時，時間回歸 14 秒"]}, {"id": 55, "unit": "u5", "answer": "B", "q": "FIBA 5×5 籃球規則中，有關「3 秒、5 秒、8 秒」違例的對應敘述，下列何者錯誤？", "opts": ["3 秒指進攻球員不得於對方禁區停留超過 3 秒", "5 秒僅指發界外球時限，持球時不受時間限制", "受近身一臂距離壓迫時，持球 5 秒內須運球、傳球或投籃", "8 秒指球隊在後場控制球後須於 8 秒內推進過半場"]}, {"id": 56, "unit": "u5", "answer": "A", "q": "在籃球規則中，裁判比出「T」字手勢代表下列哪一種特殊犯規？", "opts": ["技術犯規", "走步違例", "二次運球違例", "進攻三秒違例"]}, {"id": 57, "unit": "u5", "answer": "C", "q": "下列何者屬於籃球「違例」而非「特殊犯規」？", "opts": ["技術犯規", "違反運動道德犯規", "走步與二次運球", "奪權犯規"]}, {"id": 58, "unit": "u5", "answer": "D", "q": "NBA 與 FIBA 5×5 國際規則在單節比賽時間上的差異為何？", "opts": ["NBA 每節 8 分鐘，FIBA 每節 10 分鐘", "NBA 每節 10 分鐘，FIBA 每節 12 分鐘", "兩者皆為每節 10 分鐘", "NBA 每節 12 分鐘，FIBA 每節 10 分鐘"]}, {"id": 59, "unit": "u5", "answer": "B", "q": "FIBA 三對三（3×3）籃球比賽的勝負條件與單場時間為何？", "opts": ["單場 15 分鐘，先得 15 分者勝", "單場 10 分鐘，先得 21 分或時間終了分數高者勝", "分兩節各 10 分鐘，總分高者勝", "無時間限制，先得 11 分者勝"]}, {"id": 60, "unit": "u5", "answer": "A", "q": "FIBA 3×3 籃球賽設有投籃時鐘時，每次進攻的投籃時限為幾秒？", "opts": ["12 秒", "14 秒", "20 秒", "24 秒"]}, {"id": 61, "unit": "u5", "answer": "C", "q": "FIBA 3×3 籃球賽於正規時間結束雙方平手時，加時賽應如何進行並決定勝負？", "opts": ["立即續打 5 分鐘延長賽", "雙方派代表輪流罰球決勝", "休息 1 分鐘後進入加時賽，先得 2 分者獲勝", "休息 2 分鐘後進入加時賽，先得 5 分者獲勝"]}, {"id": 62, "unit": "u5", "answer": "D", "q": "FIBA 3×3 籃球賽如何決定開賽球權？", "opts": ["中圈跳球", "罰球線投籃比準", "猜拳決定", "擲硬幣決定"]}, {"id": 63, "unit": "u5", "answer": "B", "q": "FIBA 3×3 標準比賽場地尺寸及報名人數規定為何？", "opts": ["寬 18m×長 9m；報名 5 人（場上 3 人、替補 2 人）", "寬 15m×長 11m（或傳統球場半場）；報名 4 人（場上 3 人、替補 1 人）", "寬 28m×長 15m；報名 6 人（場上 3 人、替補 3 人）", "寬 12m×長 10m；僅限報名 3 人不得替補"]}, {"id": 64, "unit": "u5", "answer": "A", "q": "關於 FIBA 3×3 場地標線規格，下列何者正確？", "opts": ["罰球線 5.8m、2 分弧距籃架 6.75m，籃下設無撞人半圓", "罰球線 4.5m、2 分弧距籃架 7.24m，籃下無半圓", "罰球線 6.75m、2 分弧距籃架 5.8m", "投籃時鐘須懸掛於觀眾席上方不得裝於防撞墊內"]}, {"id": 65, "unit": "u5", "answer": "C", "q": "FIBA 3×3 籃球比賽的計分方式為何？", "opts": ["弧內 2 分、弧外 3 分、罰球 1 分", "弧內 1 分、弧外 3 分、罰球 1 分", "弧內 1 分、弧外 2 分、罰球 1 分", "所有進球皆計 1 分"]}, {"id": 66, "unit": "u5", "answer": "B", "q": "FIBA 3×3 每次得分後，攻守轉換應如何繼續比賽？", "opts": ["得分隊繼續發底線球進攻", "對方球隊須將球運球或傳球至圓弧外始可繼續進攻", "由裁判將球交給對隊於罰球線開球", "直接於籃下原地起跳補籃即可得分"]}, {"id": 67, "unit": "u5", "answer": "D", "q": "FIBA 3×3 中，若球隊發生「進攻犯規」，裁判應如何判罰？", "opts": ["直接判給對手 2 次罰球", "判給對手 1 次罰球並保留球權", "不計入團隊犯規次數僅口頭警告", "不罰球，僅累計犯規並轉換球權"]}, {"id": 68, "unit": "u5", "answer": "A", "q": "FIBA 3×3 團隊犯規進入加罰門檻後，第 7–9 次與第 10 次以上團犯的罰則分別為何？", "opts": ["第 7、8、9 次判 2 罰；達 10 次以上判 2 罰＋球權", "第 7、8、9 次判 1 罰；達 10 次以上判 2 罰", "第 5 次起即判 2 罰＋球權", "全場無論團犯次數，防守犯規一律僅判 1 罰"]}, {"id": 69, "unit": "u6", "answer": "C", "q": "六人制排球採每球得分制，前四局與第五局（決勝局）各先達幾分者獲勝？", "opts": ["前四局 21 分、第五局 11 分", "前四局 25 分、第五局 25 分", "前四局 25 分、第五局 15 分", "前四局 15 分、第五局 10 分"]}, {"id": 70, "unit": "u6", "answer": "B", "q": "排球比賽進入 Deuce（前四局 24 平、第五局 14 平）時，獲勝條件為何？", "opts": ["先得下一分者即獲勝", "須連續領先對手 2 分者獲勝", "上限 30 分先達者勝", "改採發球比準決定勝負"]}, {"id": 71, "unit": "u6", "answer": "A", "q": "六人制排球標準比賽場地長寬，以及前場（攻擊區）與後場的縱深分別為何？", "opts": ["全長 18m×寬 9m；前場攻擊線距中線 3m、後場 6m", "全長 16m×寬 8m；前場 2m、後場 6m", "全長 20m×寬 10m；前場 4m、後場 6m", "全長 18m×寬 9m；前場 4.5m、後場 4.5m"]}, {"id": 72, "unit": "u6", "answer": "D", "q": "排球網高以球網中央高度為準，男子組、女子組網高與兩側球柱高度分別為何？", "opts": ["男 2.24m、女 2.43m、柱 2.55m", "男 2.55m、女 2.43m、柱 2.60m", "男 2.40m、女 2.20m、柱 2.50m", "男 2.43m、女 2.24m、柱 2.55m"]}, {"id": 73, "unit": "u6", "answer": "B", "q": "排球球網的標準寬度與長度（含標誌帶外延伸）分別為何？", "opts": ["寬 1.5m、長 9m", "寬 1m、長 9.5–10m（標誌帶外各 25–50cm）", "寬 0.8m、長 11m", "寬 1.2m、長 8.5–9m"]}, {"id": 74, "unit": "u6", "answer": "C", "q": "排球球網上下緣之雙面白色帆布「水平帶」，其寬度規格為何？", "opts": ["上寬 5cm、下寬 7cm", "上下皆寬 5cm", "上寬 7cm、下寬 5cm", "上寬 10cm、下寬 10cm"]}, {"id": 75, "unit": "u6", "answer": "A", "q": "垂直懸掛於排球網兩側邊線正上方的白色「標誌帶」，其尺寸規格為何？", "opts": ["寬 5cm、長 1m（100cm），視為球網一部分", "寬 10cm、長 1.8m", "寬 7cm、長 80cm", "寬 3cm、長 1.2m"]}, {"id": 76, "unit": "u6", "answer": "D", "q": "關於排球「標誌竿」的材質、尺寸與功能，下列敘述何者正確？", "opts": ["木質材質、長 1.5m、凸出網頂 50cm", "鐵製材質、長 2.0m、純白色", "長 1.8m、直徑 20mm、每 20cm 黑白相間", "玻璃纖維韌性材質，長 1.8m、直徑 10mm，懸於標誌帶外緣、凸出網頂 80cm，每 10cm 紅白相間，界定有效穿越空間"]}, {"id": 77, "unit": "u6", "answer": "B", "q": "排球發球時，關於「拋球次數」的規定，下列何者正確？", "opts": ["可無限次重新拋球直到滿意", "僅允許拋起或離手 1 次，但向地上運球或雙手移傳是允許的", "禁止向地上運球且最多可拋球 2 次", "發球前不得將球在雙手間移動"]}, {"id": 78, "unit": "u6", "answer": "C", "q": "排球發球員於第一裁判鳴笛後，須在幾秒內將球擊出？若於鳴笛前即發球應如何判決？", "opts": ["5 秒內；直接判對方得分", "10 秒內；發球有效繼續比賽", "8 秒內；鳴笛前發球無效須重發", "12 秒內；判技術犯規"]}, {"id": 79, "unit": "u6", "answer": "A", "q": "關於排球發球的「攔網與觸網」規定，下列何者正確？", "opts": ["對方發球時不准攔網；發球飛躍球網時可以觸網", "對方發球時可以直接攔網；發球不可觸網", "發球觸網即判發球失誤換權", "對方發球只要球高於網頂即可起跳攔網"]}, {"id": 80, "unit": "u6", "answer": "D", "q": "排球發球瞬間，雙方球隊的站位規定為何？", "opts": ["雙方皆可完全自由站位不受輪轉限制", "發球隊須依輪轉站位，接發球隊可自由站位", "僅自由球員須依輪轉站位", "接發球隊須依輪轉順序站位；發球隊除發球員外可自由站位"]}, {"id": 81, "unit": "u6", "answer": "B", "q": "排球規則中為防止「遮蔽發球」，發球隊球員於發球時禁止做出何種動作，直到球通過球網？", "opts": ["禁止彎腰低頭", "禁止將手高舉過頭", "禁止站在後場區域", "禁止與隊友並排對話"]}, {"id": 82, "unit": "u6", "answer": "A", "q": "排球發球瞬間，關於發球員「踩線」之規定為何？", "opts": ["應於發球有效區內擊球，且擊球時不可踩踏底線", "雙腳可以踩在底線上但不可跨入場內", "起跳發球時單腳可踩線", "僅在決勝局嚴格抓踩線"]}, {"id": 83, "unit": "u6", "answer": "C", "q": "排球比賽中，球於擊球瞬間短暫停留於擊球部位稱為「持球」，而連續觸球兩次或球連續觸及身體不同部位稱為「連擊」。發生這兩種違例時應如何判決？", "opts": ["重打該球不計分", "僅口頭警告一次", "判對方得 1 分並取得發球權", "扣除己方已得 1 分"]}, {"id": 84, "unit": "u6", "answer": "D", "q": "關於排球「自由球員（Libero）」的敘述，下列何者正確？", "opts": ["須穿著與隊友完全相同顏色之球衣", "專責前排網前攔網與快攻扣球", "可不受限制於前排高於網頂位置完成攻擊", "穿著對比色球衣、專責後排防守與接發球替換，受專屬替換與攻擊限制規範"]}, {"id": 85, "unit": "u7", "answer": "B", "q": "羽球正規比賽的基本局數與次局先發權規定為何？", "opts": ["五局三勝制，由輸掉前局者次局先發球", "三局二勝制、每球得分，贏得該局者在次局比賽時首先發球", "一局定勝負，每 5 分互換發球權", "三局二勝制，每局開賽前皆重新擲幣決發球權"]}, {"id": 86, "unit": "u7", "answer": "A", "q": "羽球課本現行「21 分制」的 Deuce 與封頂得分規則為何？", "opts": ["20 平須連得 2 分勝；29 平時先達第 30 分者獲勝", "20 平先得第 21 分者直接勝", "20 平連得 2 分勝，無上限封頂", "19 平須連得 2 分，24 平搶 25 分"]}, {"id": 87, "unit": "u7", "answer": "C", "q": "課堂黑板筆記強調的羽球「15 分新制」（BWF 2026 年通過、預計 2027 年生效），其 Deuce 與封頂得分規則為何？", "opts": ["14 平先達 15 分直接勝", "14 平須連得 2 分，19 平搶 20 分", "14 平須連得 2 分，20 平先達第 21 分者勝", "14 平須連得 2 分，無上限封頂"]}, {"id": 88, "unit": "u7", "answer": "D", "q": "依課堂資料查證，世界羽聯（BWF）於 2026 年試行何種比賽時間限制措施？", "opts": ["12 秒發球倒數", "15 秒換邊倒數", "20 秒回擊計時", "25 秒回合間隔計時"]}, {"id": 89, "unit": "u7", "answer": "B", "q": "羽球發球時，發球者與接發球者的站位方向與腳部規定為何？", "opts": ["站於同側發球區，發球瞬間可助跑起跳", "站於對角線發球區，雙方雙腳須固定不得移動且部分觸地，亦不得踩觸界線直到完成發球", "接發球者可踩在界線上等待", "發球者單腳離地不踩線即屬合法"]}, {"id": 90, "unit": "u7", "answer": "A", "q": "羽球單打比賽中，當發球者目前得分為「0 分或偶數」時，應站於哪一側發球區發球？", "opts": ["右發球區", "左發球區", "中線正上方", "由發球者自行選擇左右區"]}, {"id": 91, "unit": "u7", "answer": "C", "q": "羽球單打比賽中，若發球者得分為「7 分（奇數）」，應站於何處發球？", "opts": ["右發球區", "後場底線外", "左發球區", "前發球線前方"]}, {"id": 92, "unit": "u7", "answer": "D", "q": "羽球比賽進行中，若發現發球位置站錯或換邊錯誤，應依據何種原則處理？", "opts": ["取消該局所有分數重新開始", "扣除站錯方 2 分再繼續比賽", "待該局結束再行更正", "立即更正為正確位置，並保留原已獲得的分數"]}, {"id": 93, "unit": "u7", "answer": "B", "q": "依羽球最新發球高度限制，擊球瞬間整個羽球必須在地面量起多少高度以下？", "opts": ["1.05 公尺（105 公分）", "1.15 公尺（115 公分）", "1.25 公尺（125 公分）", "1.55 公尺（155 公分）"]}, {"id": 94, "unit": "u7", "answer": "A", "q": "若場地未設 115 公分發球高度測量裝置，羽球發球高度的替代判定標準為何？", "opts": ["腰部（最低肋骨最下緣）以下", "肩膀高度以下", "胸口正中央以下", "膝蓋高度以下"]}, {"id": 95, "unit": "u7", "answer": "C", "q": "羽球規則改以「115 公分」作為發球統一高度標準的原因，以及發球高低對球路的影響為何？", "opts": ["因球網高度調降；發球愈低愈具攻擊性", "為增加比賽失誤率；發球愈高弧線愈高", "因選手身材高矮不一故訂統一標準；發球愈高球路愈平愈具攻擊性，愈低則弧線高易遭撲球", "僅為了配合電視轉播鏡頭角度"]}, {"id": 96, "unit": "u7", "answer": "D", "q": "羽球發球擊球瞬間，關於「球拍角度」的合法限制為何？", "opts": ["拍頭必須高於拍柄呈上揚角度", "拍桿須與地面完全平行", "拍柄須朝向上方反手下壓", "球拍底部（拍柄）必須朝向下方，且整個拍頭要低於拍柄"]}, {"id": 97, "unit": "u7", "answer": "A", "q": "羽球比賽中，下列何種情況會被判定為「過網擊球犯規」？", "opts": ["對方來球仍在對方場區上方、尚未越過球網至己方空間時，將球拍伸過球網擊球", "球已飛過球網進入己方空間後起跳殺球", "球位於球網正上方時擊球，擊中後拍頭隨勢過網且未觸網", "在後場擊出高遠球"]}, {"id": 98, "unit": "u7", "answer": "B", "q": "羽球球員於球位於「球網正上方或己方空間」時合法擊中球，隨後因揮拍「隨勢動作」導致球拍越過球網上空（但未觸網），裁判應如何判定？", "opts": ["判定過網擊球犯規失分", "不算犯規，比賽繼續", "判該球無效重打", "給予黃牌警告"]}, {"id": 99, "unit": "u8", "answer": "C", "q": "現行桌球比賽採每球得分制，每局先達到幾分者贏得該局？", "opts": ["15 分", "21 分", "11 分", "25 分"]}, {"id": 100, "unit": "u8", "answer": "A", "q": "桌球比賽比數達到 10 比 10 平分進入 Deuce 時，勝負規則為何？", "opts": ["任一方須連續領先 2 分始獲勝，且無上限封頂", "先達第 11 分者直接獲勝", "打到 14 平時先達 15 分者勝", "改採每人發 5 球決勝"]}, {"id": 101, "unit": "u8", "answer": "D", "q": "依桌球發球核心規範，發球前「持球方式」應符合下列哪一項要求？", "opts": ["以手指緊夾球體防止滾動", "半握拳將球包覆於掌中", "將球放置於球拍拍面上直接拋起", "球須靜止置於張開且平放的持球手掌心上"]}, {"id": 102, "unit": "u8", "answer": "B", "q": "桌球發球開始至拋球前，持球手與球的位置必須在何處？", "opts": ["低於桌面水平面且於端線前方", "高於比賽檯面水平面且在端線後方", "貼齊桌面且於球桌側面", "只要在身體前方任何高度皆可"]}, {"id": 103, "unit": "u8", "answer": "C", "q": "桌球發球時，持球手必須將球近乎垂直向上拋起至少多少公分？", "opts": ["10 公分", "12 公分", "16 公分", "25 公分"]}, {"id": 104, "unit": "u8", "answer": "A", "q": "關於桌球發球的「拋球軌跡」與「擊球時機」，下列何者正確？", "opts": ["須維持直上直下且不帶旋轉，並待球自最高點開始下降後方可揮拍擊球", "可斜向拋往胸前並帶強烈下旋，於上升過程提早擊球", "可不拋球直接由掌心推擊過網", "球拋起後須在球桌己方彈跳一次再揮拍"]}, {"id": 105, "unit": "u8", "answer": "D", "q": "桌球發球規則嚴格「禁止遮擋視線」，其規範內容為何？", "opts": ["僅禁止於決賽時使用身體遮擋", "允許用非持拍手臂短暫擋住球體增加隱蔽性", "僅禁止使用寬鬆衣物遮擋，身體側轉則不受限", "自球離手至擊球瞬間，不得以身體、衣物或非持拍手臂遮擋球體，確保接發球員能清楚看見球與拍面接觸"]}, {"id": 106, "unit": "u8", "answer": "B", "q": "相較於排球（8 秒發球）或籃球（24 秒進攻），桌球在一般比賽中的「單球發球倒數」規定為何？", "opts": ["每球限時 5 秒內發球", "一般比賽未設單球發球倒數計時器，但比賽須維持連續進行", "每球限時 8 秒內發球", "每球限時 20 秒內發球"]}, {"id": 107, "unit": "u8", "answer": "C", "q": "依國際桌總（ITTF）規則，單局進行滿幾分鐘且雙方得分總和未達幾分時，將啟動「輪換發球法（Expedite System）」？", "opts": ["滿 5 分鐘且合計未達 10 分", "滿 8 分鐘且合計未達 15 分", "滿 10 分鐘且合計未達 18 分", "滿 15 分鐘且合計未達 20 分"]}, {"id": 108, "unit": "u8", "answer": "A", "q": "若桌球單局進行滿 10 分鐘時，雙方比數為「9 比 9」，是否會啟動輪換發球法？", "opts": ["不會，因雙方得分總和已達 18 分", "會，只要滿 10 分鐘一律強制啟動", "會，因為雙方平手", "改由裁判擲幣直接結束該局"]}, {"id": 109, "unit": "u8", "answer": "D", "q": "桌球啟動「輪換發球法」後，雙方輪流各發 1 球，若接發球方合法回擊達幾次，即直接判由接發球方得分？", "opts": ["8 次", "10 次", "12 次", "13 次"]}, {"id": 110, "unit": "u8", "answer": "B", "q": "國際桌總訂定「輪換發球法（Expedite System）」的主要目的為何？", "opts": ["增加發球方的旋轉優勢", "防止雙方消極拖延比賽時間", "強制球員改以直拍握法", "取消 Deuce 制度"]}, {"id": 111, "unit": "u9", "answer": "C", "q": "正規壘球比賽的局數與平手處理方式為何？", "opts": ["正規 9 局制，平手直接和局", "正規 5 局制，有 Deuce 制度", "正規 7 局制、無 Deuce，七局總分平手時進入延長賽", "正規 7 局制，先得 10 分即結束"]}, {"id": 112, "unit": "u9", "answer": "A", "q": "壘球投手接獲捕手回傳球後，須於幾秒內將球投出？投球前持球靜止停留時間應為幾秒？", "opts": ["20 秒內投出；靜止停留 2–5 秒", "12 秒內投出；靜止停留 1 秒", "30 秒內投出；靜止停留 5–10 秒", "無時間限制；不須靜止"]}, {"id": 113, "unit": "u9", "answer": "D", "q": "關於壘球投手的合法投球動作規範，下列敘述何者錯誤？", "opts": ["手掌須低於臀部繞環 1 圈", "軸心腳須持續接觸投手板", "開始投球動作後不得中途停頓", "投手可隨時做假動作牽制一壘跑壘員"]}, {"id": 114, "unit": "u9", "answer": "B", "q": "壘球比賽投手練投的時限與球數規定為何？", "opts": ["每局皆限 2 分鐘 8 球", "首局或換投限 1 分鐘 5 球；第 2 局起限 1 分鐘 3 球（時間將屆或超時限再投 1 球）", "首局限 1 分鐘 3 球；第 2 局起限 1 分鐘 5 球", "僅首局可練投，第 2 局起禁止練投"]}, {"id": 115, "unit": "u9", "answer": "C", "q": "正規七局壘球比賽中，防守方暫停（教練上投手丘等）最多限幾次？超過次數時應如何處理？", "opts": ["限 2 次；超次判對方得 1 分", "限 5 次；超次口頭警告", "限 3 次；超過次數須強迫更換投手", "無次數限制"]}, {"id": 116, "unit": "u9", "answer": "A", "q": "壘球規則中關於「故意四壞球」與「投手圈內持球」的規定，下列何者正確？", "opts": ["故意四壞告知主審即可免投；投手持球於投手圈內為死球，跑壘員不得冒險進壘", "故意四壞仍須確實投滿 4 顆壞球", "投手持球於投手圈內時跑壘員可自由盜壘", "壘球比賽禁止使用故意四壞戰術"]}, {"id": 117, "unit": "u9", "answer": "D", "q": "壘球比賽中「2 出局且捕手上壘」時，可啟用「臨時跑壘員」，其人選規定為何？", "opts": ["由教練任意指派替補名單中速度最快者", "由上一位得分的隊友擔任", "由投手直接代跑", "由最後出局且目前不在壘上之球員擔任"]}, {"id": 118, "unit": "u9", "answer": "B", "q": "壘球比賽為何規定投手禁用「白色或黃色」手套？", "opts": ["因白黃色容易髒污影響美觀", "因壘球本身為白色或黃色，避免混淆打者視線", "因白黃色手套材質較硬易造成傷害", "僅為區分投手與外野手之守備位置"]}, {"id": 119, "unit": "u9", "answer": "C", "q": "關於壘球投手使用「防滑粉」與異物之規定，下列何者正確？", "opts": ["可將唾液、防滑粉或泥土塗抹於球與手套上增加摩擦力", "防滑粉不用時須放進投手褲袋隨身攜帶", "禁塗異物於球、手套或衣物；於球審掌控下可用防滑粉擦掌，不用時置於投手板後方圈內地面", "比賽全面禁止使用任何防滑粉"]}, {"id": 120, "unit": "u9", "answer": "A", "q": "壘球「不死三振」成立的壘包與出局數條件為何？", "opts": ["一壘無人、0 或 1 出局時捕手漏接第 3 好球，打者可跑向一壘（守方須傳一壘或觸殺），安全上壘即稱不死三振", "一壘有人、0 出局時捕手漏接第 3 好球，打者亦可跑一壘", "只要捕手漏接任何一顆好球皆稱不死三振", "僅限滿壘時才適用不死三振"]}, {"id": 121, "unit": "u9", "answer": "B", "q": "壘球比賽中，若「一壘有人、1 出局」時，捕手漏接第 3 好球，裁判應如何判決？", "opts": ["打者可立即跑向一壘爭取不死三振", "仍直接判定打者三振出局", "判捕手妨礙打擊，所有跑者進一壘", "判死球重投一球"]}, {"id": 122, "unit": "u9", "answer": "D", "q": "壘球一壘設有「雙色壘包（橘色與白色）」，打者擊出滾地球衝往一壘及返壘時，分別應踏觸何種顏色壘包？", "opts": ["皆踏觸白色壘包", "皆踏觸橘色壘包", "跑往一壘踏白色、返壘踏橘色", "擊出滾地球跑往一壘須踏觸橘色壘包（防碰撞），返壘須踏觸白色壘包且不得故意阻擋接球"]}, {"id": 123, "unit": "u9", "answer": "A", "q": "依課本表 8-1 壘球球棒標準規格，其長度、重量與粗端直徑限制分別為何？", "opts": ["長小於 86.4cm、重小於 1077g、粗端小於 5.7cm", "長小於 106cm、重小於 1200g、粗端不超過 7cm", "長小於 75cm、重小於 900g、粗端小於 4.5cm", "長小於 90cm、重小於 1000g、粗端小於 6.5cm"]}, {"id": 124, "unit": "u9", "answer": "C", "q": "壘球與棒球在「球棒粗端」與「球體圓周」的規格對照上，下列何者正確？", "opts": ["壘球棒較粗（7cm）、壘球較小（23.5cm）", "兩者球棒粗端與球體圓周皆完全相同", "壘球棒粗端小於 5.7cm（棒球不超過 7cm）；壘球圓周 30.2–30.8cm（棒球 23.5cm）", "壘球重量為 140–150g、圓周 23.5cm"]}, {"id": 125, "unit": "u9", "answer": "B", "q": "依表 8-1 規定，標準壘球的重量範圍為多少公克？", "opts": ["142–149g", "177–200g", "210–250g", "100–130g"]}, {"id": 126, "unit": "u9", "answer": "D", "q": "關於棒壘球服裝規定（圖 8-33），下列哪一項敘述錯誤？", "opts": ["同隊應穿同一顏色、裝飾及款式之球衣", "汗衫可穿可不穿，但 2 人以上穿著時須同色", "球褲同款同色長短皆可，均須有襪子覆蓋腿部", "袖套顏色可依個人喜好挑選，且允許僅配戴單臂"]}, {"id": 127, "unit": "u10", "answer": "A", "q": "田徑短距離跑的正式比賽項目包含哪三項？", "opts": ["100 公尺、200 公尺、400 公尺", "60 公尺、100 公尺、200 公尺", "100 公尺、400 公尺、800 公尺", "200 公尺、400 公尺、1500 公尺"]}, {"id": 128, "unit": "u10", "answer": "C", "q": "田徑短距離跑的起跑姿勢、器材及發令口令順序分別為何？", "opts": ["站立式起跑免起跑架；「預備、各就位、鳴槍」", "蹲踞式起跑可選用起跑架；「各就位、起跑、鳴槍」", "皆須採蹲踞式起跑並使用起跑架；「各就位、預備、鳴槍」", "半蹲式起跑免起跑架；「就位、預備、開始」"]}, {"id": 129, "unit": "u10", "answer": "B", "q": "依田徑短距離跑起跑犯規規定，除哪一種項目外，任何選手只要「第一次起跑犯規」即被取消比賽資格？", "opts": ["100 公尺決賽", "全能項目", "400 公尺預賽", "男子公開組"]}, {"id": 130, "unit": "u10", "answer": "D", "q": "田徑短距離跑（100m、200m、400m）的跑道規範為何？", "opts": ["僅 100m 分道跑，200m 與 400m 可搶道", "起跑後過 100m 即可自由切入內道", "最後直道可任意換道超越", "所有短距離比賽均全程採分道跑，不得跨入他道"]}, {"id": 131, "unit": "u10", "answer": "A", "q": "田徑徑賽判定終點衝線名次先後，係以選手身體哪一部位到達「終點線內緣垂直面」為準？", "opts": ["軀幹之任何部分", "頭部最前端", "雙手伸直之指尖", "前腳腳尖"]}, {"id": 132, "unit": "u10", "answer": "C", "q": "正式田徑比賽中，為精確判定選手軀幹抵達終點線內緣垂直面的先後順序，通常以何種設備輔助判定？", "opts": ["紅外線體溫感測器", "人工碼錶計時", "終點攝影", "聲波測距儀"]}, {"id": 133, "unit": "u10", "answer": "B", "q": "正式田徑接力比賽項目為哪兩項？", "opts": ["4×50 公尺與 4×100 公尺", "4×100 公尺接力與 4×400 公尺接力", "4×200 公尺接力與 4×800 公尺接力", "大隊接力與 4×400 公尺接力"]}, {"id": 134, "unit": "u10", "answer": "D", "q": "4×100 公尺接力與 4×400 公尺接力的「接力區長度」分別為多少公尺？", "opts": ["兩者皆為 20 公尺", "兩者皆為 30 公尺", "4×100m 為 20 公尺；4×400m 為 30 公尺", "4×100m 為 30 公尺；4×400m 為 20 公尺"]}, {"id": 135, "unit": "u10", "answer": "A", "q": "接力賽中，裁判係依據傳接棒瞬間的何種位置來判定是否超出接力區？超出接力區之罰則為何？", "opts": ["以「接力棒的位置」判定；超出接力區即取消比賽資格", "以接棒者前腳位置判定；超出接力區加罰 2 秒", "以傳棒者身體位置判定；超出接力區口頭警告", "以兩名選手之中點位置判定；超出接力區退回重傳"]}, {"id": 136, "unit": "u10", "answer": "C", "q": "接力賽傳接棒尚未完成前若不慎掉棒，依規則應由誰撿起接力棒？", "opts": ["由接棒者撿起並立即往前衝刺", "離棒較近者皆可撿起", "須由「傳棒者」撿起接力棒，並於接力區內完成傳接", "直接由場邊裁判撿起遞交給接棒者"]}, {"id": 137, "unit": "u10", "answer": "B", "q": "關於 4×400 公尺接力的「分道跑與搶道」規定，下列何者正確？", "opts": ["四棒全程分道跑不可搶道", "僅第一棒及第二棒前 100 公尺分道跑，之後可開始搶跑道", "自第一棒起跑 100 公尺後即可搶道", "前兩棒全程分道跑，第三棒起才可搶道"]}, {"id": 138, "unit": "u10", "answer": "A", "q": "關於 4×100 公尺接力與 4×400 公尺接力的第一棒起跑規範，下列何者正確？", "opts": ["兩項目之第一棒皆須採蹲踞式起跑並使用起跑架，口令為「各就位、預備、鳴槍」", "僅 4×100m 第一棒須用起跑架，4×400m 第一棒採站立式起跑", "兩項目第一棒皆採站立式起跑", "4×400m 第一棒發令口令僅有「各就位、鳴槍」"]}, {"id": 139, "unit": "u11", "answer": "D", "q": "依課堂錄音重點，關於匹克球（Pickleball）的器材特性與打法核心，下列敘述何者正確？", "opts": ["球體沉重彈性極強，球拍如網球拍有拍線", "純粹比拚暴力扣殺力量，無須在意落點", "球拍近似羽球拍細長中桿", "球體輕巧不易控力，球拍外觀近似放大版桌球拍，極度重視控球落點而非純力量殺球"]}, {"id": 140, "unit": "u11", "answer": "B", "q": "匹克球規則中所稱的「截擊（Volley）」，其正確定義為何？", "opts": ["等球落地彈跳兩次後再擊球", "來球尚未落地彈跳前，直接於空中將球擊回對方場地", "將球輕推至球網下方滾過", "發球時將球高拋扣擊"]}, {"id": 141, "unit": "u11", "answer": "A", "q": "匹克球場球網兩側前方的綠色區域稱為「非截擊區（Non-Volley Zone）」，其常見俗稱為何？", "opts": ["廚房（Kitchen）", "禁區（Paint）", "走廊（Alley）", "安全島（Island）"]}, {"id": 142, "unit": "u11", "answer": "C", "q": "匹克球特別於球網兩側前方劃定「非截擊區」的主要設立目的為何？", "opts": ["擴大發球者的有效發球範圍", "提供雙打隊友輪流休息站立", "避免球員貼網直接拍殺而失去對打樂趣", "方便裁判於區內走動計分"]}, {"id": 143, "unit": "u11", "answer": "B", "q": "關於匹克球「非截擊區」的合法與違例判定，下列敘述何者正確？", "opts": ["比賽全程任何情況皆絕對禁止踏入非截擊區", "球員不可站於非截擊區內截擊；欲於區內擊球須先等球落地彈起一次，而站於區後方（線外）則可直接凌空截擊", "只要雙腳在區內起跳，即可進行凌空截擊", "球在非截擊區落地即自動判發球方失分"]}, {"id": 144, "unit": "u11", "answer": "D", "q": "在匹克球實戰中，刻意將球輕巧控落於對方「非截擊區內彈起」的戰術用意為何？", "opts": ["直接造成對手出界失分", "強迫對手違反雙彈跳規則", "讓對手更容易在空中強力殺球", "使對手無法凌空截擊、大幅降低攻擊威脅，並為己方爭取下一拍準備時間"]}, {"id": 145, "unit": "u11", "answer": "A", "q": "匹克球實戰中，若回球力量過大飛出對方非截擊區後方，最容易面臨何種不利局面？", "opts": ["對手可站於非截擊區後方（線外）直接凌空截擊反攻", "判己方立即出局換人", "對手必須強制退到底線外接球", "該球自動視為重發"]}, {"id": 146, "unit": "u11", "answer": "C", "q": "匹克球課堂必考的「雙彈跳規則（Two-Bounce Rule）」，其核心原則為何？", "opts": ["每一球都必須在同一個場地連續彈跳兩次才能擊球", "僅發球必須落地，之後每一拍皆可立即截擊", "每一分自發球起，球必須在雙方場地「各落地一次（共兩次落地）」後，雙方才可開始進行凌空截擊或自由對打", "只有決勝分才適用雙彈跳限制"]}, {"id": 147, "unit": "u11", "answer": "B", "q": "在匹克球「雙彈跳規則」中，關於「第 1 跳」的規定為何？", "opts": ["發球方（A）須先讓球在己方場地彈跳一次再擊球過網", "發球方（A）發球過網後，須先在接發球方（B）場地落地彈起一次，B 才能回擊（不可直接截擊發球）", "接發球方（B）可直接凌空截擊將發球打回", "球碰網後須再落地兩次"]}, {"id": 148, "unit": "u11", "answer": "D", "q": "在匹克球「雙彈跳規則」中，關於「第 2 跳（第三拍）」的規定為何？", "opts": ["發球方（A）於第三拍即可衝上網前直接凌空截擊", "接發球方（B）須將球打在己方場地彈跳一次再過網", "第三拍起即完全解除非截擊區限制", "接發球方（B）回擊過網後，須先在發球方（A）場地落地彈起一次，A 才能回擊（第三拍不可直接截擊）"]}, {"id": 149, "unit": "u11", "answer": "A", "q": "匹克球每一分自發球開始，從「第幾拍起」才完成雙彈跳條件，雙方可於非截擊區後方自由選擇截擊、抽球或控球？", "opts": ["第 4 拍起", "第 2 拍起", "第 3 拍起", "第 6 拍起"]}, {"id": 150, "unit": "u11", "answer": "C", "q": "情境判斷：A 發球過網並於 B 場地落地一次後，B 將球回擊過網；此時 A 過早衝上網前搶拍，未等回球先在己方場地落地即站於非截擊區後方凌空截擊。裁判應如何判定？", "opts": ["合法截擊，比賽繼續", "僅算觸網重發", "違反「雙彈跳規則」，判定 A 失誤失分", "因站於非截擊區後方，故不犯規"]}];
+    const CATEGORIES = [{"id": "c1", "name": "類別 1：時事題", "short": "1. 時事題", "desc": "2026 體育時事選擇題練習卷", "expected": 9}, {"id": "c2", "name": "類別 2：課後練習（是非題）", "short": "2. 課後－是非題", "desc": "體育（第一冊）單元 1–10 課後是非題", "expected": 50}, {"id": "c3", "name": "類別 3：課後練習（選擇題）", "short": "3. 課後－選擇題", "desc": "體育（第一冊）單元 1–10 課後選擇題", "expected": 50}, {"id": "c4", "name": "類別 4：Gemini 第一標題", "short": "4. Gemini 第一標題", "desc": "課本畫線重點與圖片內容（第 1–50 題）", "expected": 50}, {"id": "c5", "name": "類別 5：Gemini 第二標題", "short": "5. Gemini 第二標題", "desc": "體育考試資料 PDF 七單元（第 51–150 題）", "expected": 100}];
+    const UNITS = [{"id": "c1_news", "cat": "c1", "name": "2026 體育時事", "short": "2026 體育時事", "expected": 9}, {"id": "c2_u1", "cat": "c2", "name": "單元 1 運動保健（是非）", "short": "單元1 運動保健", "expected": 5}, {"id": "c2_u2", "cat": "c2", "name": "單元 2 伸展操（是非）", "short": "單元2 伸展操", "expected": 5}, {"id": "c2_u3", "cat": "c2", "name": "單元 3 游泳水上安全（是非）", "short": "單元3 水上安全", "expected": 5}, {"id": "c2_u4", "cat": "c2", "name": "單元 4 田徑（是非）", "short": "單元4 田徑", "expected": 5}, {"id": "c2_u5", "cat": "c2", "name": "單元 5 籃球（是非）", "short": "單元5 籃球", "expected": 5}, {"id": "c2_u6", "cat": "c2", "name": "單元 6 排球（是非）", "short": "單元6 排球", "expected": 5}, {"id": "c2_u7", "cat": "c2", "name": "單元 7 羽球（是非）", "short": "單元7 羽球", "expected": 5}, {"id": "c2_u8", "cat": "c2", "name": "單元 8 壘球（是非）", "short": "單元8 壘球", "expected": 5}, {"id": "c2_u9", "cat": "c2", "name": "單元 9 競技啦啦隊（是非）", "short": "單元9 啦啦隊", "expected": 5}, {"id": "c2_u10", "cat": "c2", "name": "單元 10 拔河（是非）", "short": "單元10 拔河", "expected": 5}, {"id": "c3_u1", "cat": "c3", "name": "單元 1 運動保健（選擇）", "short": "單元1 運動保健", "expected": 5}, {"id": "c3_u2", "cat": "c3", "name": "單元 2 伸展操（選擇）", "short": "單元2 伸展操", "expected": 5}, {"id": "c3_u3", "cat": "c3", "name": "單元 3 游泳水上安全（選擇）", "short": "單元3 水上安全", "expected": 5}, {"id": "c3_u4", "cat": "c3", "name": "單元 4 田徑（選擇）", "short": "單元4 田徑", "expected": 5}, {"id": "c3_u5", "cat": "c3", "name": "單元 5 籃球（選擇）", "short": "單元5 籃球", "expected": 5}, {"id": "c3_u6", "cat": "c3", "name": "單元 6 排球（選擇）", "short": "單元6 排球", "expected": 5}, {"id": "c3_u7", "cat": "c3", "name": "單元 7 羽球（選擇）", "short": "單元7 羽球", "expected": 5}, {"id": "c3_u8", "cat": "c3", "name": "單元 8 壘球（選擇）", "short": "單元8 壘球", "expected": 5}, {"id": "c3_u9", "cat": "c3", "name": "單元 9 競技啦啦隊（選擇）", "short": "單元9 啦啦隊", "expected": 5}, {"id": "c3_u10", "cat": "c3", "name": "單元 10 拔河（選擇）", "short": "單元10 拔河", "expected": 5}, {"id": "c4_u1", "cat": "c4", "name": "一、身體組成、伸展方式與柔軟度（1–12）", "short": "身體與伸展", "expected": 12}, {"id": "c4_u2", "cat": "c4", "name": "二、水域安全與救溺五步（13–27）", "short": "水域安全", "expected": 15}, {"id": "c4_u3", "cat": "c4", "name": "三、田徑前言與 4×100 公尺接力（28–38）", "short": "田徑前言", "expected": 11}, {"id": "c4_u4", "cat": "c4", "name": "四、籃球起源、排球修正傳球與壘球離壘（39–50）", "short": "籃排壘課本", "expected": 12}, {"id": "c5_u1", "cat": "c5", "name": "單元一：籃球規則（5×5 與 3×3）（51–68）", "short": "單元一 籃球", "expected": 18}, {"id": "c5_u2", "cat": "c5", "name": "單元二：排球六人制規則（69–84）", "short": "單元二 排球", "expected": 16}, {"id": "c5_u3", "cat": "c5", "name": "單元三：羽球規則（新舊制與發球）（85–98）", "short": "單元三 羽球", "expected": 14}, {"id": "c5_u4", "cat": "c5", "name": "單元四：桌球規則（99–110）", "short": "單元四 桌球", "expected": 12}, {"id": "c5_u5", "cat": "c5", "name": "單元五：壘球規則（111–126）", "short": "單元五 壘球", "expected": 16}, {"id": "c5_u6", "cat": "c5", "name": "單元六：田徑規則（短跑與接力）（127–138）", "short": "單元六 田徑", "expected": 12}, {"id": "c5_u7", "cat": "c5", "name": "單元七：匹克球（Pickleball）必考專章（139–150）", "short": "單元七 匹克球", "expected": 12}];
+    const QUESTIONS = [{"id": 1, "cat": "c1", "unit": "c1_news", "label": "時事 #01", "navCode": "01", "answer": "B", "q": "2026 年冬季奧林匹克運動會由歐洲哪一個國家舉辦？並由哪兩座城市共同合辦？", "opts": ["法國 (France)；由巴黎 (Paris) 與里昂 (Lyon) 共同合辦", "義大利 (Italy)；由米蘭 (Milan) 與科爾蒂納丹佩佐 (Cortina d'Ampezzo) 共同合辦", "瑞士 (Switzerland)；由蘇黎世 (Zurich) 與聖莫里茲 (St. Moritz) 共同合辦", "奧地利 (Austria)；由維也納 (Vienna) 與因斯布魯克 (Innsbruck) 共同合辦"]}, {"id": 2, "cat": "c1", "unit": "c1_news", "label": "時事 #02", "navCode": "02", "answer": "C", "q": "2026 年美國職業棒球大聯盟（MLB）世界大賽總冠軍是哪一支球隊？", "opts": ["坦帕灣光芒隊 (Tampa Bay Rays)", "洛杉磯道奇隊 (Los Angeles Dodgers)", "密爾瓦基釀酒人隊 (Milwaukee Brewers)", "紐約洋基隊 (New York Yankees)"]}, {"id": 3, "cat": "c1", "unit": "c1_news", "label": "時事 #03", "navCode": "03", "answer": "A", "q": "2026 年第 20 屆亞洲運動會是在哪個國家、城市舉辦？確切舉辦日期為何？", "opts": ["日本 愛知縣・名古屋市 (Aichi-Nagoya)；2026 年 9 月 19 日至 10 月 4 日", "日本 東京都・橫濱市 (Tokyo-Yokohama)；2026 年 9 月 12 日至 9 月 27 日", "日本 大阪府・神戶市 (Osaka-Kobe)；2026 年 9 月 23 日至 10 月 8 日", "日本 廣島縣・廣島市 (Hiroshima)；2026 年 10 月 1 日至 10 月 16 日"]}, {"id": 4, "cat": "c1", "unit": "c1_news", "label": "時事 #04", "navCode": "04", "answer": "D", "q": "2026 世界棒球經典賽（WBC）台灣 C 組預賽於哪座巨蛋比賽？本屆總冠軍為哪一隊？", "opts": ["臺北大巨蛋 (Taipei Dome)；美國隊 (USA)", "韓國高尺天空巨蛋 (Gocheok Sky Dome)；日本隊 (Japan)", "日本大阪京瓷巨蛋 (Kyocera Dome)；多明尼加 (Dominican Republic)", "日本東京巨蛋 (Tokyo Dome)；委內瑞拉 (Venezuela)"]}, {"id": 5, "cat": "c1", "unit": "c1_news", "label": "時事 #05", "navCode": "05", "answer": "A", "q": "2026 年中華職棒（CPBL 37 年）總冠軍（台灣大賽冠軍）是哪一支球隊？", "opts": ["味全龍隊 (Wei Chuan Dragons)", "中信兄弟隊 (CTBC Brothers)", "統一 7-ELEVEn 獅隊 (Uni-Lions)", "樂天桃猿隊 (Rakuten Monkeys)"]}, {"id": 6, "cat": "c1", "unit": "c1_news", "label": "時事 #06", "navCode": "06", "answer": "C", "q": "2026 亞運吉祥物名稱為何？其造型融合當地守護神與運動員心中的哪兩項象徵？", "opts": ["アイチ (Aichi)；融合「天守閣」與「櫻花（桜）」", "ヒカリ (Hikari)；融合「招財貓」與「太陽（日）」", "ホノホン (Honohon)；融合「金鯱（鯱／Shachihoko）」與「火焰（炎）」", "ナゴ (Nago)；融合「武士鎧甲」與「海浪（波）」"]}, {"id": 7, "cat": "c1", "unit": "c1_news", "label": "時事 #07", "navCode": "07", "answer": "B", "q": "2026 世界棒球經典賽（WBC）四強賽與冠軍賽是由美國哪一座城市舉辦？", "opts": ["美國加州 洛杉磯 (Los Angeles)", "美國佛羅里達州 邁阿密 (Miami)", "美國德州 休士頓 (Houston)", "美國亞利桑那州 鳳凰城 (Phoenix)"]}, {"id": 8, "cat": "c1", "unit": "c1_news", "label": "時事 #08", "navCode": "08", "answer": "D", "q": "2026 亞運台灣首位「亞運游泳金牌」（男子 200 公尺蝶式）、「台灣蝶王」是誰？", "opts": ["王星皓", "莊沐倫", "蔡秉融", "王冠閎"]}, {"id": 9, "cat": "c1", "unit": "c1_news", "label": "時事 #09", "navCode": "09", "answer": "B", "q": "2026 亞運除傳統奧運核心項目外，其餘入列的「特別項目」具備何種共同性？", "opts": ["國際奧會規定的傳統夏季必辦項目", "非傳統奧運核心之亞洲特色與新興競技", "僅限冬季與水域類型的職業示範賽事", "首度入列且不計入獎牌榜之表演項目"]}, {"id": 10, "cat": "c2", "unit": "c2_u1", "label": "是非 單元1 #1", "navCode": "1-1", "answer": "B", "q": "參與任何運動，所需要的服裝與裝備都是相同的。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 11, "cat": "c2", "unit": "c2_u1", "label": "是非 單元1 #2", "navCode": "1-2", "answer": "A", "q": "在參與運動前，必須先評估自身的健康狀況，如果沒有任何的不適與疾病，方可從事運動。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 12, "cat": "c2", "unit": "c2_u1", "label": "是非 單元1 #3", "navCode": "1-3", "answer": "A", "q": "從事運動可以使全身代謝作用旺盛、促進血液循環、預防疾病發生、改善身體型態與素質，進而提升自信心與人際關係。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 13, "cat": "c2", "unit": "c2_u1", "label": "是非 單元1 #4", "navCode": "1-4", "answer": "A", "q": "健康體適能的定義，是指身體能順利執行日常工作或休閒所需，而不會產生力不從心的感覺。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 14, "cat": "c2", "unit": "c2_u1", "label": "是非 單元1 #5", "navCode": "1-5", "answer": "A", "q": "以健康的角度來看，擁有良好的心肺適能，可以避免各種心血管疾病，因此，心肺適能是健康體適能最重要的因素。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 15, "cat": "c2", "unit": "c2_u2", "label": "是非 單元2 #1", "navCode": "2-1", "answer": "A", "q": "動態伸展，是利用動態動作的反覆操作，每動作操作2×8拍至4×8拍，以逐漸擴大各部位關節可活動的範圍。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 16, "cat": "c2", "unit": "c2_u2", "label": "是非 單元2 #2", "navCode": "2-2", "answer": "A", "q": "靜態伸展，是透過靜止的姿勢或以固定施壓的方式，每動作約靜止15～30秒，使伸展部位的肌群有緊繃的感覺，以達成各部位伸展。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 17, "cat": "c2", "unit": "c2_u2", "label": "是非 單元2 #3", "navCode": "2-3", "answer": "B", "q": "柔軟度的好壞，可透過1分鐘仰臥起坐的檢測得知其適能表現。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 18, "cat": "c2", "unit": "c2_u2", "label": "是非 單元2 #4", "navCode": "2-4", "answer": "A", "q": "長期進行伸展操的訓練，可有效改善體適能中的柔軟度。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 19, "cat": "c2", "unit": "c2_u2", "label": "是非 單元2 #5", "navCode": "2-5", "answer": "B", "q": "實施伸展操運動時，為了達到更好的效果，持續的時間越長越好。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 20, "cat": "c2", "unit": "c2_u3", "label": "是非 單元3 #1", "navCode": "3-1", "answer": "A", "q": "開放水域為池塘、溪河、湖、海邊等地方，絕對不要認為水淺即無危險，而下水遊玩。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 21, "cat": "c2", "unit": "c2_u3", "label": "是非 單元3 #2", "navCode": "3-2", "answer": "A", "q": "基本救生是指不論其是否曾接受正式訓練或具備水上救生技術，當發現離岸邊不遠處有人溺水待援時，立即反應所採取之直接、簡易、有效之救溺方式。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 22, "cat": "c2", "unit": "c2_u3", "label": "是非 單元3 #3", "navCode": "3-3", "answer": "B", "q": "使用救生竿（竹竿、木棍、樹枝）救援，伸向溺水者時，應以正面向溺者傳送以利救援。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 23, "cat": "c2", "unit": "c2_u3", "label": "是非 單元3 #4", "navCode": "3-4", "answer": "A", "q": "在開放水域活動時，必須要遵守安全標示之警語，並且有救生人員駐守之水域內活動。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 24, "cat": "c2", "unit": "c2_u3", "label": "是非 單元3 #5", "navCode": "3-5", "answer": "A", "q": "當岸邊懸掛紅黃旗時，代表屬於救生員守望範圍，可於水域開放時間內，在兩支紅黃旗之間游泳。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 25, "cat": "c2", "unit": "c2_u4", "label": "是非 單元4 #1", "navCode": "4-1", "answer": "B", "q": "所有短距離跑的比賽項目，為了達到有利自己的條件，皆可搶跑道。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 26, "cat": "c2", "unit": "c2_u4", "label": "是非 單元4 #2", "navCode": "4-2", "answer": "A", "q": "田徑運動徑賽項目中，接力跑正式比賽的項目只有4×100公尺接力及4×400公尺接力。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 27, "cat": "c2", "unit": "c2_u4", "label": "是非 單元4 #3", "navCode": "4-3", "answer": "B", "q": "4×100公尺接力時，接棒者可以延長15公尺起跑。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 28, "cat": "c2", "unit": "c2_u4", "label": "是非 單元4 #4", "navCode": "4-4", "answer": "B", "q": "短距離跑的比賽，每一賽次只允許起跑犯規1次，若任何一位選手在該賽次中再有起跑犯規時，將被取消比賽資格。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 29, "cat": "c2", "unit": "c2_u4", "label": "是非 單元4 #5", "navCode": "4-5", "answer": "A", "q": "田徑項目中，田賽與徑賽的區分，主要用測量單位判別。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 30, "cat": "c2", "unit": "c2_u5", "label": "是非 單元5 #1", "navCode": "5-1", "answer": "A", "q": "一場正規的籃球比賽，在四節的時間內，每隊可請求5次暫停。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 31, "cat": "c2", "unit": "c2_u5", "label": "是非 單元5 #2", "navCode": "5-2", "answer": "A", "q": "搶到防守籃板的球隊從後場開始發動進攻，必須在24秒內完成投籃。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 32, "cat": "c2", "unit": "c2_u5", "label": "是非 單元5 #3", "navCode": "5-3", "answer": "B", "q": "進攻者在禁區要球時，可以以手做推人來要球。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 33, "cat": "c2", "unit": "c2_u5", "label": "是非 單元5 #4", "navCode": "5-4", "answer": "B", "q": "在弱邊的防守者只需要注意球的位置就好。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 34, "cat": "c2", "unit": "c2_u5", "label": "是非 單元5 #5", "navCode": "5-5", "answer": "B", "q": "籃球比賽每一個延長賽每隊都有2次暫停機會。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 35, "cat": "c2", "unit": "c2_u6", "label": "是非 單元6 #1", "navCode": "6-1", "answer": "A", "q": "排球運動是美國的摩根氏根據網球運動所發展出來的。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 36, "cat": "c2", "unit": "c2_u6", "label": "是非 單元6 #2", "navCode": "6-2", "answer": "A", "q": "排球比賽時，連擊與持球都會判對方得1分，並取得發球權。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 37, "cat": "c2", "unit": "c2_u6", "label": "是非 單元6 #3", "navCode": "6-3", "answer": "A", "q": "肩上飄浮發球可以增加對隊接發球時判斷的難度，增加我方得分的機會。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 38, "cat": "c2", "unit": "c2_u6", "label": "是非 單元6 #4", "navCode": "6-4", "answer": "B", "q": "正確的高手傳球，所需注意的是快速移動至球體下方，以利將球傳出，觸球時間的長短則不影響。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 39, "cat": "c2", "unit": "c2_u6", "label": "是非 單元6 #5", "navCode": "6-5", "answer": "A", "q": "發球策略的應用可依對隊的站位、接球能力等考量，來控制不同的落點及變化，以增加對方應對的困難度。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 40, "cat": "c2", "unit": "c2_u7", "label": "是非 單元7 #1", "navCode": "7-1", "answer": "A", "q": "正手長發球可誘導對手退到後場，我方可伺機以短球致勝得分。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 41, "cat": "c2", "unit": "c2_u7", "label": "是非 單元7 #2", "navCode": "7-2", "answer": "B", "q": "發球時應將羽球向上拋起，以增加擊球速度。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 42, "cat": "c2", "unit": "c2_u7", "label": "是非 單元7 #3", "navCode": "7-3", "answer": "A", "q": "戴資穎球技出色，是臺灣第一位世界球后。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 43, "cat": "c2", "unit": "c2_u7", "label": "是非 單元7 #4", "navCode": "7-4", "answer": "A", "q": "羽球比賽發球者與接發球者必須站於對角線發球區，雙方的雙足不得移動且部分接觸於地面，亦不得踩線。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 44, "cat": "c2", "unit": "c2_u7", "label": "是非 單元7 #5", "navCode": "7-5", "answer": "A", "q": "羽球比賽時，若發現發球位置或換邊錯誤，應立即更正為正確的位置，且保留原已獲得的分數。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 45, "cat": "c2", "unit": "c2_u8", "label": "是非 單元8 #1", "navCode": "8-1", "answer": "A", "q": "壘球投手的投球動作為下肩投法。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 46, "cat": "c2", "unit": "c2_u8", "label": "是非 單元8 #2", "navCode": "8-2", "answer": "B", "q": "壘球投手手套可以使用任何顏色。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 47, "cat": "c2", "unit": "c2_u8", "label": "是非 單元8 #3", "navCode": "8-3", "answer": "A", "q": "壘球跑壘員在投手出球瞬間才能離壘。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 48, "cat": "c2", "unit": "c2_u8", "label": "是非 單元8 #4", "navCode": "8-4", "answer": "A", "q": "壘球是一種規則、器材、場地均延續棒球而來的運動。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 49, "cat": "c2", "unit": "c2_u8", "label": "是非 單元8 #5", "navCode": "8-5", "answer": "A", "q": "壘球投手不能牽制壘上跑壘員。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 50, "cat": "c2", "unit": "c2_u9", "label": "是非 單元9 #1", "navCode": "9-1", "answer": "A", "q": "競技啦啦隊的表演，最主要就是要有激勵士氣及感動人心的演出。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 51, "cat": "c2", "unit": "c2_u9", "label": "是非 單元9 #2", "navCode": "9-2", "answer": "B", "q": "舞伴技巧的三組人員，皆扮演著相同且重要的角色。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 52, "cat": "c2", "unit": "c2_u9", "label": "是非 單元9 #3", "navCode": "9-3", "answer": "A", "q": "金字塔是透過一個或數個舞伴技巧所組成的。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 53, "cat": "c2", "unit": "c2_u9", "label": "是非 單元9 #4", "navCode": "9-4", "answer": "A", "q": "啦啦隊中的「2段」，代表此動作由兩人直立姿勢所構成的。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 54, "cat": "c2", "unit": "c2_u9", "label": "是非 單元9 #5", "navCode": "9-5", "answer": "A", "q": "啦啦隊比賽時間中，口號的時間為30秒。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 55, "cat": "c2", "unit": "c2_u10", "label": "是非 單元10 #1", "navCode": "10-1", "answer": "B", "q": "拔河是一項只靠體重與蠻力就能贏的運動。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 56, "cat": "c2", "unit": "c2_u10", "label": "是非 單元10 #2", "navCode": "10-2", "answer": "A", "q": "拔河運動不僅著重個人肌力與耐力，團隊的默契也很重要。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 57, "cat": "c2", "unit": "c2_u10", "label": "是非 單元10 #3", "navCode": "10-3", "answer": "A", "q": "猛拉戰術能在短時間可產生較大拉力與破壞力，有效破壞對方平衡及隊形。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 58, "cat": "c2", "unit": "c2_u10", "label": "是非 單元10 #4", "navCode": "10-4", "answer": "A", "q": "依國內青少年拔河比賽規定，高中組比賽每隊可註冊10名選手。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 59, "cat": "c2", "unit": "c2_u10", "label": "是非 單元10 #5", "navCode": "10-5", "answer": "B", "q": "拉繩過程中膝蓋角度若小於90度，出現蹲姿，可以使出最大力量，破壞對方隊形。", "opts": ["○（正確）", "×（錯誤）"]}, {"id": 60, "cat": "c3", "unit": "c3_u1", "label": "選擇 單元1 #1", "navCode": "1-1", "answer": "D", "q": "下列哪一種健康體適能要素，可以評估身體肥胖程度？", "opts": ["心肺適能", "柔軟度", "肌肉適能", "身體組成"]}, {"id": 61, "cat": "c3", "unit": "c3_u1", "label": "選擇 單元1 #2", "navCode": "1-2", "answer": "A", "q": "下列哪一項「不是」選購運動服裝所需注意的？", "opts": ["名牌與否", "舒適性", "吸汗透氣", "適合所需的運動項目"]}, {"id": 62, "cat": "c3", "unit": "c3_u1", "label": "選擇 單元1 #3", "navCode": "1-3", "answer": "C", "q": "教育部體育署推動之「SH150方案」建議每週在校運動時間達150分鐘以上，運動強度要維持在最大心跳率之多少為佳？", "opts": ["50%～60%", "60%～70%", "70%～85%", "80%～90%"]}, {"id": 63, "cat": "c3", "unit": "c3_u1", "label": "選擇 單元1 #4", "navCode": "1-4", "answer": "D", "q": "運動時間的選擇有幾項原則，下列何者正確？", "opts": ["晚上睡覺前3至4個小時，不可做過於激烈的運動", "飯後1小時內，不宜運動", "飲用含有酒精飲料後，應禁止運動", "以上皆是"]}, {"id": 64, "cat": "c3", "unit": "c3_u1", "label": "選擇 單元1 #5", "navCode": "1-5", "answer": "D", "q": "運動前必須有基本準備，下列何者不正確？", "opts": ["選擇運動項目時，應考量自身的喜好和體能水準", "如需使用運動器材，使用前應先檢查器材是否有毀損，並遵守正確的使用方法", "運動的衣著，應以舒適、透氣、吸濕排汗較佳的衣褲為佳", "運動前如果有身體不舒服，有點頭暈，從事跑步運動增加身體含氧量即可減緩"]}, {"id": 65, "cat": "c3", "unit": "c3_u2", "label": "選擇 單元2 #1", "navCode": "2-1", "answer": "A", "q": "以16歲高一學生柔軟度的常模指標，何項數值表示學生屬於需再加強的等級？", "opts": ["女生17公分", "女生40公分", "男生23公分"]}, {"id": 66, "cat": "c3", "unit": "c3_u2", "label": "選擇 單元2 #2", "navCode": "2-2", "answer": "C", "q": "靜態伸展操應將動作固定維持在幾秒範圍，即可達成伸展效果？", "opts": ["1～5秒", "1×8拍", "15～30秒"]}, {"id": 67, "cat": "c3", "unit": "c3_u2", "label": "選擇 單元2 #3", "navCode": "2-3", "answer": "C", "q": "請問下列敘述何者錯誤？", "opts": ["跨欄伸展，容易造成膝部的過度伸展", "靜態伸展屬於較安全且功效較佳的伸展方式", "低弓箭步伸展主要延展部位是大腿後側"]}, {"id": 68, "cat": "c3", "unit": "c3_u2", "label": "選擇 單元2 #4", "navCode": "2-4", "answer": "B", "q": "「坐姿轉體」屬於哪部位的伸展動作？", "opts": ["手臂伸展動作", "腰部、背部伸展動作", "頸部伸展動作", "肩部伸展動作"]}, {"id": 69, "cat": "c3", "unit": "c3_u2", "label": "選擇 單元2 #5", "navCode": "2-5", "answer": "D", "q": "下列何者不是影響柔軟度的因素？", "opts": ["關節", "肌肉", "韌帶", "身高"]}, {"id": 70, "cat": "c3", "unit": "c3_u3", "label": "選擇 單元3 #1", "navCode": "3-1", "answer": "D", "q": "以下哪種姿勢為水中自救的基本姿勢", "opts": ["自由式", "蛙式", "蝶式", "水母漂"]}, {"id": 71, "cat": "c3", "unit": "c3_u3", "label": "選擇 單元3 #2", "navCode": "3-2", "answer": "B", "q": "救溺五步「叫叫伸拋划」中的划，是指", "opts": ["拋擲漂浮物救人", "利用大型浮具划過去救人", "大聲呼救", "第一時間下水救人"]}, {"id": 72, "cat": "c3", "unit": "c3_u3", "label": "選擇 單元3 #3", "navCode": "3-3", "answer": "D", "q": "如遇溺水事件時，應立即撥打", "opts": ["110", "165", "113", "119"]}, {"id": 73, "cat": "c3", "unit": "c3_u3", "label": "選擇 單元3 #4", "navCode": "3-4", "answer": "D", "q": "溺水事件發生時，應盡量避免使用哪一種救溺方式？", "opts": ["使用器材", "大聲呼救", "拋出浮具", "親自下水"]}, {"id": 74, "cat": "c3", "unit": "c3_u3", "label": "選擇 單元3 #5", "navCode": "3-5", "answer": "A", "q": "水上安全標誌以藍色正方形標示的標誌，所代表的意思是？", "opts": ["允許標誌", "警告標誌", "禁止標誌"]}, {"id": 75, "cat": "c3", "unit": "c3_u4", "label": "選擇 單元4 #1", "navCode": "4-1", "answer": "C", "q": "下列哪一個項目不屬於短距離跑正式比賽項目？", "opts": ["100公尺", "200公尺", "800公尺", "400公尺"]}, {"id": 76, "cat": "c3", "unit": "c3_u4", "label": "選擇 單元4 #2", "navCode": "4-2", "answer": "B", "q": "在100公尺跑技術中，距離最長的階段為", "opts": ["起跑後加速階段", "中間快跑的階段", "起跑階段", "最後衝線階段"]}, {"id": 77, "cat": "c3", "unit": "c3_u4", "label": "選擇 單元4 #3", "navCode": "4-3", "answer": "D", "q": "4×100公尺接力跑項目，傳接棒需在＿＿＿接力區內進行。", "opts": ["15公尺", "20公尺", "25公尺", "30公尺"]}, {"id": 78, "cat": "c3", "unit": "c3_u4", "label": "選擇 單元4 #4", "navCode": "4-4", "answer": "A", "q": "下列哪一個起跑口令，並非短距離跑正式口令", "opts": ["準備", "預備", "鳴槍", "各就位"]}, {"id": 79, "cat": "c3", "unit": "c3_u4", "label": "選擇 單元4 #5", "navCode": "4-5", "answer": "D", "q": "傳接棒時，裁判依據什麼判定是否超出接力區？", "opts": ["傳棒者位置", "接棒者之軀幹", "接棒者之前腳掌", "接力棒位置"]}, {"id": 80, "cat": "c3", "unit": "c3_u5", "label": "選擇 單元5 #1", "navCode": "5-1", "answer": "B", "q": "籃球起源於1891年，由美國哪位博士設計？", "opts": ["麥可喬丹", "奈・史密斯", "喬治麥隆", "威廉・摩根"]}, {"id": 81, "cat": "c3", "unit": "c3_u5", "label": "選擇 單元5 #2", "navCode": "5-2", "answer": "A", "q": "籃球比賽延長賽中，每隊可請求幾次暫停？", "opts": ["1次", "2次", "3次", "無限次"]}, {"id": 82, "cat": "c3", "unit": "c3_u5", "label": "選擇 單元5 #3", "navCode": "5-3", "answer": "C", "q": "防守非持球者的強邊防守是以何為目標？", "opts": ["移動位置", "協助補位", "阻斷球線", "以上皆非"]}, {"id": 83, "cat": "c3", "unit": "c3_u5", "label": "選擇 單元5 #4", "navCode": "5-4", "answer": "B", "q": "弱邊防守是以何為目標？", "opts": ["移動位置", "協助補位", "阻斷球線", "以上皆是"]}, {"id": 84, "cat": "c3", "unit": "c3_u5", "label": "選擇 單元5 #5", "navCode": "5-5", "answer": "C", "q": "籃球三對三半場比賽，以先取得幾分者獲勝？", "opts": ["11分", "15分", "21分", "25分"]}, {"id": 85, "cat": "c3", "unit": "c3_u6", "label": "選擇 單元6 #1", "navCode": "6-1", "answer": "B", "q": "排球比賽當裁判鳴笛指示發球後，發球員必須在幾秒內將球發出？", "opts": ["5秒鐘", "8秒鐘", "10秒鐘", "15秒鐘"]}, {"id": 86, "cat": "c3", "unit": "c3_u6", "label": "選擇 單元6 #2", "navCode": "6-2", "answer": "A", "q": "關於排球發球規則，以下何者敘述正確？", "opts": ["只有一次拋球機會", "發球時間沒有限制", "發球區域沒有限制", "發球時對方可以攔網"]}, {"id": 87, "cat": "c3", "unit": "c3_u6", "label": "選擇 單元6 #3", "navCode": "6-3", "answer": "B", "q": "想要發出有效的肩上飄浮球必須使用哪個部位來擊球？", "opts": ["手指", "手掌", "手肘", "手臂"]}, {"id": 88, "cat": "c3", "unit": "c3_u6", "label": "選擇 單元6 #4", "navCode": "6-4", "answer": "B", "q": "在國際排球規則中，以下何者構成犯規失分的原因？", "opts": ["發球者於裁判鳴笛前發出球", "球連續觸及身體不同部位", "用踢球方式傳球", "移動傳球時步法凌亂"]}, {"id": 89, "cat": "c3", "unit": "c3_u6", "label": "選擇 單元6 #5", "navCode": "6-5", "answer": "A", "q": "高手傳球動作手的姿勢是雙手拇指與食指擺出何種形狀？", "opts": ["三角形", "正方形", "圓形"]}, {"id": 90, "cat": "c3", "unit": "c3_u7", "label": "選擇 單元7 #1", "navCode": "7-1", "answer": "C", "q": "羽球比賽發球者站於左發球區發球，他的分數可能是下列何者？", "opts": ["0分", "2分", "5分", "8分"]}, {"id": 91, "cat": "c3", "unit": "c3_u7", "label": "選擇 單元7 #2", "navCode": "7-2", "answer": "C", "q": "羽球比賽由先得幾分者獲勝一局？", "opts": ["6分", "11分", "21分", "30分"]}, {"id": 92, "cat": "c3", "unit": "c3_u7", "label": "選擇 單元7 #3", "navCode": "7-3", "answer": "A", "q": "正手預備擊高遠球時應由手腕後屈，擊球瞬間快速將手腕向前伸、甩將球擊出，其擊球點應在身體", "opts": ["額頭前上方", "額頭正上方", "額頭後上方"]}, {"id": 93, "cat": "c3", "unit": "c3_u7", "label": "選擇 單元7 #4", "navCode": "7-4", "answer": "C", "q": "羽球比賽規則中，雙方各勝一局，第三局由何者先發球？", "opts": ["第一局勝者", "裁判重新判決", "第二局勝者", "猜拳"]}, {"id": 94, "cat": "c3", "unit": "c3_u7", "label": "選擇 單元7 #5", "navCode": "7-5", "answer": "A", "q": "羽球比賽中，分數到達20平分時，以先連續獲得幾分領先者獲勝？", "opts": ["2分", "3分", "4分", "5分"]}, {"id": 95, "cat": "c3", "unit": "c3_u8", "label": "選擇 單元8 #1", "navCode": "8-1", "answer": "B", "q": "請問在壘球比賽中，何時離壘才合法？", "opts": ["投手持球時", "投手投出時", "捕手接球後"]}, {"id": 96, "cat": "c3", "unit": "c3_u8", "label": "選擇 單元8 #2", "navCode": "8-2", "answer": "A", "q": "投手於接住捕手來球後，須於幾秒內將球投出？", "opts": ["20秒", "15秒", "10秒"]}, {"id": 97, "cat": "c3", "unit": "c3_u8", "label": "選擇 單元8 #3", "navCode": "8-3", "answer": "C", "q": "壘球比賽時，請問防滑粉可以塗於下列何者？", "opts": ["手套", "壘球", "手掌", "衣服"]}, {"id": 98, "cat": "c3", "unit": "c3_u8", "label": "選擇 單元8 #4", "navCode": "8-4", "answer": "D", "q": "下列何者是壘球投球的正確姿勢？", "opts": ["投球動作手臂應沿大腿髖骨繞環", "身體應挺直做繞環", "繞環後擺時應側身成180度才做轉腰動作", "以上皆是"]}, {"id": 99, "cat": "c3", "unit": "c3_u8", "label": "選擇 單元8 #5", "navCode": "8-5", "answer": "C", "q": "下列何者是錯誤的離壘觀念？", "opts": ["低重心起跑動作", "投手投球瞬間才可離壘", "起跑動作重心太高"]}, {"id": 100, "cat": "c3", "unit": "c3_u9", "label": "選擇 單元9 #1", "navCode": "9-1", "answer": "C", "q": "啦啦隊隊員中，具備膽大、心細與自信心，使整個動作加分的隊員是？", "opts": ["底層", "保護", "上層"]}, {"id": 101, "cat": "c3", "unit": "c3_u9", "label": "選擇 單元9 #2", "navCode": "9-2", "answer": "C", "q": "啦啦隊實施技巧時的口令為何？", "opts": ["Ready–One–Two–Three–Four", "Ready–Five–Six–Seven–Eight", "Ready–One–Two–Down–Up", "Ready–One–Two–Up–Up"]}, {"id": 102, "cat": "c3", "unit": "c3_u9", "label": "選擇 單元9 #3", "navCode": "9-3", "answer": "A", "q": "下列啦啦隊的舞伴技巧中，有牌樓之稱的是", "opts": ["金字塔", "跨坐姿", "電梯姿", "站立姿"]}, {"id": 103, "cat": "c3", "unit": "c3_u9", "label": "選擇 單元9 #4", "navCode": "9-4", "answer": "D", "q": "競技啦啦隊比賽時間為", "opts": ["30秒", "1分鐘", "2分鐘", "3分鐘"]}, {"id": 104, "cat": "c3", "unit": "c3_u9", "label": "選擇 單元9 #5", "navCode": "9-5", "answer": "A", "q": "競技啦啦隊中的跨坐姿是屬於", "opts": ["2層1.5段", "1層1段", "2層2段", "2層2.5段"]}, {"id": 105, "cat": "c3", "unit": "c3_u10", "label": "選擇 單元10 #1", "navCode": "10-1", "answer": "D", "q": "下列哪一項不是拔河後退步進攻方式的優點？", "opts": ["空檔小", "易於攻守兼顧", "可掌握節奏", "體力消耗較大"]}, {"id": 106, "cat": "c3", "unit": "c3_u10", "label": "選擇 單元10 #2", "navCode": "10-2", "answer": "D", "q": "下列關於室內拔河比賽場地或器材的敘述何者為非？", "opts": ["比賽需在平坦的地面上舉行", "比賽拔河道總長為36公尺", "拔河繩長度不得短於33.5公尺", "比賽河道無規定範圍"]}, {"id": 107, "cat": "c3", "unit": "c3_u10", "label": "選擇 單元10 #3", "navCode": "10-3", "answer": "C", "q": "下列室內拔河比賽規定何者為非？", "opts": ["比賽沒有時間限制", "至少7人上場比賽", "握繩可以戴手套", "體重限制以上場8人總重做為限制"]}, {"id": 108, "cat": "c3", "unit": "c3_u10", "label": "選擇 單元10 #4", "navCode": "10-4", "answer": "C", "q": "在拔河比賽中，對方犯規滿幾次我方可直接獲勝？", "opts": ["1次", "2次", "3次", "4次"]}, {"id": 109, "cat": "c3", "unit": "c3_u10", "label": "選擇 單元10 #5", "navCode": "10-5", "answer": "C", "q": "室內拔河參賽時，雙手僅被允許使用何者方式來止滑？", "opts": ["使用手膠", "戴上手套", "使用樹酯黏膠", "利用衣服包住繩子"]}, {"id": 110, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #1", "navCode": "1", "answer": "B", "q": "體適能要素中的「身體組成」，主要是指下列何者在身體中所占的比例？", "opts": ["水分", "脂肪", "骨骼", "內臟器官"]}, {"id": 111, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #2", "navCode": "2", "answer": "C", "q": "身體組成將人體分為「脂肪」與「非脂肪」兩大部分，下列何者不屬於「非脂肪」的範疇？", "opts": ["肌肉與骨骼", "水分", "皮下油脂", "內臟器官"]}, {"id": 112, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #3", "navCode": "3", "answer": "A", "q": "脂肪在人體中具有哪些重要生理功能？", "opts": ["保護內臟、保持體溫恆定", "製造紅血球、強化關節軟骨", "加速神經傳導、擴大關節活動度", "增加肺活量、提升瞬間爆發力"]}, {"id": 113, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #4", "navCode": "4", "answer": "D", "q": "關於身體組成與健康的敘述，下列何者正確？", "opts": ["脂肪比例愈高代表身體組成愈佳", "脂肪含量高者較不易罹患高血壓", "只要節食不運動即可最健康地改善身體組成", "脂肪含量高者較容易罹患心血管疾病、高血壓、糖尿病與代謝失調等問題"]}, {"id": 114, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #5", "navCode": "5", "answer": "B", "q": "要有效且健康地改善身體組成，課本指出必須從事何種運動，若能配合「重量訓練」將更具效果？", "opts": ["高強度無氧短跑", "有氧運動", "單純靜態冥想", "爆發力投擲訓練"]}, {"id": 115, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #6", "navCode": "6", "answer": "C", "q": "依據課本公式，「消耗的總熱量（卡路里）」應如何計算？", "opts": ["基礎代謝率＋活動強度×運動消耗熱量", "基礎代謝率×運動消耗熱量＋活動強度", "基礎代謝率×活動強度＋運動消耗熱量", "（基礎代謝率＋運動消耗熱量）×活動強度"]}, {"id": 116, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #7", "navCode": "7", "answer": "A", "q": "柔軟度的訓練多是以伸展方式來進行，其訓練範圍與實施頻率原則為何？", "opts": ["範圍應包含全身關節，盡量每天實施", "僅針對下肢關節，每週實施一次", "僅針對核心肌群，每月實施一次", "僅於激烈比賽後實施即可"]}, {"id": 117, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #8", "navCode": "8", "answer": "D", "q": "關於「動態伸展」的操作方式與實例，下列敘述何者正確？", "opts": ["每個動作維持靜止 15～30 秒", "不可重複進行同一動作", "只適用於運動結束後的緩和階段", "每個動作操作 2×8 拍至 4×8 拍，如流行之有氧舞蹈涵蓋許多動態伸展元素"]}, {"id": 118, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #9", "navCode": "9", "answer": "B", "q": "下列哪一種伸展方式，是目前體適能專家視為「安全與較有效」的方式？", "opts": ["彈震式伸展", "靜態伸展", "負重衝擊伸展", "快速甩動伸展"]}, {"id": 119, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #10", "navCode": "10", "answer": "C", "q": "進行「靜態伸展」時，透過靜止姿勢或固定施壓的方式，每個動作應維持多久時間，使伸展部位肌群有緊繃感？", "opts": ["3～5 秒", "5～10 秒", "15～30 秒", "60～90 秒"]}, {"id": 120, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #11", "navCode": "11", "answer": "A", "q": "「柔軟度」是指身體關節與肌肉伸展可活動的最大範圍，課本指出影響柔軟度的因素包含下列哪一組？", "opts": ["關節、軟骨、肌肉、肌腱、韌帶與運動", "身高、體重、血型與視力", "肺活量、血紅素與心跳率", "飲食習慣、睡眠時數與氣溫"]}, {"id": 121, "cat": "c4", "unit": "c4_u1", "label": "第一標題 #12", "navCode": "12", "answer": "D", "q": "關於柔軟度檢測方式「坐姿體前彎」的操作規定，下列敘述何者正確？", "opts": ["主要測量上肢爆發力與平衡感", "檢測時必須穿著運動鞋進行", "雙腿膝蓋須保持微彎不可伸直", "脫鞋後雙腿腳跟底部與布尺 25 公分記號平齊，兩腳分開與肩同寬、膝蓋伸直、腳尖朝上"]}, {"id": 122, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #13", "navCode": "13", "answer": "A", "q": "救溺五步「叫、叫、伸、拋、划」中，第一個「叫」代表什麼？", "opts": ["大聲呼救", "呼叫 119、118、110、112", "利用延伸物救援", "拋送漂浮物救援"]}, {"id": 123, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #14", "navCode": "14", "answer": "B", "q": "救溺五步「叫、叫、伸、拋、划」中，第二個「叫」代表什麼？", "opts": ["大聲呼救引起路人注意", "呼叫 119、118、110、112 等單位求援", "叫喚溺者自己仰漂", "利用延伸物伸給溺者"]}, {"id": 124, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #15", "navCode": "15", "answer": "C", "q": "救溺五步「叫、叫、伸、拋、划」中，「伸」代表什麼？", "opts": ["伸手直接跳水拉人", "伸展四肢準備下水", "利用延伸物協助溺者", "將漂浮物遠遠拋出"]}, {"id": 125, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #16", "navCode": "16", "answer": "D", "q": "救溺五步「叫、叫、伸、拋、划」中，「拋」代表什麼？", "opts": ["拋開雜物立刻下水徒手救援", "利用竹竿樹枝伸向溺者", "乘坐大型浮具划過去", "拋送漂浮物給溺者"]}, {"id": 126, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #17", "navCode": "17", "answer": "B", "q": "救溺五步「叫、叫、伸、拋、划」中，「划」代表什麼？", "opts": ["直接徒手划水游向溺者", "利用大型浮具划過去救援", "在岸上劃定警戒範圍", "拋出繩索拉回溺者"]}, {"id": 127, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #18", "navCode": "18", "answer": "C", "q": "依教育部水域安全宣導圖示，救溺五步中第二個「叫（呼叫）」所對應可撥打的求援電話號碼包含下列哪一組？", "opts": ["104、105、117、165", "113、1922、1955、1999", "119、118、110、112", "119、110、165、1995"]}, {"id": 128, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #19", "navCode": "19", "answer": "A", "q": "依教育部水域安全宣導圖示，救溺五步中「伸（利用延伸物）」對應舉例的器材有哪些？", "opts": ["竹竿、樹枝", "球、繩、瓶", "船、浮木、保麗龍", "救生圈、救生浮標"]}, {"id": 129, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #20", "navCode": "20", "answer": "B", "q": "依教育部水域安全宣導圖示，救溺五步中「拋（拋送漂浮物）」對應舉例的物品有哪些？", "opts": ["竹竿、樹枝", "球、繩、瓶", "船、浮木", "救生浮標、保麗龍"]}, {"id": 130, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #21", "navCode": "21", "answer": "D", "q": "依教育部水域安全宣導圖示，救溺五步中「划（利用大型浮具划過去）」對應舉例的浮具包含下列何者？", "opts": ["竹竿、樹枝、繩索", "寶特瓶、排球、衣褲", "毛巾、雨傘、書包", "船、浮木、救生圈、救生浮標、保麗龍"]}, {"id": 131, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #22", "navCode": "22", "answer": "A", "q": "教育部水域安全宣導口訣「叫叫伸拋划」，緊接在後強調的核心安全觀念為何？", "opts": ["救溺先自保", "見義必勇為", "下水搶先機", "徒手最迅速"]}, {"id": 132, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #23", "navCode": "23", "answer": "C", "q": "關於水域安全宣導中的「救生 3 原則」，下列哪一項敘述錯誤？", "opts": ["岸上救生優於下水救生", "器材救生優於徒手救生", "個人救生優於團隊救生", "團隊救生優於個人救生"]}, {"id": 133, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #24", "navCode": "24", "answer": "B", "q": "水上安全小知識介紹的「仰漂」技巧，下列動作要領何者正確？", "opts": ["將氣吐盡、頭往前低、雙手抱胸", "深吸一口氣，頭往後仰，雙手向兩旁呈大字型，掌心向上，加重背部重力", "雙手高舉伸直併攏、掌心向下用力拍水", "雙腿劇烈踢水以維持頭部浮出水面"]}, {"id": 134, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #25", "navCode": "25", "answer": "D", "q": "水中發生「小腿抽筋自解」時，依據宣導圖示的正確處理步驟為何？", "opts": ["立即奮力踢水加速游回岸邊", "將頭仰高不動等待自然恢復", "雙手同時用力拍打大腿肌肉", "先吸大口氣埋頭，一手握住腳趾、另一手頂住膝關節，用力拉腳趾並輕輕按摩抽筋處"]}, {"id": 135, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #26", "navCode": "26", "answer": "A", "q": "在水域安全宣導的圖示分類中，「禁止游泳」與「禁止跳水」屬於哪一類標示？", "opts": ["禁止標示（紅圈斜線）", "允許標示（藍色方形）", "警告標示（黃色菱形）", "指示標示（綠色圓形）"]}, {"id": 136, "cat": "c4", "unit": "c4_u2", "label": "第一標題 #27", "navCode": "27", "answer": "C", "q": "在水域安全宣導的黃色菱形警告標示中，包含下列哪三個警示項目？", "opts": ["游泳、潛水、衝浪", "禁止游泳、禁止跳水、禁止垂釣", "小心暗流、小心水母、水深危險", "注意防曬、注意雷擊、注意抽筋"]}, {"id": 137, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #28", "navCode": "28", "answer": "B", "q": "田徑運動是由遠古時期人類哪三項基本生活能力演變而成，並分為田賽與徑賽兩大類？", "opts": ["游、爬、舉", "跑、跳、擲", "推、拉、踢", "走、蹲、攀"]}, {"id": 138, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #29", "navCode": "29", "answer": "A", "q": "關於田徑運動「田賽」與「徑賽」的測量單位區分，下列何者正確？", "opts": ["田賽以距離為測量單位，徑賽以時間為測量單位", "田賽以時間為測量單位，徑賽以距離為測量單位", "田賽與徑賽皆以時間為測量單位", "田賽以分數為測量單位，徑賽以重量為測量單位"]}, {"id": 139, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #30", "navCode": "30", "answer": "D", "q": "下列哪一項運動項目屬於「田賽」，而非「徑賽」？", "opts": ["跨欄跑", "馬拉松", "競走", "跳高與投擲"]}, {"id": 140, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #31", "navCode": "31", "answer": "C", "q": "短距離跑自西元前哪一年第一屆古希臘奧林匹克運動會發展至今，是最古老的運動項目之一，也是訓練「速度」最有效的運動？", "opts": ["西元前 1896 年", "西元前 500 年", "西元前 776 年", "西元前 336 年"]}, {"id": 141, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #32", "navCode": "32", "answer": "B", "q": "根據課本引用「跑者廣場」之資料，僅 2023 年全臺的路跑賽事就有四百多場，平均每週約有多少場比賽？", "opts": ["約 2 場", "約 8 場", "約 20 場", "約 40 場"]}, {"id": 142, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #33", "navCode": "33", "answer": "A", "q": "依據課本國內與世界田徑紀錄表，男子 100 公尺世界紀錄保持人尤賽恩・博爾特（Usain Bolt）於 2009 年德國柏林創下的成績為何？", "opts": ["9 秒 58", "10 秒 11", "11 秒 22", "20 秒 33"]}, {"id": 143, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #34", "navCode": "34", "answer": "D", "q": "依據課本國內紀錄表，下列哪一位選手保持我國男子 100 公尺（10 秒 11）與 200 公尺（20 秒 33）全國紀錄？", "opts": ["陳傑", "魏泰陞", "王偉旭", "楊俊瀚"]}, {"id": 144, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #35", "navCode": "35", "answer": "C", "q": "關於 4×100 公尺接力的起跑方式，下列敘述何者正確？", "opts": ["四棒皆採用站立式起跑", "四棒皆採用蹲踞式起跑", "第一棒須持棒採用蹲踞式起跑（要領同 200 公尺起跑），後三棒採用站立式起跑", "第一、三棒採蹲踞式起跑，第二、四棒採站立式起跑"]}, {"id": 145, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #36", "navCode": "36", "answer": "B", "q": "4×100 公尺接力之傳接棒必須在多長的接力區內完成，並以何者判定成功與否？", "opts": ["20 公尺；以傳棒者雙腳位置判定", "30 公尺；以接力棒位置判定", "30 公尺；以接棒者軀幹位置判定", "40 公尺；以接棒者雙腳位置判定"]}, {"id": 146, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #37", "navCode": "37", "answer": "A", "q": "4×100 公尺接力比賽勝負往往在不到 1 秒之間，目前主要採用何種傳接棒方式以節省距離上的損失，且通常不換手？", "opts": ["下壓式", "上挑式", "背後繞傳式", "雙手拋接式"]}, {"id": 147, "cat": "c4", "unit": "c4_u3", "label": "第一標題 #38", "navCode": "38", "answer": "D", "q": "在 4×100 公尺接力採不換手傳接棒時，各棒次的持棒手與跑道位置配置為何？", "opts": ["第一、二棒右手持棒沿內側跑；第三、四棒左手持棒沿外側跑", "第一、三棒左手持棒沿外側跑；第二、四棒右手持棒沿內側跑", "四棒皆以右手持棒沿跑道正中央跑", "第一、三棒以右手持棒沿跑道內側跑；第二、四棒以左手持棒沿跑道外側跑"]}, {"id": 148, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #39", "navCode": "39", "answer": "B", "q": "籃球運動起源於西元哪一年？", "opts": ["西元 1881 年", "西元 1891 年", "西元 1901 年", "西元 1911 年"]}, {"id": 149, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #40", "navCode": "40", "answer": "C", "q": "籃球運動的發源地點位於下列何處？", "opts": ["英國倫敦大學體育館", "美國紐約市中央公園", "美國麻薩諸塞州（Massachusetts）春田市基督教青年會", "加拿大溫哥華社區體育中心"]}, {"id": 150, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #41", "navCode": "41", "answer": "A", "q": "籃球運動是由當時擔任體育指導老師的哪一位博士運用巧思所發明？", "opts": ["奈・史密斯（Naismith）博士", "摩根（Morgan）博士", "古柏坦（Coubertin）男爵", "布朗（Brown）博士"]}, {"id": 151, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #42", "navCode": "42", "answer": "D", "q": "課本指出，現階段一般籃球運動愛好者通常以何種形式作為主要活動？", "opts": ["全場五對五正式聯賽", "全場一對一折返賽", "罰球線定點投籃賽", "半場三對三比賽"]}, {"id": 152, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #43", "navCode": "43", "answer": "B", "q": "在排球實際比賽中，「修正高手傳球」除了傳球給攻擊手扣球外，面對哪一種發球時亦是必備的接發球技術？", "opts": ["低弧度滾地球", "高度、速度、角度變化大的飄浮發球", "界外失誤發球", "觸地反彈發球"]}, {"id": 153, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #44", "navCode": "44", "answer": "A", "q": "排球「修正高手傳球」準備接球動作要領中，下肢力量應集中在何處？", "opts": ["腳掌前段", "腳跟後緣", "膝關節外側", "腳踝內側"]}, {"id": 154, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #45", "navCode": "45", "answer": "C", "q": "依據課本畫線重點，進行排球「修正高手傳球」動作時，支撐腳位置與手指形狀應如何擺放？", "opts": ["支撐腳在右腳伸直，雙手握拳相靠", "雙腳併攏站直，十指完全併攏朝前", "支撐腳在左腳並屈膝，雙手拇指與食指擺出小三角形", "支撐腳在左腳墊腳尖，雙手掌心緊貼胸口"]}, {"id": 155, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #46", "navCode": "46", "answer": "D", "q": "進行排球「修正高手傳球」時，關於雙肘高度、手心位置與視線要領，下列敘述何者正確？", "opts": ["雙肘須緊貼肋骨低於肩膀，手心平放於下巴下方", "雙肘完全打直高舉，視線直視地面", "雙肘置於胸前交叉，視線盯住對手球衣", "雙肘屈肘微開呈大三角形且不得低於肩膀，手心呈現圓球狀置於額頭前上方，視線從手指間看著球準備迎球"]}, {"id": 156, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #47", "navCode": "47", "answer": "B", "q": "排球修正高手傳球的「力量來源」傳遞順序為何？", "opts": ["僅靠手腕與指尖瞬間彈力發力", "由後腳推蹬伸膝傳遞給腰，重心由後腳往前腳帶動，通過肩膀、直肘延伸至手腕加速，由拇指與食指控制球體", "由前腳向後蹬地，再以雙肘向外張開推球", "原地跳起滯空後，純粹以腰部旋轉甩出"]}, {"id": 157, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #48", "navCode": "48", "answer": "C", "q": "關於「棒球」與「壘球」離壘規則的根本差異，下列敘述何者正確？", "opts": ["兩者投手皆可牽制，跑者皆可提前離壘", "兩者投手皆不可牽制，跑者皆須等球落地才能離壘", "棒球投手可以牽制且跑者可提前離壘；壘球投手不能牽制，跑者必須在投手投出球瞬間才能離壘", "壘球投手可以牽制且跑者可提前離壘；棒球投手不能牽制"]}, {"id": 158, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #49", "navCode": "49", "answer": "A", "q": "壘球離壘動作要領中，預備姿勢與重心轉移應如何配合投手節奏？", "opts": ["左腳腳跟踩壘、右腳在後，隨投球節奏重心由前腳移至後腳，當投手手臂繞至臀部位置時上身前傾準備起跑", "右腳腳尖踩壘、左腳在前，重心全程固定於前腳不動", "雙腳同時踩在壘包正上方，待球進入捕手手套再起跑", "背對投手站立，重心由後腳移至前腳"]}, {"id": 159, "cat": "c4", "unit": "c4_u4", "label": "第一標題 #50", "navCode": "50", "answer": "D", "q": "壘球離壘起跑時，步幅特色及起跑後的判斷動作應為下列何者？", "opts": ["跨出 1 大步後立即全力滑壘", "大步幅慢速起跑約 5 至 6 步，背對打者觀察外野", "原地碎步踏步不前進，直到球擊出界外", "步幅小而快速起跑約 2 至 3 步，身體朝向打者方向、重心降低，判斷擊出之球或捕手是否牽制以決定返壘或推進"]}, {"id": 160, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #51", "navCode": "51", "answer": "B", "q": "依 FIBA 國際籃球 5×5 規則，正規比賽時間與勝負判定方式為何？", "opts": ["每節 12 分鐘共 4 節，先得 100 分者勝", "每節 10 分鐘共 4 節，四節合計總分高者勝（非搶分制）", "分上下半場各 20 分鐘，先達 21 分者勝", "每節 10 分鐘共 4 節，平手時採 Deuce 連得 2 分勝"]}, {"id": 161, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #52", "navCode": "52", "answer": "A", "q": "FIBA 5×5 籃球賽中，關於跳球與球權輪替規定，下列何者正確？", "opts": ["僅第一節開賽跳球，其餘跳球改採輪替發界外球（以首節未得球權方優先）", "每一節開賽都必須於中圈重新跳球", "比賽中任何爭球皆由裁判於跳球圈跳球決定", "以擲硬幣取代第一節開賽跳球"]}, {"id": 162, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #53", "navCode": "53", "answer": "C", "q": "FIBA 5×5 籃球比賽的暫停次數規定為何？", "opts": ["上半場 3 次、下半場 2 次，未使用可累積至下半場", "上下半場各 3 次，延長賽無暫停", "上半場 2 次、下半場 3 次（第 4 節最後 2 分鐘最多 2 次），未使用不得挪用，每次延長賽 1 次", "全場共 7 次可自由於四節與延長賽任意分配"]}, {"id": 163, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #54", "navCode": "54", "answer": "D", "q": "關於 FIBA 5×5「24 秒進攻時鐘」規則，下列敘述何者正確？", "opts": ["只要球碰觸籃板即算合法重置 24 秒", "進攻隊投籃碰籃圈未進且自行搶回球權，時鐘歸零重計 24 秒", "未在 24 秒內進球即判技術犯規", "投籃須碰籃圈才無違例，僅碰籃板或未碰籃圈違例；未中籃但原進攻隊重獲球權時，時間回歸 14 秒"]}, {"id": 164, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #55", "navCode": "55", "answer": "B", "q": "FIBA 5×5 籃球規則中，有關「3 秒、5 秒、8 秒」違例的對應敘述，下列何者錯誤？", "opts": ["3 秒指進攻球員不得於對方禁區停留超過 3 秒", "5 秒僅指發界外球時限，持球時不受時間限制", "受近身一臂距離壓迫時，持球 5 秒內須運球、傳球或投籃", "8 秒指球隊在後場控制球後須於 8 秒內推進過半場"]}, {"id": 165, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #56", "navCode": "56", "answer": "A", "q": "在籃球規則中，裁判比出「T」字手勢代表下列哪一種特殊犯規？", "opts": ["技術犯規", "走步違例", "二次運球違例", "進攻三秒違例"]}, {"id": 166, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #57", "navCode": "57", "answer": "C", "q": "下列何者屬於籃球「違例」而非「特殊犯規」？", "opts": ["技術犯規", "違反運動道德犯規", "走步與二次運球", "奪權犯規"]}, {"id": 167, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #58", "navCode": "58", "answer": "D", "q": "NBA 與 FIBA 5×5 國際規則在單節比賽時間上的差異為何？", "opts": ["NBA 每節 8 分鐘，FIBA 每節 10 分鐘", "NBA 每節 10 分鐘，FIBA 每節 12 分鐘", "兩者皆為每節 10 分鐘", "NBA 每節 12 分鐘，FIBA 每節 10 分鐘"]}, {"id": 168, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #59", "navCode": "59", "answer": "B", "q": "FIBA 三對三（3×3）籃球比賽的勝負條件與單場時間為何？", "opts": ["單場 15 分鐘，先得 15 分者勝", "單場 10 分鐘，先得 21 分或時間終了分數高者勝", "分兩節各 10 分鐘，總分高者勝", "無時間限制，先得 11 分者勝"]}, {"id": 169, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #60", "navCode": "60", "answer": "A", "q": "FIBA 3×3 籃球賽設有投籃時鐘時，每次進攻的投籃時限為幾秒？", "opts": ["12 秒", "14 秒", "20 秒", "24 秒"]}, {"id": 170, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #61", "navCode": "61", "answer": "C", "q": "FIBA 3×3 籃球賽於正規時間結束雙方平手時，加時賽應如何進行並決定勝負？", "opts": ["立即續打 5 分鐘延長賽", "雙方派代表輪流罰球決勝", "休息 1 分鐘後進入加時賽，先得 2 分者獲勝", "休息 2 分鐘後進入加時賽，先得 5 分者獲勝"]}, {"id": 171, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #62", "navCode": "62", "answer": "D", "q": "FIBA 3×3 籃球賽如何決定開賽球權？", "opts": ["中圈跳球", "罰球線投籃比準", "猜拳決定", "擲硬幣決定"]}, {"id": 172, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #63", "navCode": "63", "answer": "B", "q": "FIBA 3×3 標準比賽場地尺寸及報名人數規定為何？", "opts": ["寬 18m×長 9m；報名 5 人（場上 3 人、替補 2 人）", "寬 15m×長 11m（或傳統球場半場）；報名 4 人（場上 3 人、替補 1 人）", "寬 28m×長 15m；報名 6 人（場上 3 人、替補 3 人）", "寬 12m×長 10m；僅限報名 3 人不得替補"]}, {"id": 173, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #64", "navCode": "64", "answer": "A", "q": "關於 FIBA 3×3 場地標線規格，下列何者正確？", "opts": ["罰球線 5.8m、2 分弧距籃架 6.75m，籃下設無撞人半圓", "罰球線 4.5m、2 分弧距籃架 7.24m，籃下無半圓", "罰球線 6.75m、2 分弧距籃架 5.8m", "投籃時鐘須懸掛於觀眾席上方不得裝於防撞墊內"]}, {"id": 174, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #65", "navCode": "65", "answer": "C", "q": "FIBA 3×3 籃球比賽的計分方式為何？", "opts": ["弧內 2 分、弧外 3 分、罰球 1 分", "弧內 1 分、弧外 3 分、罰球 1 分", "弧內 1 分、弧外 2 分、罰球 1 分", "所有進球皆計 1 分"]}, {"id": 175, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #66", "navCode": "66", "answer": "B", "q": "FIBA 3×3 每次得分後，攻守轉換應如何繼續比賽？", "opts": ["得分隊繼續發底線球進攻", "對方球隊須將球運球或傳球至圓弧外始可繼續進攻", "由裁判將球交給對隊於罰球線開球", "直接於籃下原地起跳補籃即可得分"]}, {"id": 176, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #67", "navCode": "67", "answer": "D", "q": "FIBA 3×3 中，若球隊發生「進攻犯規」，裁判應如何判罰？", "opts": ["直接判給對手 2 次罰球", "判給對手 1 次罰球並保留球權", "不計入團隊犯規次數僅口頭警告", "不罰球，僅累計犯規並轉換球權"]}, {"id": 177, "cat": "c5", "unit": "c5_u1", "label": "第二標題 #68", "navCode": "68", "answer": "A", "q": "FIBA 3×3 團隊犯規進入加罰門檻後，第 7–9 次與第 10 次以上團犯的罰則分別為何？", "opts": ["第 7、8、9 次判 2 罰；達 10 次以上判 2 罰＋球權", "第 7、8、9 次判 1 罰；達 10 次以上判 2 罰", "第 5 次起即判 2 罰＋球權", "全場無論團犯次數，防守犯規一律僅判 1 罰"]}, {"id": 178, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #69", "navCode": "69", "answer": "C", "q": "六人制排球採每球得分制，前四局與第五局（決勝局）各先達幾分者獲勝？", "opts": ["前四局 21 分、第五局 11 分", "前四局 25 分、第五局 25 分", "前四局 25 分、第五局 15 分", "前四局 15 分、第五局 10 分"]}, {"id": 179, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #70", "navCode": "70", "answer": "B", "q": "排球比賽進入 Deuce（前四局 24 平、第五局 14 平）時，獲勝條件為何？", "opts": ["先得下一分者即獲勝", "須連續領先對手 2 分者獲勝", "上限 30 分先達者勝", "改採發球比準決定勝負"]}, {"id": 180, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #71", "navCode": "71", "answer": "A", "q": "六人制排球標準比賽場地長寬，以及前場（攻擊區）與後場的縱深分別為何？", "opts": ["全長 18m×寬 9m；前場攻擊線距中線 3m、後場 6m", "全長 16m×寬 8m；前場 2m、後場 6m", "全長 20m×寬 10m；前場 4m、後場 6m", "全長 18m×寬 9m；前場 4.5m、後場 4.5m"]}, {"id": 181, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #72", "navCode": "72", "answer": "D", "q": "排球網高以球網中央高度為準，男子組、女子組網高與兩側球柱高度分別為何？", "opts": ["男 2.24m、女 2.43m、柱 2.55m", "男 2.55m、女 2.43m、柱 2.60m", "男 2.40m、女 2.20m、柱 2.50m", "男 2.43m、女 2.24m、柱 2.55m"]}, {"id": 182, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #73", "navCode": "73", "answer": "B", "q": "排球球網的標準寬度與長度（含標誌帶外延伸）分別為何？", "opts": ["寬 1.5m、長 9m", "寬 1m、長 9.5–10m（標誌帶外各 25–50cm）", "寬 0.8m、長 11m", "寬 1.2m、長 8.5–9m"]}, {"id": 183, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #74", "navCode": "74", "answer": "C", "q": "排球球網上下緣之雙面白色帆布「水平帶」，其寬度規格為何？", "opts": ["上寬 5cm、下寬 7cm", "上下皆寬 5cm", "上寬 7cm、下寬 5cm", "上寬 10cm、下寬 10cm"]}, {"id": 184, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #75", "navCode": "75", "answer": "A", "q": "垂直懸掛於排球網兩側邊線正上方的白色「標誌帶」，其尺寸規格為何？", "opts": ["寬 5cm、長 1m（100cm），視為球網一部分", "寬 10cm、長 1.8m", "寬 7cm、長 80cm", "寬 3cm、長 1.2m"]}, {"id": 185, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #76", "navCode": "76", "answer": "D", "q": "關於排球「標誌竿」的材質、尺寸與功能，下列敘述何者正確？", "opts": ["木質材質、長 1.5m、凸出網頂 50cm", "鐵製材質、長 2.0m、純白色", "長 1.8m、直徑 20mm、每 20cm 黑白相間", "玻璃纖維韌性材質，長 1.8m、直徑 10mm，懸於標誌帶外緣、凸出網頂 80cm，每 10cm 紅白相間，界定有效穿越空間"]}, {"id": 186, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #77", "navCode": "77", "answer": "B", "q": "排球發球時，關於「拋球次數」的規定，下列何者正確？", "opts": ["可無限次重新拋球直到滿意", "僅允許拋起或離手 1 次，但向地上運球或雙手移傳是允許的", "禁止向地上運球且最多可拋球 2 次", "發球前不得將球在雙手間移動"]}, {"id": 187, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #78", "navCode": "78", "answer": "C", "q": "排球發球員於第一裁判鳴笛後，須在幾秒內將球擊出？若於鳴笛前即發球應如何判決？", "opts": ["5 秒內；直接判對方得分", "10 秒內；發球有效繼續比賽", "8 秒內；鳴笛前發球無效須重發", "12 秒內；判技術犯規"]}, {"id": 188, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #79", "navCode": "79", "answer": "A", "q": "關於排球發球的「攔網與觸網」規定，下列何者正確？", "opts": ["對方發球時不准攔網；發球飛躍球網時可以觸網", "對方發球時可以直接攔網；發球不可觸網", "發球觸網即判發球失誤換權", "對方發球只要球高於網頂即可起跳攔網"]}, {"id": 189, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #80", "navCode": "80", "answer": "D", "q": "排球發球瞬間，雙方球隊的站位規定為何？", "opts": ["雙方皆可完全自由站位不受輪轉限制", "發球隊須依輪轉站位，接發球隊可自由站位", "僅自由球員須依輪轉站位", "接發球隊須依輪轉順序站位；發球隊除發球員外可自由站位"]}, {"id": 190, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #81", "navCode": "81", "answer": "B", "q": "排球規則中為防止「遮蔽發球」，發球隊球員於發球時禁止做出何種動作，直到球通過球網？", "opts": ["禁止彎腰低頭", "禁止將手高舉過頭", "禁止站在後場區域", "禁止與隊友並排對話"]}, {"id": 191, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #82", "navCode": "82", "answer": "A", "q": "排球發球瞬間，關於發球員「踩線」之規定為何？", "opts": ["應於發球有效區內擊球，且擊球時不可踩踏底線", "雙腳可以踩在底線上但不可跨入場內", "起跳發球時單腳可踩線", "僅在決勝局嚴格抓踩線"]}, {"id": 192, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #83", "navCode": "83", "answer": "C", "q": "排球比賽中，球於擊球瞬間短暫停留於擊球部位稱為「持球」，而連續觸球兩次或球連續觸及身體不同部位稱為「連擊」。發生這兩種違例時應如何判決？", "opts": ["重打該球不計分", "僅口頭警告一次", "判對方得 1 分並取得發球權", "扣除己方已得 1 分"]}, {"id": 193, "cat": "c5", "unit": "c5_u2", "label": "第二標題 #84", "navCode": "84", "answer": "D", "q": "關於排球「自由球員（Libero）」的敘述，下列何者正確？", "opts": ["須穿著與隊友完全相同顏色之球衣", "專責前排網前攔網與快攻扣球", "可不受限制於前排高於網頂位置完成攻擊", "穿著對比色球衣、專責後排防守與接發球替換，受專屬替換與攻擊限制規範"]}, {"id": 194, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #85", "navCode": "85", "answer": "B", "q": "羽球正規比賽的基本局數與次局先發權規定為何？", "opts": ["五局三勝制，由輸掉前局者次局先發球", "三局二勝制、每球得分，贏得該局者在次局比賽時首先發球", "一局定勝負，每 5 分互換發球權", "三局二勝制，每局開賽前皆重新擲幣決發球權"]}, {"id": 195, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #86", "navCode": "86", "answer": "A", "q": "羽球課本現行「21 分制」的 Deuce 與封頂得分規則為何？", "opts": ["20 平須連得 2 分勝；29 平時先達第 30 分者獲勝", "20 平先得第 21 分者直接勝", "20 平連得 2 分勝，無上限封頂", "19 平須連得 2 分，24 平搶 25 分"]}, {"id": 196, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #87", "navCode": "87", "answer": "C", "q": "課堂黑板筆記強調的羽球「15 分新制」（BWF 2026 年通過、預計 2027 年生效），其 Deuce 與封頂得分規則為何？", "opts": ["14 平先達 15 分直接勝", "14 平須連得 2 分，19 平搶 20 分", "14 平須連得 2 分，20 平先達第 21 分者勝", "14 平須連得 2 分，無上限封頂"]}, {"id": 197, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #88", "navCode": "88", "answer": "D", "q": "依課堂資料查證，世界羽聯（BWF）於 2026 年試行何種比賽時間限制措施？", "opts": ["12 秒發球倒數", "15 秒換邊倒數", "20 秒回擊計時", "25 秒回合間隔計時"]}, {"id": 198, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #89", "navCode": "89", "answer": "B", "q": "羽球發球時，發球者與接發球者的站位方向與腳部規定為何？", "opts": ["站於同側發球區，發球瞬間可助跑起跳", "站於對角線發球區，雙方雙腳須固定不得移動且部分觸地，亦不得踩觸界線直到完成發球", "接發球者可踩在界線上等待", "發球者單腳離地不踩線即屬合法"]}, {"id": 199, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #90", "navCode": "90", "answer": "A", "q": "羽球單打比賽中，當發球者目前得分為「0 分或偶數」時，應站於哪一側發球區發球？", "opts": ["右發球區", "左發球區", "中線正上方", "由發球者自行選擇左右區"]}, {"id": 200, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #91", "navCode": "91", "answer": "C", "q": "羽球單打比賽中，若發球者得分為「7 分（奇數）」，應站於何處發球？", "opts": ["右發球區", "後場底線外", "左發球區", "前發球線前方"]}, {"id": 201, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #92", "navCode": "92", "answer": "D", "q": "羽球比賽進行中，若發現發球位置站錯或換邊錯誤，應依據何種原則處理？", "opts": ["取消該局所有分數重新開始", "扣除站錯方 2 分再繼續比賽", "待該局結束再行更正", "立即更正為正確位置，並保留原已獲得的分數"]}, {"id": 202, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #93", "navCode": "93", "answer": "B", "q": "依羽球最新發球高度限制，擊球瞬間整個羽球必須在地面量起多少高度以下？", "opts": ["1.05 公尺（105 公分）", "1.15 公尺（115 公分）", "1.25 公尺（125 公分）", "1.55 公尺（155 公分）"]}, {"id": 203, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #94", "navCode": "94", "answer": "A", "q": "若場地未設 115 公分發球高度測量裝置，羽球發球高度的替代判定標準為何？", "opts": ["腰部（最低肋骨最下緣）以下", "肩膀高度以下", "胸口正中央以下", "膝蓋高度以下"]}, {"id": 204, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #95", "navCode": "95", "answer": "C", "q": "羽球規則改以「115 公分」作為發球統一高度標準的原因，以及發球高低對球路的影響為何？", "opts": ["因球網高度調降；發球愈低愈具攻擊性", "為增加比賽失誤率；發球愈高弧線愈高", "因選手身材高矮不一故訂統一標準；發球愈高球路愈平愈具攻擊性，愈低則弧線高易遭撲球", "僅為了配合電視轉播鏡頭角度"]}, {"id": 205, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #96", "navCode": "96", "answer": "D", "q": "羽球發球擊球瞬間，關於「球拍角度」的合法限制為何？", "opts": ["拍頭必須高於拍柄呈上揚角度", "拍桿須與地面完全平行", "拍柄須朝向上方反手下壓", "球拍底部（拍柄）必須朝向下方，且整個拍頭要低於拍柄"]}, {"id": 206, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #97", "navCode": "97", "answer": "A", "q": "羽球比賽中，下列何種情況會被判定為「過網擊球犯規」？", "opts": ["對方來球仍在對方場區上方、尚未越過球網至己方空間時，將球拍伸過球網擊球", "球已飛過球網進入己方空間後起跳殺球", "球位於球網正上方時擊球，擊中後拍頭隨勢過網且未觸網", "在後場擊出高遠球"]}, {"id": 207, "cat": "c5", "unit": "c5_u3", "label": "第二標題 #98", "navCode": "98", "answer": "B", "q": "羽球球員於球位於「球網正上方或己方空間」時合法擊中球，隨後因揮拍「隨勢動作」導致球拍越過球網上空（但未觸網），裁判應如何判定？", "opts": ["判定過網擊球犯規失分", "不算犯規，比賽繼續", "判該球無效重打", "給予黃牌警告"]}, {"id": 208, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #99", "navCode": "99", "answer": "C", "q": "現行桌球比賽採每球得分制，每局先達到幾分者贏得該局？", "opts": ["15 分", "21 分", "11 分", "25 分"]}, {"id": 209, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #100", "navCode": "100", "answer": "A", "q": "桌球比賽比數達到 10 比 10 平分進入 Deuce 時，勝負規則為何？", "opts": ["任一方須連續領先 2 分始獲勝，且無上限封頂", "先達第 11 分者直接獲勝", "打到 14 平時先達 15 分者勝", "改採每人發 5 球決勝"]}, {"id": 210, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #101", "navCode": "101", "answer": "D", "q": "依桌球發球核心規範，發球前「持球方式」應符合下列哪一項要求？", "opts": ["以手指緊夾球體防止滾動", "半握拳將球包覆於掌中", "將球放置於球拍拍面上直接拋起", "球須靜止置於張開且平放的持球手掌心上"]}, {"id": 211, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #102", "navCode": "102", "answer": "B", "q": "桌球發球開始至拋球前，持球手與球的位置必須在何處？", "opts": ["低於桌面水平面且於端線前方", "高於比賽檯面水平面且在端線後方", "貼齊桌面且於球桌側面", "只要在身體前方任何高度皆可"]}, {"id": 212, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #103", "navCode": "103", "answer": "C", "q": "桌球發球時，持球手必須將球近乎垂直向上拋起至少多少公分？", "opts": ["10 公分", "12 公分", "16 公分", "25 公分"]}, {"id": 213, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #104", "navCode": "104", "answer": "A", "q": "關於桌球發球的「拋球軌跡」與「擊球時機」，下列何者正確？", "opts": ["須維持直上直下且不帶旋轉，並待球自最高點開始下降後方可揮拍擊球", "可斜向拋往胸前並帶強烈下旋，於上升過程提早擊球", "可不拋球直接由掌心推擊過網", "球拋起後須在球桌己方彈跳一次再揮拍"]}, {"id": 214, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #105", "navCode": "105", "answer": "D", "q": "桌球發球規則嚴格「禁止遮擋視線」，其規範內容為何？", "opts": ["僅禁止於決賽時使用身體遮擋", "允許用非持拍手臂短暫擋住球體增加隱蔽性", "僅禁止使用寬鬆衣物遮擋，身體側轉則不受限", "自球離手至擊球瞬間，不得以身體、衣物或非持拍手臂遮擋球體，確保接發球員能清楚看見球與拍面接觸"]}, {"id": 215, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #106", "navCode": "106", "answer": "B", "q": "相較於排球（8 秒發球）或籃球（24 秒進攻），桌球在一般比賽中的「單球發球倒數」規定為何？", "opts": ["每球限時 5 秒內發球", "一般比賽未設單球發球倒數計時器，但比賽須維持連續進行", "每球限時 8 秒內發球", "每球限時 20 秒內發球"]}, {"id": 216, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #107", "navCode": "107", "answer": "C", "q": "依國際桌總（ITTF）規則，單局進行滿幾分鐘且雙方得分總和未達幾分時，將啟動「輪換發球法（Expedite System）」？", "opts": ["滿 5 分鐘且合計未達 10 分", "滿 8 分鐘且合計未達 15 分", "滿 10 分鐘且合計未達 18 分", "滿 15 分鐘且合計未達 20 分"]}, {"id": 217, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #108", "navCode": "108", "answer": "A", "q": "若桌球單局進行滿 10 分鐘時，雙方比數為「9 比 9」，是否會啟動輪換發球法？", "opts": ["不會，因雙方得分總和已達 18 分", "會，只要滿 10 分鐘一律強制啟動", "會，因為雙方平手", "改由裁判擲幣直接結束該局"]}, {"id": 218, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #109", "navCode": "109", "answer": "D", "q": "桌球啟動「輪換發球法」後，雙方輪流各發 1 球，若接發球方合法回擊達幾次，即直接判由接發球方得分？", "opts": ["8 次", "10 次", "12 次", "13 次"]}, {"id": 219, "cat": "c5", "unit": "c5_u4", "label": "第二標題 #110", "navCode": "110", "answer": "B", "q": "國際桌總訂定「輪換發球法（Expedite System）」的主要目的為何？", "opts": ["增加發球方的旋轉優勢", "防止雙方消極拖延比賽時間", "強制球員改以直拍握法", "取消 Deuce 制度"]}, {"id": 220, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #111", "navCode": "111", "answer": "C", "q": "正規壘球比賽的局數與平手處理方式為何？", "opts": ["正規 9 局制，平手直接和局", "正規 5 局制，有 Deuce 制度", "正規 7 局制、無 Deuce，七局總分平手時進入延長賽", "正規 7 局制，先得 10 分即結束"]}, {"id": 221, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #112", "navCode": "112", "answer": "A", "q": "壘球投手接獲捕手回傳球後，須於幾秒內將球投出？投球前持球靜止停留時間應為幾秒？", "opts": ["20 秒內投出；靜止停留 2–5 秒", "12 秒內投出；靜止停留 1 秒", "30 秒內投出；靜止停留 5–10 秒", "無時間限制；不須靜止"]}, {"id": 222, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #113", "navCode": "113", "answer": "D", "q": "關於壘球投手的合法投球動作規範，下列敘述何者錯誤？", "opts": ["手掌須低於臀部繞環 1 圈", "軸心腳須持續接觸投手板", "開始投球動作後不得中途停頓", "投手可隨時做假動作牽制一壘跑壘員"]}, {"id": 223, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #114", "navCode": "114", "answer": "B", "q": "壘球比賽投手練投的時限與球數規定為何？", "opts": ["每局皆限 2 分鐘 8 球", "首局或換投限 1 分鐘 5 球；第 2 局起限 1 分鐘 3 球（時間將屆或超時限再投 1 球）", "首局限 1 分鐘 3 球；第 2 局起限 1 分鐘 5 球", "僅首局可練投，第 2 局起禁止練投"]}, {"id": 224, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #115", "navCode": "115", "answer": "C", "q": "正規七局壘球比賽中，防守方暫停（教練上投手丘等）最多限幾次？超過次數時應如何處理？", "opts": ["限 2 次；超次判對方得 1 分", "限 5 次；超次口頭警告", "限 3 次；超過次數須強迫更換投手", "無次數限制"]}, {"id": 225, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #116", "navCode": "116", "answer": "A", "q": "壘球規則中關於「故意四壞球」與「投手圈內持球」的規定，下列何者正確？", "opts": ["故意四壞告知主審即可免投；投手持球於投手圈內為死球，跑壘員不得冒險進壘", "故意四壞仍須確實投滿 4 顆壞球", "投手持球於投手圈內時跑壘員可自由盜壘", "壘球比賽禁止使用故意四壞戰術"]}, {"id": 226, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #117", "navCode": "117", "answer": "D", "q": "壘球比賽中「2 出局且捕手上壘」時，可啟用「臨時跑壘員」，其人選規定為何？", "opts": ["由教練任意指派替補名單中速度最快者", "由上一位得分的隊友擔任", "由投手直接代跑", "由最後出局且目前不在壘上之球員擔任"]}, {"id": 227, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #118", "navCode": "118", "answer": "B", "q": "壘球比賽為何規定投手禁用「白色或黃色」手套？", "opts": ["因白黃色容易髒污影響美觀", "因壘球本身為白色或黃色，避免混淆打者視線", "因白黃色手套材質較硬易造成傷害", "僅為區分投手與外野手之守備位置"]}, {"id": 228, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #119", "navCode": "119", "answer": "C", "q": "關於壘球投手使用「防滑粉」與異物之規定，下列何者正確？", "opts": ["可將唾液、防滑粉或泥土塗抹於球與手套上增加摩擦力", "防滑粉不用時須放進投手褲袋隨身攜帶", "禁塗異物於球、手套或衣物；於球審掌控下可用防滑粉擦掌，不用時置於投手板後方圈內地面", "比賽全面禁止使用任何防滑粉"]}, {"id": 229, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #120", "navCode": "120", "answer": "A", "q": "壘球「不死三振」成立的壘包與出局數條件為何？", "opts": ["一壘無人、0 或 1 出局時捕手漏接第 3 好球，打者可跑向一壘（守方須傳一壘或觸殺），安全上壘即稱不死三振", "一壘有人、0 出局時捕手漏接第 3 好球，打者亦可跑一壘", "只要捕手漏接任何一顆好球皆稱不死三振", "僅限滿壘時才適用不死三振"]}, {"id": 230, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #121", "navCode": "121", "answer": "B", "q": "壘球比賽中，若「一壘有人、1 出局」時，捕手漏接第 3 好球，裁判應如何判決？", "opts": ["打者可立即跑向一壘爭取不死三振", "仍直接判定打者三振出局", "判捕手妨礙打擊，所有跑者進一壘", "判死球重投一球"]}, {"id": 231, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #122", "navCode": "122", "answer": "D", "q": "壘球一壘設有「雙色壘包（橘色與白色）」，打者擊出滾地球衝往一壘及返壘時，分別應踏觸何種顏色壘包？", "opts": ["皆踏觸白色壘包", "皆踏觸橘色壘包", "跑往一壘踏白色、返壘踏橘色", "擊出滾地球跑往一壘須踏觸橘色壘包（防碰撞），返壘須踏觸白色壘包且不得故意阻擋接球"]}, {"id": 232, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #123", "navCode": "123", "answer": "A", "q": "依課本表 8-1 壘球球棒標準規格，其長度、重量與粗端直徑限制分別為何？", "opts": ["長小於 86.4cm、重小於 1077g、粗端小於 5.7cm", "長小於 106cm、重小於 1200g、粗端不超過 7cm", "長小於 75cm、重小於 900g、粗端小於 4.5cm", "長小於 90cm、重小於 1000g、粗端小於 6.5cm"]}, {"id": 233, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #124", "navCode": "124", "answer": "C", "q": "壘球與棒球在「球棒粗端」與「球體圓周」的規格對照上，下列何者正確？", "opts": ["壘球棒較粗（7cm）、壘球較小（23.5cm）", "兩者球棒粗端與球體圓周皆完全相同", "壘球棒粗端小於 5.7cm（棒球不超過 7cm）；壘球圓周 30.2–30.8cm（棒球 23.5cm）", "壘球重量為 140–150g、圓周 23.5cm"]}, {"id": 234, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #125", "navCode": "125", "answer": "B", "q": "依表 8-1 規定，標準壘球的重量範圍為多少公克？", "opts": ["142–149g", "177–200g", "210–250g", "100–130g"]}, {"id": 235, "cat": "c5", "unit": "c5_u5", "label": "第二標題 #126", "navCode": "126", "answer": "D", "q": "關於棒壘球服裝規定（圖 8-33），下列哪一項敘述錯誤？", "opts": ["同隊應穿同一顏色、裝飾及款式之球衣", "汗衫可穿可不穿，但 2 人以上穿著時須同色", "球褲同款同色長短皆可，均須有襪子覆蓋腿部", "袖套顏色可依個人喜好挑選，且允許僅配戴單臂"]}, {"id": 236, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #127", "navCode": "127", "answer": "A", "q": "田徑短距離跑的正式比賽項目包含哪三項？", "opts": ["100 公尺、200 公尺、400 公尺", "60 公尺、100 公尺、200 公尺", "100 公尺、400 公尺、800 公尺", "200 公尺、400 公尺、1500 公尺"]}, {"id": 237, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #128", "navCode": "128", "answer": "C", "q": "田徑短距離跑的起跑姿勢、器材及發令口令順序分別為何？", "opts": ["站立式起跑免起跑架；「預備、各就位、鳴槍」", "蹲踞式起跑可選用起跑架；「各就位、起跑、鳴槍」", "皆須採蹲踞式起跑並使用起跑架；「各就位、預備、鳴槍」", "半蹲式起跑免起跑架；「就位、預備、開始」"]}, {"id": 238, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #129", "navCode": "129", "answer": "B", "q": "依田徑短距離跑起跑犯規規定，除哪一種項目外，任何選手只要「第一次起跑犯規」即被取消比賽資格？", "opts": ["100 公尺決賽", "全能項目", "400 公尺預賽", "男子公開組"]}, {"id": 239, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #130", "navCode": "130", "answer": "D", "q": "田徑短距離跑（100m、200m、400m）的跑道規範為何？", "opts": ["僅 100m 分道跑，200m 與 400m 可搶道", "起跑後過 100m 即可自由切入內道", "最後直道可任意換道超越", "所有短距離比賽均全程採分道跑，不得跨入他道"]}, {"id": 240, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #131", "navCode": "131", "answer": "A", "q": "田徑徑賽判定終點衝線名次先後，係以選手身體哪一部位到達「終點線內緣垂直面」為準？", "opts": ["軀幹之任何部分", "頭部最前端", "雙手伸直之指尖", "前腳腳尖"]}, {"id": 241, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #132", "navCode": "132", "answer": "C", "q": "正式田徑比賽中，為精確判定選手軀幹抵達終點線內緣垂直面的先後順序，通常以何種設備輔助判定？", "opts": ["紅外線體溫感測器", "人工碼錶計時", "終點攝影", "聲波測距儀"]}, {"id": 242, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #133", "navCode": "133", "answer": "B", "q": "正式田徑接力比賽項目為哪兩項？", "opts": ["4×50 公尺與 4×100 公尺", "4×100 公尺接力與 4×400 公尺接力", "4×200 公尺接力與 4×800 公尺接力", "大隊接力與 4×400 公尺接力"]}, {"id": 243, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #134", "navCode": "134", "answer": "D", "q": "4×100 公尺接力與 4×400 公尺接力的「接力區長度」分別為多少公尺？", "opts": ["兩者皆為 20 公尺", "兩者皆為 30 公尺", "4×100m 為 20 公尺；4×400m 為 30 公尺", "4×100m 為 30 公尺；4×400m 為 20 公尺"]}, {"id": 244, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #135", "navCode": "135", "answer": "A", "q": "接力賽中，裁判係依據傳接棒瞬間的何種位置來判定是否超出接力區？超出接力區之罰則為何？", "opts": ["以「接力棒的位置」判定；超出接力區即取消比賽資格", "以接棒者前腳位置判定；超出接力區加罰 2 秒", "以傳棒者身體位置判定；超出接力區口頭警告", "以兩名選手之中點位置判定；超出接力區退回重傳"]}, {"id": 245, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #136", "navCode": "136", "answer": "C", "q": "接力賽傳接棒尚未完成前若不慎掉棒，依規則應由誰撿起接力棒？", "opts": ["由接棒者撿起並立即往前衝刺", "離棒較近者皆可撿起", "須由「傳棒者」撿起接力棒，並於接力區內完成傳接", "直接由場邊裁判撿起遞交給接棒者"]}, {"id": 246, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #137", "navCode": "137", "answer": "B", "q": "關於 4×400 公尺接力的「分道跑與搶道」規定，下列何者正確？", "opts": ["四棒全程分道跑不可搶道", "僅第一棒及第二棒前 100 公尺分道跑，之後可開始搶跑道", "自第一棒起跑 100 公尺後即可搶道", "前兩棒全程分道跑，第三棒起才可搶道"]}, {"id": 247, "cat": "c5", "unit": "c5_u6", "label": "第二標題 #138", "navCode": "138", "answer": "A", "q": "關於 4×100 公尺接力與 4×400 公尺接力的第一棒起跑規範，下列何者正確？", "opts": ["兩項目之第一棒皆須採蹲踞式起跑並使用起跑架，口令為「各就位、預備、鳴槍」", "僅 4×100m 第一棒須用起跑架，4×400m 第一棒採站立式起跑", "兩項目第一棒皆採站立式起跑", "4×400m 第一棒發令口令僅有「各就位、鳴槍」"]}, {"id": 248, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #139", "navCode": "139", "answer": "D", "q": "依課堂錄音重點，關於匹克球（Pickleball）的器材特性與打法核心，下列敘述何者正確？", "opts": ["球體沉重彈性極強，球拍如網球拍有拍線", "純粹比拚暴力扣殺力量，無須在意落點", "球拍近似羽球拍細長中桿", "球體輕巧不易控力，球拍外觀近似放大版桌球拍，極度重視控球落點而非純力量殺球"]}, {"id": 249, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #140", "navCode": "140", "answer": "B", "q": "匹克球規則中所稱的「截擊（Volley）」，其正確定義為何？", "opts": ["等球落地彈跳兩次後再擊球", "來球尚未落地彈跳前，直接於空中將球擊回對方場地", "將球輕推至球網下方滾過", "發球時將球高拋扣擊"]}, {"id": 250, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #141", "navCode": "141", "answer": "A", "q": "匹克球場球網兩側前方的綠色區域稱為「非截擊區（Non-Volley Zone）」，其常見俗稱為何？", "opts": ["廚房（Kitchen）", "禁區（Paint）", "走廊（Alley）", "安全島（Island）"]}, {"id": 251, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #142", "navCode": "142", "answer": "C", "q": "匹克球特別於球網兩側前方劃定「非截擊區」的主要設立目的為何？", "opts": ["擴大發球者的有效發球範圍", "提供雙打隊友輪流休息站立", "避免球員貼網直接拍殺而失去對打樂趣", "方便裁判於區內走動計分"]}, {"id": 252, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #143", "navCode": "143", "answer": "B", "q": "關於匹克球「非截擊區」的合法與違例判定，下列敘述何者正確？", "opts": ["比賽全程任何情況皆絕對禁止踏入非截擊區", "球員不可站於非截擊區內截擊；欲於區內擊球須先等球落地彈起一次，而站於區後方（線外）則可直接凌空截擊", "只要雙腳在區內起跳，即可進行凌空截擊", "球在非截擊區落地即自動判發球方失分"]}, {"id": 253, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #144", "navCode": "144", "answer": "D", "q": "在匹克球實戰中，刻意將球輕巧控落於對方「非截擊區內彈起」的戰術用意為何？", "opts": ["直接造成對手出界失分", "強迫對手違反雙彈跳規則", "讓對手更容易在空中強力殺球", "使對手無法凌空截擊、大幅降低攻擊威脅，並為己方爭取下一拍準備時間"]}, {"id": 254, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #145", "navCode": "145", "answer": "A", "q": "匹克球實戰中，若回球力量過大飛出對方非截擊區後方，最容易面臨何種不利局面？", "opts": ["對手可站於非截擊區後方（線外）直接凌空截擊反攻", "判己方立即出局換人", "對手必須強制退到底線外接球", "該球自動視為重發"]}, {"id": 255, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #146", "navCode": "146", "answer": "C", "q": "匹克球課堂必考的「雙彈跳規則（Two-Bounce Rule）」，其核心原則為何？", "opts": ["每一球都必須在同一個場地連續彈跳兩次才能擊球", "僅發球必須落地，之後每一拍皆可立即截擊", "每一分自發球起，球必須在雙方場地「各落地一次（共兩次落地）」後，雙方才可開始進行凌空截擊或自由對打", "只有決勝分才適用雙彈跳限制"]}, {"id": 256, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #147", "navCode": "147", "answer": "B", "q": "在匹克球「雙彈跳規則」中，關於「第 1 跳」的規定為何？", "opts": ["發球方（A）須先讓球在己方場地彈跳一次再擊球過網", "發球方（A）發球過網後，須先在接發球方（B）場地落地彈起一次，B 才能回擊（不可直接截擊發球）", "接發球方（B）可直接凌空截擊將發球打回", "球碰網後須再落地兩次"]}, {"id": 257, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #148", "navCode": "148", "answer": "D", "q": "在匹克球「雙彈跳規則」中，關於「第 2 跳（第三拍）」的規定為何？", "opts": ["發球方（A）於第三拍即可衝上網前直接凌空截擊", "接發球方（B）須將球打在己方場地彈跳一次再過網", "第三拍起即完全解除非截擊區限制", "接發球方（B）回擊過網後，須先在發球方（A）場地落地彈起一次，A 才能回擊（第三拍不可直接截擊）"]}, {"id": 258, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #149", "navCode": "149", "answer": "A", "q": "匹克球每一分自發球開始，從「第幾拍起」才完成雙彈跳條件，雙方可於非截擊區後方自由選擇截擊、抽球或控球？", "opts": ["第 4 拍起", "第 2 拍起", "第 3 拍起", "第 6 拍起"]}, {"id": 259, "cat": "c5", "unit": "c5_u7", "label": "第二標題 #150", "navCode": "150", "answer": "C", "q": "情境判斷：A 發球過網並於 B 場地落地一次後，B 將球回擊過網；此時 A 過早衝上網前搶拍，未等回球先在己方場地落地即站於非截擊區後方凌空截擊。裁判應如何判定？", "opts": ["合法截擊，比賽繼續", "僅算觸網重發", "違反「雙彈跳規則」，判定 A 失誤失分", "因站於非截擊區後方，故不犯規"]}];
     const QUESTION_MAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
     const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
     const LETTERS = ['A', 'B', 'C', 'D'];
-    const WRONG_STORAGE_KEY = 'pe_qu_150_wrong_set_v1';
+    const WRONG_STORAGE_KEY = 'pe_qu_259_wrong_set_v1';
 
     // App State
     const state = {
       activePage: 'quiz',       // 'quiz' | 'study'
-      activeScope: 'all',       // 'all' | 'p1' | 'p2' | 'wrong' | u1..u11
+      activeScope: 'all',       // 'all' | 'wrong' | c1..c5 | unit.id
       mode: 'practice',         // 'practice' | 'crazy' | 'memorize' | 'overview'
       shuffleQuestions: false,
       shuffleOptions: false,
@@ -1754,36 +1938,41 @@
       return copy;
     }
 
-    function makeOptionPermutation() {
-      const base = [0, 1, 2, 3];
+    function makeOptionPermutation(optLen) {
+      const base = Array.from({ length: optLen }, (_, i) => i);
       return state.shuffleOptions ? shuffleArray(base) : base;
+    }
+
+    function getActiveCategoryForScope(scope = state.activeScope) {
+      if (CATEGORY_MAP[scope]) return scope;
+      if (UNIT_MAP[scope]) return UNIT_MAP[scope].cat;
+      return null;
     }
 
     function getScopeQuestions(scope = state.activeScope) {
       if (scope === 'all') return QUESTIONS;
-      if (scope === 'p1') return QUESTIONS.filter(q => UNIT_MAP[q.unit].part === 'p1');
-      if (scope === 'p2') return QUESTIONS.filter(q => UNIT_MAP[q.unit].part === 'p2');
       if (scope === 'wrong') return QUESTIONS.filter(q => state.wrongSet.has(q.id));
+      if (CATEGORY_MAP[scope]) return QUESTIONS.filter(q => q.cat === scope);
       return QUESTIONS.filter(q => q.unit === scope);
     }
 
     function getScopeLabel(scope = state.activeScope) {
-      if (scope === 'all') return '全部題庫（150 題）';
-      if (scope === 'p1') return '壹、課本畫線重點（1–50 題）';
-      if (scope === 'p2') return '貳、運動規則專章（51–150 題）';
+      if (scope === 'all') return `全部題庫（${QUESTIONS.length} 題）`;
       if (scope === 'wrong') return `錯題本練習（${state.wrongSet.size} 題）`;
+      if (CATEGORY_MAP[scope]) return `${CATEGORY_MAP[scope].name}（${CATEGORY_MAP[scope].expected} 題）`;
       const u = UNIT_MAP[scope];
-      return u ? `${u.name}（${u.range} 題）` : '';
+      return u ? `${CATEGORY_MAP[u.cat].short} ＞ ${u.name}（${u.expected} 題）` : '';
     }
 
     function buildSlot(qId, isReinforce = false) {
+      const q = QUESTION_MAP[qId];
       return {
         uid: state.uidCounter++,
         qId,
         isReinforce,
-        optPerm: makeOptionPermutation(),
+        optPerm: makeOptionPermutation(q.opts.length),
         selectedPos: null,
-        status: 'unanswered' // 'unanswered' | 'locked_countdown' | 'answered_ok' | 'answered_bad'
+        status: 'unanswered'
       };
     }
 
@@ -1823,34 +2012,56 @@
     function renderScopeButtons() {
       const majorRow = document.getElementById('majorScopeRow');
       const subGrid = document.getElementById('subUnitGrid');
-      const p1Count = getScopeQuestions('p1').length;
-      const p2Count = getScopeQuestions('p2').length;
-      const wrongCount = state.wrongSet.size;
+      const activeCat = getActiveCategoryForScope();
 
+      const catIcons = { c1: '📰', c2: '⭕', c3: '📝', c4: '📖', c5: '📋' };
       const majorDefs = [
         { id: 'all', label: '🌐 全部題庫', count: QUESTIONS.length },
-        { id: 'p1', label: '📖 壹、課本重點', count: p1Count },
-        { id: 'p2', label: '📋 貳、規則專章', count: p2Count },
-        { id: 'wrong', label: '📕 錯題本練習', count: wrongCount, isWrong: true }
+        ...CATEGORIES.map(c => ({
+          id: c.id,
+          label: `${catIcons[c.id] || ''} ${c.short}`,
+          count: c.expected
+        })),
+        { id: 'wrong', label: '📕 錯題本練習', count: state.wrongSet.size, isWrong: true }
       ];
 
-      majorRow.innerHTML = majorDefs.map(d => `
-        <button type="button"
-          class="unit-btn ${d.isWrong ? 'wrong-btn' : ''} ${state.activeScope === d.id ? 'active' : ''}"
-          data-scope="${d.id}">
-          <span>${d.label}</span>
-          <span class="count-pill">${d.count}</span>
-        </button>
-      `).join('');
+      majorRow.innerHTML = majorDefs.map(d => {
+        const isActive = state.activeScope === d.id || (activeCat && d.id === activeCat);
+        return `
+          <button type="button"
+            class="unit-btn ${d.isWrong ? 'wrong-btn' : ''} ${isActive ? 'active' : ''}"
+            data-scope="${d.id}">
+            <span>${d.label}</span>
+            <span class="count-pill">${d.count}</span>
+          </button>
+        `;
+      }).join('');
 
-      subGrid.innerHTML = UNITS.map(u => `
-        <button type="button"
-          class="unit-btn ${state.activeScope === u.id ? 'active' : ''}"
-          data-scope="${u.id}">
-          <span>${u.short}</span>
-          <span class="count-pill">${u.expected}</span>
-        </button>
-      `).join('');
+      // Sub-unit row shown when viewing categories c2..c5 (which have multiple sub-units)
+      if (activeCat && activeCat !== 'c1') {
+        const cat = CATEGORY_MAP[activeCat];
+        const catUnits = UNITS.filter(u => u.cat === activeCat);
+        subGrid.classList.remove('hidden');
+        subGrid.innerHTML = `
+          <button type="button"
+            class="unit-btn sub-unit ${state.activeScope === activeCat ? 'active' : ''}"
+            data-scope="${activeCat}">
+            <span>全部 ${cat.short}</span>
+            <span class="count-pill">${cat.expected}</span>
+          </button>
+          ${catUnits.map(u => `
+            <button type="button"
+              class="unit-btn sub-unit ${state.activeScope === u.id ? 'active' : ''}"
+              data-scope="${u.id}">
+              <span>${u.short}</span>
+              <span class="count-pill">${u.expected}</span>
+            </button>
+          `).join('')}
+        `;
+      } else {
+        subGrid.classList.add('hidden');
+        subGrid.innerHTML = '';
+      }
 
       document.getElementById('activeScopeSummary').textContent = `目前範圍：${getScopeLabel()}`;
     }
@@ -1940,11 +2151,14 @@
 
       const slot = state.queue[state.currentIdx];
       const q = QUESTION_MAP[slot.qId];
+      const c = CATEGORY_MAP[q.cat];
       const u = UNIT_MAP[q.unit];
       const ansOrigIdx = LETTERS.indexOf(q.answer);
       const inWrong = state.wrongSet.has(q.id);
+      const isTF = q.cat === 'c2';
 
-      document.getElementById('qNumberBadge').textContent = `第 ${q.id} 題`;
+      document.getElementById('qNumberBadge').textContent = q.label;
+      document.getElementById('qCatBadge').textContent = c.short;
       document.getElementById('qUnitBadge').textContent = u.name;
 
       const reinBadge = document.getElementById('qReinforceBadge');
@@ -1987,9 +2201,10 @@
           if (isCorrectOpt) cls += ' correct';
           if (slot.selectedPos === displayPos && !isCorrectOpt) cls += ' wrong';
         }
+        const keyLabel = isTF ? String(displayPos + 1) : LETTERS[displayPos];
         return `
           <button type="button" class="${cls}" data-pos="${displayPos}" ${isLocked ? 'disabled' : ''}>
-            <span class="opt-key">${LETTERS[displayPos]}</span>
+            <span class="opt-key">${keyLabel}</span>
             <span>${escapeHtml(q.opts[origIdx])}</span>
           </button>
         `;
@@ -1997,11 +2212,13 @@
 
       const fb = document.getElementById('feedbackBanner');
       const correctDisplayPos = slot.optPerm.indexOf(ansOrigIdx);
-      const correctDisplayLetter = LETTERS[correctDisplayPos];
+      const correctDisplayLabel = isTF
+        ? escapeHtml(q.opts[ansOrigIdx])
+        : `(${LETTERS[correctDisplayPos]}) ${escapeHtml(q.opts[ansOrigIdx])}`;
 
       if (isMemorize) {
         fb.className = 'feedback-banner info';
-        fb.innerHTML = `<span>💡 背題模式：正確答案為 <strong>(${correctDisplayLetter}) ${escapeHtml(q.opts[ansOrigIdx])}</strong></span>`;
+        fb.innerHTML = `<span>💡 背題模式：正確答案為 <strong>${correctDisplayLabel}</strong></span>`;
       } else if (slot.status === 'answered_ok') {
         fb.className = 'feedback-banner ok';
         if (state.mode === 'crazy') {
@@ -2010,15 +2227,15 @@
             ? `<span>✅ 答對過關！本題尚餘 <strong>${left}</strong> 次加強複習，已排入 3 題之後再測驗…</span>`
             : `<span>✅ 回答正確！本題已完全掌握，準備進入下一題…</span>`;
         } else {
-          fb.innerHTML = `<span>✅ 回答正確！（正解：${correctDisplayLetter}）</span>`;
+          fb.innerHTML = `<span>✅ 回答正確！（正解：${correctDisplayLabel}）</span>`;
         }
       } else if (slot.status === 'answered_bad') {
         fb.className = 'feedback-banner bad';
-        fb.innerHTML = `<span>❌ 答錯了！正確答案為 <strong>(${correctDisplayLetter}) ${escapeHtml(q.opts[ansOrigIdx])}</strong>（已收錄錯題本）</span>`;
+        fb.innerHTML = `<span>❌ 答錯了！正確答案為 <strong>${correctDisplayLabel}</strong>（已收錄錯題本）</span>`;
       } else if (slot.status === 'locked_countdown') {
         fb.className = 'feedback-banner bad';
         fb.innerHTML = `
-          <span>❌ 答錯！正解：<strong>(${correctDisplayLetter}) ${escapeHtml(q.opts[ansOrigIdx])}</strong>（+3 次加強複習，目前待複習 ${state.reinforceLeft[q.id] || 0} 次）</span>
+          <span>❌ 答錯！正解：<strong>${correctDisplayLabel}</strong>（+3 次加強複習，目前待複習 ${state.reinforceLeft[q.id] || 0} 次）</span>
           <span><span class="countdown-num">${state.countdownSec}</span> 秒後立即重作本題</span>
         `;
       } else {
@@ -2044,13 +2261,14 @@
       }
       info.textContent = `共 ${state.queue.length} 格`;
       grid.innerHTML = state.queue.map((slot, idx) => {
+        const q = QUESTION_MAP[slot.qId];
         let cls = 'nav-cell';
         if (idx === state.currentIdx) cls += ' current';
         if (slot.status === 'answered_ok') cls += ' done-ok';
         if (slot.status === 'answered_bad' || slot.status === 'locked_countdown') cls += ' done-bad';
         if (slot.isReinforce) cls += ' is-reinforce';
         const dot = state.wrongSet.has(slot.qId) ? '<span class="wrong-dot" title="位於錯題本"></span>' : '';
-        return `<button type="button" class="${cls}" data-nav-idx="${idx}" title="第 ${slot.qId} 題${slot.isReinforce ? '（加強複習）' : ''}">${slot.qId}${dot}</button>`;
+        return `<button type="button" class="${cls}" data-nav-idx="${idx}" title="${q.label}${slot.isReinforce ? '（加強複習）' : ''}">${q.navCode}${dot}</button>`;
       }).join('');
       const activeNav = grid.querySelector('.nav-cell.current');
       if (activeNav) activeNav.scrollIntoView({ block: 'nearest' });
@@ -2068,6 +2286,8 @@
           q.q.toLowerCase().includes(kw) ||
           q.opts.some(o => o.toLowerCase().includes(kw)) ||
           UNIT_MAP[q.unit].name.toLowerCase().includes(kw) ||
+          CATEGORY_MAP[q.cat].name.toLowerCase().includes(kw) ||
+          q.label.toLowerCase().includes(kw) ||
           String(q.id) === kw
         );
       }
@@ -2079,14 +2299,17 @@
       }
 
       listEl.innerHTML = items.map(q => {
+        const c = CATEGORY_MAP[q.cat];
         const u = UNIT_MAP[q.unit];
         const ansIdx = LETTERS.indexOf(q.answer);
         const inWrong = state.wrongSet.has(q.id);
+        const isTF = q.cat === 'c2';
         return `
           <div class="overview-item">
             <div class="q-header" style="margin-bottom:8px; padding-bottom:8px;">
               <div class="q-meta">
-                <span class="q-num-badge">第 ${q.id} 題</span>
+                <span class="q-num-badge">${q.label}</span>
+                <span class="q-cat-badge">${c.short}</span>
                 <span class="q-unit-badge">${u.short}</span>
               </div>
               <button type="button" class="btn btn-xs ${inWrong ? 'btn-danger-outline' : ''}" data-ov-wrong="${q.id}">
@@ -2097,7 +2320,7 @@
             <div class="overview-opts">
               ${q.opts.map((opt, idx) => `
                 <div class="ov-opt ${idx === ansIdx ? 'ans' : ''}">
-                  <strong>(${LETTERS[idx]})</strong> ${escapeHtml(opt)}
+                  ${isTF ? '' : `<strong>(${LETTERS[idx]})</strong> `}${escapeHtml(opt)}
                 </div>
               `).join('')}
             </div>
@@ -2130,19 +2353,16 @@
         return;
       }
 
-      // CRAZY MODE CORE ENGINE
       if (state.mode === 'crazy') {
         if (isCorrect) {
           slot.selectedPos = displayPos;
           slot.status = 'answered_ok';
           state.roundCorrect++;
 
-          // If this slot was a reinforcement slot, decrement 1 remaining count upon passing
           if (slot.isReinforce) {
             state.reinforceLeft[q.id] = Math.max(0, (state.reinforceLeft[q.id] || 0) - 1);
           }
 
-          // If this question still has remaining reinforcement counts, queue it 3 questions later
           if ((state.reinforceLeft[q.id] || 0) > 0) {
             const insertPos = Math.min(state.queue.length, state.currentIdx + 4);
             state.queue.splice(insertPos, 0, buildSlot(q.id, true));
@@ -2161,7 +2381,6 @@
             }
           }, 680);
         } else {
-          // Wrong in crazy mode -> add to wrong book, +3 reinforcement, 3s countdown -> immediate retry
           addToWrongBook(q.id);
           state.roundWrong++;
           state.reinforceLeft[q.id] = (state.reinforceLeft[q.id] || 0) + 3;
@@ -2188,19 +2407,19 @@
 
     function checkRoundCompleted() {
       if (state.queue.length === 0) return;
-      const allDone = state.queue.every(s => s.status === 'answered_ok' || s.status === 'answered_bad');
-      state.roundCompleted = allDone;
+      state.roundCompleted = state.queue.every(s => s.status === 'answered_ok' || s.status === 'answered_bad');
     }
 
     function redoSingleQuestion() {
       if (state.mode !== 'practice') return;
       const slot = state.queue[state.currentIdx];
       if (!slot || slot.status === 'unanswered') return;
+      const q = QUESTION_MAP[slot.qId];
       if (slot.status === 'answered_ok' && state.roundCorrect > 0) state.roundCorrect--;
       if (slot.status === 'answered_bad' && state.roundWrong > 0) state.roundWrong--;
       slot.selectedPos = null;
       slot.status = 'unanswered';
-      slot.optPerm = makeOptionPermutation();
+      slot.optPerm = makeOptionPermutation(q.opts.length);
       state.roundCompleted = false;
       renderAll();
     }
@@ -2222,12 +2441,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openCrazyModal() {
-      document.getElementById('crazyIntroModal').classList.remove('hidden');
-    }
-    function closeCrazyModal() {
-      document.getElementById('crazyIntroModal').classList.add('hidden');
-    }
+    function openCrazyModal() { document.getElementById('crazyIntroModal').classList.remove('hidden'); }
+    function closeCrazyModal() { document.getElementById('crazyIntroModal').classList.add('hidden'); }
 
     function openLightbox(svgId, title) {
       const srcSvg = document.getElementById(svgId);
@@ -2238,9 +2453,7 @@
       body.appendChild(srcSvg.cloneNode(true));
       document.getElementById('lightboxModal').classList.remove('hidden');
     }
-    function closeLightbox() {
-      document.getElementById('lightboxModal').classList.add('hidden');
-    }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
 
     function filterStudyPage() {
       const kw = document.getElementById('studySearchInput').value.trim().toLowerCase();
@@ -2436,7 +2649,7 @@
 
     document.querySelectorAll('.jump-quiz-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activeScope = btn.dataset.unit;
+        state.activeScope = btn.dataset.scope;
         if (state.mode === 'overview') state.mode = 'practice';
         switchPage('quiz');
         initRound();
@@ -2471,7 +2684,7 @@
 
       if (['1', '2', '3', '4'].includes(e.key)) {
         const pos = Number(e.key) - 1;
-        if (slot.status === 'unanswered' && state.mode !== 'memorize') {
+        if (pos < slot.optPerm.length && slot.status === 'unanswered' && state.mode !== 'memorize') {
           handleOptionSelect(pos);
         }
       } else if (e.key === 'ArrowLeft') {
