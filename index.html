@@ -1867,6 +1867,7 @@
     </div>
   </div>
 
+  <script src="/create-by-hyj/hyj-sync.js"></script>
   <script>
     const CATEGORIES = [{"id": "c1", "name": "類別 1：時事題", "short": "1. 時事題", "desc": "2026 體育時事選擇題練習卷", "expected": 9}, {"id": "c2", "name": "類別 2：課後練習（是非題）", "short": "2. 課後－是非題", "desc": "體育（第一冊）單元 1–10 課後是非題", "expected": 50}, {"id": "c3", "name": "類別 3：課後練習（選擇題）", "short": "3. 課後－選擇題", "desc": "體育（第一冊）單元 1–10 課後選擇題", "expected": 50}, {"id": "c4", "name": "類別 4：Gemini 第一標題", "short": "4. Gemini 第一標題", "desc": "課本畫線重點與圖片內容（第 1–50 題）", "expected": 50}, {"id": "c5", "name": "類別 5：Gemini 第二標題", "short": "5. Gemini 第二標題", "desc": "體育考試資料 PDF 七單元（第 51–150 題）", "expected": 100}];
     const UNITS = [{"id": "c1_news", "cat": "c1", "name": "2026 體育時事", "short": "2026 體育時事", "expected": 9}, {"id": "c2_u1", "cat": "c2", "name": "單元 1 運動保健（是非）", "short": "單元1 運動保健", "expected": 5}, {"id": "c2_u2", "cat": "c2", "name": "單元 2 伸展操（是非）", "short": "單元2 伸展操", "expected": 5}, {"id": "c2_u3", "cat": "c2", "name": "單元 3 游泳水上安全（是非）", "short": "單元3 水上安全", "expected": 5}, {"id": "c2_u4", "cat": "c2", "name": "單元 4 田徑（是非）", "short": "單元4 田徑", "expected": 5}, {"id": "c2_u5", "cat": "c2", "name": "單元 5 籃球（是非）", "short": "單元5 籃球", "expected": 5}, {"id": "c2_u6", "cat": "c2", "name": "單元 6 排球（是非）", "short": "單元6 排球", "expected": 5}, {"id": "c2_u7", "cat": "c2", "name": "單元 7 羽球（是非）", "short": "單元7 羽球", "expected": 5}, {"id": "c2_u8", "cat": "c2", "name": "單元 8 壘球（是非）", "short": "單元8 壘球", "expected": 5}, {"id": "c2_u9", "cat": "c2", "name": "單元 9 競技啦啦隊（是非）", "short": "單元9 啦啦隊", "expected": 5}, {"id": "c2_u10", "cat": "c2", "name": "單元 10 拔河（是非）", "short": "單元10 拔河", "expected": 5}, {"id": "c3_u1", "cat": "c3", "name": "單元 1 運動保健（選擇）", "short": "單元1 運動保健", "expected": 5}, {"id": "c3_u2", "cat": "c3", "name": "單元 2 伸展操（選擇）", "short": "單元2 伸展操", "expected": 5}, {"id": "c3_u3", "cat": "c3", "name": "單元 3 游泳水上安全（選擇）", "short": "單元3 水上安全", "expected": 5}, {"id": "c3_u4", "cat": "c3", "name": "單元 4 田徑（選擇）", "short": "單元4 田徑", "expected": 5}, {"id": "c3_u5", "cat": "c3", "name": "單元 5 籃球（選擇）", "short": "單元5 籃球", "expected": 5}, {"id": "c3_u6", "cat": "c3", "name": "單元 6 排球（選擇）", "short": "單元6 排球", "expected": 5}, {"id": "c3_u7", "cat": "c3", "name": "單元 7 羽球（選擇）", "short": "單元7 羽球", "expected": 5}, {"id": "c3_u8", "cat": "c3", "name": "單元 8 壘球（選擇）", "short": "單元8 壘球", "expected": 5}, {"id": "c3_u9", "cat": "c3", "name": "單元 9 競技啦啦隊（選擇）", "short": "單元9 啦啦隊", "expected": 5}, {"id": "c3_u10", "cat": "c3", "name": "單元 10 拔河（選擇）", "short": "單元10 拔河", "expected": 5}, {"id": "c4_u1", "cat": "c4", "name": "一、身體組成、伸展方式與柔軟度（1–12）", "short": "身體與伸展", "expected": 12}, {"id": "c4_u2", "cat": "c4", "name": "二、水域安全與救溺五步（13–27）", "short": "水域安全", "expected": 15}, {"id": "c4_u3", "cat": "c4", "name": "三、田徑前言與 4×100 公尺接力（28–38）", "short": "田徑前言", "expected": 11}, {"id": "c4_u4", "cat": "c4", "name": "四、籃球起源、排球修正傳球與壘球離壘（39–50）", "short": "籃排壘課本", "expected": 12}, {"id": "c5_u1", "cat": "c5", "name": "單元一：籃球規則（5×5 與 3×3）（51–68）", "short": "單元一 籃球", "expected": 18}, {"id": "c5_u2", "cat": "c5", "name": "單元二：排球六人制規則（69–84）", "short": "單元二 排球", "expected": 16}, {"id": "c5_u3", "cat": "c5", "name": "單元三：羽球規則（新舊制與發球）（85–98）", "short": "單元三 羽球", "expected": 14}, {"id": "c5_u4", "cat": "c5", "name": "單元四：桌球規則（99–110）", "short": "單元四 桌球", "expected": 12}, {"id": "c5_u5", "cat": "c5", "name": "單元五：壘球規則（111–126）", "short": "單元五 壘球", "expected": 16}, {"id": "c5_u6", "cat": "c5", "name": "單元六：田徑規則（短跑與接力）（127–138）", "short": "單元六 田徑", "expected": 12}, {"id": "c5_u7", "cat": "c5", "name": "單元七：匹克球（Pickleball）必考專章（139–150）", "short": "單元七 匹克球", "expected": 12}];
@@ -1876,6 +1877,17 @@
     const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
     const LETTERS = ['A', 'B', 'C', 'D'];
     const WRONG_STORAGE_KEY = 'pe_qu_259_wrong_set_v1';
+    const QUIZ_SYNC_ID = 'pe2-115up';
+
+    function loadDoneSet() {
+      try {
+        const all = JSON.parse(localStorage.getItem('hyj_local_done_v1') || '{}');
+        const arr = all[QUIZ_SYNC_ID];
+        return Array.isArray(arr) ? new Set(arr.filter(id => QUESTION_MAP[id])) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
 
     // App State
     const state = {
@@ -1885,6 +1897,7 @@
       shuffleQuestions: false,
       shuffleOptions: false,
       wrongSet: loadWrongSet(),
+      doneSet: loadDoneSet(),
       queue: [],                // array of { uid, qId, isReinforce, optPerm, selectedPos, status }
       currentIdx: 0,
       uidCounter: 1,
@@ -1892,12 +1905,29 @@
       roundWrong: 0,
       reinforceLeft: {},        // qId -> remaining count in crazy mode
       roundCompleted: false,
+      roundLogged: false,
       overviewSearch: '',
       overviewOnlyWrong: false,
       countdownTimer: null,
       autoAdvanceTimer: null,
       countdownSec: 0
     };
+
+    function syncPeProgressToCloud(immediate = false) {
+      if (!window.HYJ_SYNC) return;
+      window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, {
+        wrongIds: [...state.wrongSet].sort((a, b) => a - b),
+        doneIds: [...state.doneSet].sort((a, b) => a - b),
+        totalQuestions: QUESTIONS.length,
+        attemptCount: state.doneSet.size,
+        lastScope: state.activeScope
+      }, immediate);
+    }
+
+    function markQuestionDone(qId) {
+      state.doneSet.add(qId);
+      syncPeProgressToCloud(false);
+    }
 
     function loadWrongSet() {
       try {
@@ -1915,6 +1945,7 @@
       try {
         localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify([...state.wrongSet].sort((a, b) => a - b)));
       } catch {}
+      syncPeProgressToCloud(false);
     }
 
     function clearAllTimers() {
@@ -1988,6 +2019,7 @@
       state.roundWrong = 0;
       state.reinforceLeft = {};
       state.roundCompleted = false;
+      state.roundLogged = false;
       renderAll();
     }
 
@@ -2348,12 +2380,14 @@
           state.roundWrong++;
           addToWrongBook(q.id);
         }
+        markQuestionDone(q.id);
         checkRoundCompleted();
         renderAll();
         return;
       }
 
       if (state.mode === 'crazy') {
+        markQuestionDone(q.id);
         if (isCorrect) {
           slot.selectedPos = displayPos;
           slot.status = 'answered_ok';
@@ -2377,6 +2411,7 @@
               renderAll();
             } else {
               state.roundCompleted = true;
+              notifyRoundFinished();
               renderAll();
             }
           }, 680);
@@ -2405,9 +2440,25 @@
       }
     }
 
+    function notifyRoundFinished() {
+      if (state.roundLogged) return;
+      state.roundLogged = true;
+      syncPeProgressToCloud(true);
+      if (window.HYJ_SYNC) {
+        window.HYJ_SYNC.logPractice({
+          quizId: QUIZ_SYNC_ID,
+          mode: state.mode,
+          scope: state.activeScope,
+          correct: state.roundCorrect,
+          wrong: state.roundWrong
+        });
+      }
+    }
+
     function checkRoundCompleted() {
       if (state.queue.length === 0) return;
       state.roundCompleted = state.queue.every(s => s.status === 'answered_ok' || s.status === 'answered_bad');
+      if (state.roundCompleted) notifyRoundFinished();
     }
 
     function redoSingleQuestion() {
@@ -2421,6 +2472,7 @@
       slot.status = 'unanswered';
       slot.optPerm = makeOptionPermutation(q.opts.length);
       state.roundCompleted = false;
+      state.roundLogged = false;
       renderAll();
     }
 
@@ -2704,6 +2756,30 @@
 
     // Boot
     initRound();
+    if (window.HYJ_SYNC) {
+      window.HYJ_SYNC.attachQuiz({
+        quizId: QUIZ_SYNC_ID,
+        getSnapshot: () => ({
+          wrongIds: [...state.wrongSet].sort((a, b) => a - b),
+          doneIds: [...state.doneSet].sort((a, b) => a - b),
+          totalQuestions: QUESTIONS.length,
+          attemptCount: state.doneSet.size,
+          lastScope: state.activeScope
+        }),
+        onCloudUpdate: (entry) => {
+          if (Array.isArray(entry.wrongIds)) {
+            state.wrongSet = new Set(entry.wrongIds.filter(id => QUESTION_MAP[id]));
+            try {
+              localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify([...state.wrongSet].sort((a, b) => a - b)));
+            } catch {}
+          }
+          if (Array.isArray(entry.doneIds)) {
+            state.doneSet = new Set(entry.doneIds.filter(id => QUESTION_MAP[id]));
+          }
+          renderAll();
+        }
+      });
+    }
   </script>
 </body>
 </html>
